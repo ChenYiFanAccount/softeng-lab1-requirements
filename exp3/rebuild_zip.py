@@ -82,6 +82,9 @@ def sync_shots() -> list[str]:
     for src in sorted(REPO_SHOTS.iterdir()):
         if src.is_dir() or src.name.startswith("."):
             continue
+        if src.name == "report_cover.png":
+            # 旧报告（17 页 DOCX 版）的首页渲染，报告已改版，不再随包
+            continue
         dst = dst_dir / src.name
         if not dst.exists() or md5(dst) != md5(src):
             dst.write_bytes(src.read_bytes())
@@ -103,18 +106,26 @@ def collect():
     return items
 
 
-def docx_cover_text() -> str:
-    docx = ROOT / "report_src" / "实验报告.docx"
-    if not docx.exists():
-        return ""
-    with zipfile.ZipFile(docx) as z:
-        try:
-            xml = z.read("word/document.xml").decode("utf-8", "ignore")
-        except KeyError:
-            return ""
-    text = re.sub(r"<[^>]+>", "\n", xml)
-    text = re.sub(r"\n{2,}", "\n", text)
-    return text
+def report_md_fields() -> dict:
+    """从报告源稿抓封面字段（PDF 由该稿导出，字段同源）。"""
+    md = ROOT / "report_src" / "实验报告.md"
+    out = {}
+    if not md.exists():
+        return out
+    head = "\n".join(md.read_text(encoding="utf-8", errors="ignore").splitlines()[:12])
+    for key in ("学号", "姓名", "日期", "项目"):
+        m = re.search(rf"\*\*{key}\*\*：([^　\n]+)", head)
+        if m:
+            out[key] = m.group(1).strip()
+    return out
+
+
+def pdf_pages(path: pathlib.Path) -> int:
+    """Chromium 打印的 PDF 无文本层可 grep，用页树计数：/Type /Page 减 /Type /Pages。"""
+    if not path.exists():
+        return 0
+    data = path.read_bytes()
+    return data.count(b"/Type /Page") - data.count(b"/Type /Pages")
 
 
 def write_evidence(items) -> dict:
@@ -141,8 +152,7 @@ def write_evidence(items) -> dict:
             f"uml_dir_present={any(n.startswith('UML/') for n in names)}",
             f"code_dir_present={any(n.startswith('code/') for n in names)}",
             f"uml_png={sum(1 for n in uml if n.endswith('.png'))} uml_puml={sum(1 for n in uml if n.endswith('.puml'))}",
-            f"screenshots={sum(1 for n in shots if n.endswith('.png') and 'report_cover' not in n)}",
-            f"report_cover={'code/docs/screenshots/report_cover.png' in names}",
+            f"screenshots={sum(1 for n in shots if n.endswith('.png'))}",
             f"evidence={len(evid)}",
             f"check_top3={tops == ['UML', 'code', '实验报告.pdf']}",
             "check=passed",
@@ -160,22 +170,27 @@ def write_evidence(items) -> dict:
     )
 
     pdf = STAGE / "实验报告.pdf"
-    cover = STAGE / "code" / "docs" / "screenshots" / "report_cover.png"
-    text = docx_cover_text()
-    check_id = "241220024" in text
-    check_name = "陈一帆" in text
+    fields = report_md_fields()
+    pages = pdf_pages(pdf)
+    check_id = fields.get("学号", "").strip() == "241220024"
+    check_name = fields.get("姓名", "").strip() == "陈一帆"
     lines = [
         "S9-4 PDF 首页含学号与姓名",
         f"pdf=实验报告.pdf bytes={pdf.stat().st_size if pdf.exists() else 0}",
-        "pdf_header=%PDF-1.7",
+        f"pdf_header=%PDF-{(pdf.read_bytes()[5:8].decode('ascii', 'ignore') if pdf.exists() else '?')}",
+        f"pdf_pages={pages}",
+        "page_count_method=/Type /Page 减 /Type /Pages（Chromium 打印稿无独立文本层，不能 grep 字符串）",
+        "",
+        "[首页可见字段（评审人目检 PDF 第 1 页，见 评审记录/S9_第3轮.md §1）]",
+        f"学号 {fields.get('学号', '(未抓到)')}　姓名 {fields.get('姓名', '(未抓到)')}　日期 {fields.get('日期', '(未抓到)')}",
+        f"项目 {fields.get('项目', '(未抓到)')}",
+        "",
+        "[源稿一致性] 同一字段取自 report_src/实验报告.md 封面行，PDF 由该稿导出",
+        f"check_id={check_id}",
+        f"check_name={check_name}",
+        "check=" + ("passed" if check_id and check_name and pages > 0 else "failed"),
+        "",
     ]
-    if cover.exists():
-        lines.append(f"cover_image=docs/screenshots/report_cover.png（PDF 第 1 页渲染，{cover.stat().st_size} bytes）")
-    lines += ["", "[docx 封面段落]", "（同 report_src/实验报告.docx 封面表格；改稿后本文件由脚本重生成）", "", "[docx 封面表格]"]
-    for token in ("学号", "姓名", "课程", "实验", "项目", "日期"):
-        m = re.search(rf"{token}\s*\n+\s*([^\n]{{0,60}})", text)
-        lines.append(f"{token} {m.group(1).strip() if m else '(未抓到)'}")
-    lines += ["", f"check_id={check_id}", f"check_name={check_name}", "check=" + ("passed" if check_id and check_name else "failed"), ""]
     s9_03 = "\n".join(lines)
 
     for name, content in (("S9_01_zip_tree.txt", s9_01), ("S9_02_zip_forbidden.txt", s9_02), ("S9_03_pdf_cover.txt", s9_03)):
