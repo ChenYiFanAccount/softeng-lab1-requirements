@@ -1,0 +1,26 @@
+﻿=== exp3 venv interpreter ===
+executable= D:\NJU\softengineering\exp3\.venv\Scripts\python.exe
+version= 3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]
+cwd= D:\NJU\softengineering\exp4\evidence
+tempdir= D:\NJU\softengineering\exp4\evidence
+tempdir_exists= True writable= True
+db_path= D:\NJU\softengineering\exp4\evidence\s0check_c1i0pcpf\check.db
+db_size= 8192
+tables= [('t',)]
+user_version= 42
+check_ok= True
+exit=0
+=== base interpreter ===
+executable= C:\Users\思虑\AppData\Local\Programs\Python\Python312\python.exe
+version= 3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]
+cwd= D:\NJU\softengineering\exp4\evidence
+tempdir= C:\Users\思虑\AppData\Local\Temp
+tempdir_exists= True writable= True
+db_path= C:\Users\思虑\AppData\Local\Temp\s0check_hlgcsfi1\check.db
+db_size= 8192
+tables= [('t',)]
+user_version= 42
+check_ok= True
+exit=0
+=== cwd residue (tmp*/probe*) ===
+NONE

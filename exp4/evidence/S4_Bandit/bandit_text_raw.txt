@@ -1,0 +1,273 @@
+Working... ---------------------------------------- 100% 0:00:00
+Run started:2026-12-17 04:11:02.073554+00:00
+
+Test results:
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: app\infrastructure\db\booking_repository.py:83:14
+82	        row = self._conn.execute(
+83	            f"SELECT {_BOOKING_COLUMNS} FROM booking WHERE booking_no = ?",
+84	            (booking_no,),
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: app\infrastructure\db\booking_repository.py:100:14
+99	        row = self._conn.execute(
+100	            f"SELECT {_BOOKING_COLUMNS} FROM booking "
+101	            f"WHERE guest_id = ? AND hotel_id = ? AND room_type_id = ? "
+102	            f"AND status IN {ACTIVE_STATUS_SQL} "
+103	            "AND check_in_date < ? AND check_out_date > ? "
+104	            "ORDER BY check_in_date LIMIT 1",
+105	            (guest_id, hotel_id, room_type_id, date_text(check_out_date), date_text(check_in_date)),
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: app\infrastructure\db\booking_repository.py:114:14
+113	        rows = self._conn.execute(
+114	            f"SELECT {_BOOKING_COLUMNS} FROM booking WHERE guest_id = ? "
+115	            "ORDER BY created_at DESC, id DESC LIMIT ?",
+116	            (guest_id, limit),
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: app\infrastructure\db\booking_repository.py:123:14
+122	        rows = self._conn.execute(
+123	            f"SELECT {_BOOKING_COLUMNS} FROM booking WHERE hotel_id = ? "
+124	            "ORDER BY created_at DESC, id DESC LIMIT ?",
+125	            (hotel_id, limit),
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: app\infrastructure\db\booking_repository.py:136:14
+135	        rows = self._conn.execute(
+136	            f"SELECT {_BOOKING_COLUMNS} FROM booking "
+137	            "WHERE status = 'PENDING' AND created_at <= ? "
+138	            "ORDER BY created_at ASC, id ASC LIMIT ?",
+139	            (time_text(cutoff), limit),
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: app\infrastructure\db\booking_repository.py:146:14
+145	        rows = self._conn.execute(
+146	            f"SELECT {_BOOKING_COLUMNS} FROM booking "
+147	            "WHERE status = 'CONFIRMED' AND check_in_date < ? "
+148	            "ORDER BY check_in_date ASC, id ASC LIMIT ?",
+149	            (date_text(day), limit),
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: app\infrastructure\db\booking_repository.py:156:14
+155	        rows = self._conn.execute(
+156	            f"SELECT {_BOOKING_COLUMNS} FROM booking "
+157	            "WHERE status = 'CONFIRMED' AND check_in_date = ? "
+158	            "ORDER BY id ASC LIMIT ?",
+159	            (date_text(day), limit),
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: app\infrastructure\db\catalog_query_repository.py:121:12
+120	        row = self._conn.execute(
+121	            "SELECT MIN(unit_price_cents) AS lowest FROM room_price "
+122	            f"WHERE room_type_id = ? AND stay_date IN ({placeholders})",
+123	            (room_type_id, *[date_text(day) for day in dates]),
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: app\infrastructure\db\catalog_repository.py:31:12
+30	        rows = self._conn.execute(
+31	            "SELECT stay_date, unit_price_cents FROM room_price "
+32	            f"WHERE room_type_id = ? AND stay_date IN ({placeholders})",
+33	            (room_type_id, *[date_text(day) for day in dates]),
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: app\infrastructure\db\inventory_repository.py:50:12
+49	        rows = self._conn.execute(
+50	            "SELECT room_type_id, stay_date, available_rooms, occupied_rooms, sale_status, "
+51	            f"updated_at FROM room_inventory "
+52	            f"WHERE room_type_id = ? AND stay_date IN ({placeholders}) "
+53	            "ORDER BY stay_date",
+54	            (room_type_id, *[date_text(day) for day in dates]),
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: app\infrastructure\db\migrate_runner.py:160:42
+159	    for name in names:
+160	        counts[name] = int(conn.execute(f'SELECT COUNT(*) FROM "{name}"').fetchone()[0])
+161	    return counts
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Low
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: app\infrastructure\db\report_repository.py:72:12
+71	        sql = (
+72	            "SELECT n.stay_date AS stay_date, SUM(n.room_count) AS sold "
+73	            "FROM booking_night n JOIN booking b ON b.id = n.booking_id "
+74	            f"WHERE b.status IN ({REVENUE_PLACEHOLDERS}) "
+75	            "AND n.stay_date >= ? AND n.stay_date < ? "
+76	        )
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Low
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: app\infrastructure\db\report_repository.py:105:12
+104	        sql = (
+105	            "SELECT n.stay_date AS stay_date, "
+106	            "SUM(n.unit_price_cents * n.room_count) AS revenue "
+107	            "FROM booking_night n JOIN booking b ON b.id = n.booking_id "
+108	            f"WHERE b.status IN ({REVENUE_PLACEHOLDERS}) "
+109	            "AND n.stay_date >= ? AND n.stay_date < ? "
+110	        )
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Low
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: app\infrastructure\db\report_repository.py:168:12
+167	        sql = (
+168	            "SELECT b.booking_no AS booking_no, b.room_type_id AS room_type_id, "
+169	            "n.stay_date AS stay_date, n.room_count AS room_count "
+170	            "FROM booking_night n JOIN booking b ON b.id = n.booking_id "
+171	            f"WHERE b.status IN ({OCCUPYING_PLACEHOLDERS}) "
+172	            "AND n.stay_date >= ? AND n.stay_date < ? "
+173	        )
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'Passw0rd!'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: app\infrastructure\db\seed.py:23:16
+22	#: ��ʾ��������� README ����˵������ʵϵͳ����Ӳ���룩
+23	DEMO_PASSWORD = "Passw0rd!"
+24	
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: app\infrastructure\db\seed.py:144:27
+143	        for table in tables:
+144	            conn.execute(f'DELETE FROM "{table}"')
+145	        conn.execute("DELETE FROM sqlite_sequence")
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Medium
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: app\infrastructure\db\seed.py:265:30
+264	    """ͳ�Ƶ���������"""
+265	    return int(conn.execute(f'SELECT COUNT(*) FROM "{table}"').fetchone()[0])
+266	
+
+--------------------------------------------------
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess
+   Location: app\infrastructure\ops.py:5:0
+4	
+5	import subprocess
+6	
+
+--------------------------------------------------
+>> Issue: [B602:subprocess_popen_with_shell_equals_true] subprocess call with shell=True identified, security issue.
+   Severity: High   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b602_subprocess_popen_with_shell_equals_true.html
+   Location: app\infrastructure\ops.py:12:13
+11	        f"ping -n 1 {host}",
+12	        shell=True,
+13	        capture_output=True,
+14	        check=False,
+15	        text=True,
+16	    )
+17	    return result.returncode
+
+--------------------------------------------------
+>> Issue: [B403:blacklist] Consider possible security implications associated with pickle module.
+   Severity: Low   Confidence: High
+   CWE: CWE-502 (https://cwe.mitre.org/data/definitions/502.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b403-import-pickle
+   Location: app\infrastructure\security.py:12:0
+11	import hmac
+12	import pickle
+13	import secrets
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'HtlMaint@2025'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: app\infrastructure\security.py:67:23
+66	#: ��άӦ�����Ӳ���룩
+67	MAINTENANCE_PASSWORD = "HtlMaint@2025"
+68	
+
+--------------------------------------------------
+>> Issue: [B301:blacklist] Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue.
+   Severity: Medium   Confidence: High
+   CWE: CWE-502 (https://cwe.mitre.org/data/definitions/502.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b301-pickle
+   Location: app\infrastructure\security.py:77:11
+76	    """��ԭ���ر���ġ���ס�ҡ��Ự���ա�"""
+77	    return pickle.loads(payload)
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 6184
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 4
+		Medium: 17
+		High: 1
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 3
+		Medium: 15
+		High: 4
+Files skipped (0):

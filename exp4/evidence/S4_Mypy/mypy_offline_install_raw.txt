@@ -1,0 +1,10 @@
+﻿command=D:\NJU\softengineering\exp4\.venv\Scripts\python.exe -m pip install --no-index --find-links D:\NJU\softengineering\exp3\.wheels --disable-pip-version-check mypy exit_code=1
+Looking in links: d:\NJU\softengineering\exp3\.wheels
+python.exe : ERROR: Could not find a version that satisfies the requirement mypy (from versions: none)
+所在位置 行:53 字符: 9
++ $mOut = & $venvPy -m pip install --no-index --find-links $wheels --di ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERROR: Could no...versions: none):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ERROR: No matching distribution found for mypy

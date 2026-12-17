@@ -1,0 +1,19 @@
+{
+  "command": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu",
+    "-u",
+    "root",
+    "--",
+    "bash",
+    "-lc",
+    "apt-cache show gcc-13-plugin-dev 2>&1 | head -n 30; echo ---; ls /usr/lib/gcc/x86_64-linux-gnu/13/plugin/include 2>&1 | head"
+  ],
+  "exit_code": 0,
+  "started_utc": "2026-12-17T05:06:23.777861+00:00",
+  "python": "C:\\Users\\思虑\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "stdout_bytes": 1418,
+  "stderr_bytes": 0,
+  "execution_error": ""
+}

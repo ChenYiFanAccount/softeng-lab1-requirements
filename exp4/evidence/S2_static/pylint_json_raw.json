@@ -1,0 +1,15 @@
+[
+    {
+        "type": "refactor",
+        "module": "project.app.infrastructure.report_export",
+        "obj": "export_report",
+        "line": 13,
+        "column": 13,
+        "endLine": 13,
+        "endColumn": 46,
+        "path": "app\\infrastructure\\report_export.py",
+        "symbol": "consider-using-with",
+        "message": "Consider using 'with' for resource-allocating operations",
+        "message-id": "R1732"
+    }
+]

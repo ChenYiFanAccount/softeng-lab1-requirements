@@ -1,0 +1,2 @@
+elapsed_total_ms=3108
+assert_elapsed_lt_5s=True

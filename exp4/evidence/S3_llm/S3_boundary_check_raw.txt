@@ -1,0 +1,17 @@
+﻿--- git status --short ---
+?? exp4/
+?? homework/
+--- git status --short -- exp1 exp2 exp3 ---
+
+--- git diff --stat ---
+
+project_file_count=108
+project_bad_file_count=0
+--- analyze/deepseek-flash tree ---
+D:\NJU\softengineering\exp4\analyze\deepseek-flash\candidates.json|2379
+D:\NJU\softengineering\exp4\analyze\deepseek-flash\README.md|1548
+D:\NJU\softengineering\exp4\analyze\deepseek-flash\S3_llm_analysis.md|15979
+D:\NJU\softengineering\exp4\analyze\deepseek-flash\raw\S3_model_raw_batch1.txt|3773
+D:\NJU\softengineering\exp4\analyze\deepseek-flash\raw\S3_model_raw_batch2.txt|4099
+D:\NJU\softengineering\exp4\analyze\deepseek-flash\raw\S3_model_raw_batch3.txt|3128
+D:\NJU\softengineering\exp4\analyze\deepseek-flash\raw\S3_model_raw_batch4.txt|2439

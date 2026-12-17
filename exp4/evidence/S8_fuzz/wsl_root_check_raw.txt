@@ -1,0 +1,15 @@
+command: wsl.exe -d Ubuntu -u root -- bash -lc id; command -v apt-get; command -v make; command -v curl || true; command -v git || true
+exit_code: 0
+started_utc: 2026-12-17T05:01:45.356424+00:00
+python: C:\Users\思虑\AppData\Local\Programs\Python\Python312\python.exe (3.12.6)
+--- stdout ---
+uid=0(root) gid=0(root) groups=0(root)
+/usr/bin/apt-get
+/usr/bin/make
+/usr/bin/curl
+/usr/bin/git
+
+--- stderr ---
+
+--- execution error ---
+

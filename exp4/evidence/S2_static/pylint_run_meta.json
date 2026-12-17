@@ -1,0 +1,66 @@
+[
+  {
+    "label": "text",
+    "command": [
+      "D:\\NJU\\softengineering\\exp3\\.venv\\Scripts\\python.exe",
+      "-m",
+      "pylint",
+      "app",
+      "--rcfile=.pylintrc",
+      "--output-format=text"
+    ],
+    "cwd": "D:\\NJU\\softengineering\\exp4\\project",
+    "pylint_python": "D:\\NJU\\softengineering\\exp3\\.venv\\Scripts\\python.exe",
+    "pylinthome": "D:\\NJU\\softengineering\\exp4\\evidence\\pylint_home",
+    "elapsed_seconds": 4.526,
+    "exit_code": 8,
+    "stdout_path": "D:\\NJU\\softengineering\\exp4\\evidence\\S2_static\\pylint_text_raw.txt",
+    "stderr_path": "D:\\NJU\\softengineering\\exp4\\evidence\\S2_static\\pylint_text_raw_stderr.txt",
+    "stdout_chars": 331,
+    "stderr_chars": 0,
+    "stdout_sha256": "871ce6509d78ea6554004fad446636a1df3f831de97d609e101888f6c6a3bc71"
+  },
+  {
+    "label": "json",
+    "command": [
+      "D:\\NJU\\softengineering\\exp3\\.venv\\Scripts\\python.exe",
+      "-m",
+      "pylint",
+      "app",
+      "--rcfile=.pylintrc",
+      "--output-format=json"
+    ],
+    "cwd": "D:\\NJU\\softengineering\\exp4\\project",
+    "pylint_python": "D:\\NJU\\softengineering\\exp3\\.venv\\Scripts\\python.exe",
+    "pylinthome": "D:\\NJU\\softengineering\\exp4\\evidence\\pylint_home",
+    "elapsed_seconds": 4.4271,
+    "exit_code": 8,
+    "stdout_path": "D:\\NJU\\softengineering\\exp4\\evidence\\S2_static\\pylint_json_raw.json",
+    "stderr_path": "D:\\NJU\\softengineering\\exp4\\evidence\\S2_static\\pylint_json_raw_json_stderr.txt",
+    "stdout_chars": 435,
+    "stderr_chars": 0,
+    "stdout_sha256": "1aee90b6321c33f70fffa996fe5803dd1919f028df5c552506eacb4c8158afca"
+  },
+  {
+    "label": "reports",
+    "command": [
+      "D:\\NJU\\softengineering\\exp3\\.venv\\Scripts\\python.exe",
+      "-m",
+      "pylint",
+      "app",
+      "--rcfile=.pylintrc",
+      "--output-format=text",
+      "--reports=y"
+    ],
+    "cwd": "D:\\NJU\\softengineering\\exp4\\project",
+    "pylint_python": "D:\\NJU\\softengineering\\exp3\\.venv\\Scripts\\python.exe",
+    "pylinthome": "D:\\NJU\\softengineering\\exp4\\evidence\\pylint_home",
+    "elapsed_seconds": 4.4063,
+    "exit_code": 8,
+    "stdout_path": "D:\\NJU\\softengineering\\exp4\\evidence\\S2_static\\pylint_reports_raw.txt",
+    "stderr_path": "D:\\NJU\\softengineering\\exp4\\evidence\\S2_static\\pylint_reports_raw_stderr.txt",
+    "stdout_chars": 10532,
+    "stderr_chars": 0,
+    "stdout_sha256": "a7d2489b98c1b16679740c484d7442def22b1bbc6391fd25da4249a1bfef2f82"
+  }
+]

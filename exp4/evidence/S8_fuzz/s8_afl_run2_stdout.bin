@@ -1,0 +1,131 @@
+=== fuzz start (run2) ===
+[0;36mafl-fuzz++5.03c[0m
+[0;32mLicensed under AGPL-3.0-or-later. A (good cause donation) commercial license is
+available to companies that do not want to use the AGPL, see LICENSE.COMMERCIAL.
+[0m[1;92m[+] [0mAFL++ is maintained by Marc "van Hauser" Heuse, Dominik Maier, Andrea Fioraldi and Heiko "hexcoder" Eißfeldt[0m
+[1;92m[+] [0mAFL++ is open source, get it at https://github.com/AFLplusplus/AFLplusplus[0m
+[1;92m[+] [0mNOTE: AFL++ >= v3 has changed defaults and behaviours - see README.md[0m
+[1;92m[+] [0mNo -M/-S set, autoconfiguring for "-S default"[0m
+[1;94m[*] [0mGetting to work...[0m
+[1;92m[+] [0mUsing exploration-based constant power schedule (EXPLORE)[0m
+[1;92m[+] [0mEnabled testcache with 50 MB[0m
+[1;92m[+] [0mGenerating fuzz data with a length of min=1 max=1048576[0m
+[1;92m[+] [0mFrameShift status: enabled (10% overhead configured)[0m
+[1;94m[*] [0mChecking core_pattern...[0m
+
+[1;91m[-] [0mYour system is configured to send core dump notifications to an
+    external utility. This will cause issues: there will be an extended delay
+    between stumbling upon a crash and having this information relayed to the
+    fuzzer via the standard waitpid() API.
+    If you're just experimenting, set 'AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES=1'.
+
+    To avoid having crashes misinterpreted as timeouts, please 
+    temporarily modify /proc/sys/kernel/core_pattern, like so:
+
+    echo core | sudo tee /proc/sys/kernel/core_pattern
+[1;92m[+] [0mLooks like we're not running on a tty, so I'll be a bit less verbose.[0m
+[1;92m[+] [0mYou have 32 CPU cores and 1 runnable tasks (utilization: 3%).[0m
+[1;92m[+] [0mTry parallel jobs - see docs/fuzzing_in_depth.md#c-using-multiple-cores[0m
+[1;94m[*] [0mSetting up output directories...[0m
+[1;93m[!] [1;97mWARNING: [0mNot binding to a CPU core (AFL_NO_AFFINITY set).[0m
+[1;94m[*] [0mValidating target binary...[0m
+[1;94m[*] [0mScanning '/mnt/d/NJU/softengineering/exp4/test/fuzz/seeds'...[0m
+[1;94m[*] [0mCreating hard links for all input files...[0m
+[1;92m[+] [0mLoaded a total of 2 seeds.[0m
+[1;92m[+] [0mCoverage target: /mnt/d/NJU/softengineering/exp4/test/fuzz/target/booking_parse[0m
+[1;94m[*] [0mNo auto-generated dictionary tokens to reuse.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000000,time:0,execs:0,orig:room_101.txt'...[0m
+[1;90m    len = 18, map size = 13, exec speed = 669 us, hash = 0996fe211b2aa4e9
+[0m[1;94m[*] [0mAttempting dry run with 'id:000001,time:0,execs:0,orig:room_999.txt'...[0m
+[1;90m    len = 18, map size = 13, exec speed = 529 us, hash = 0996fe211b2aa4e9
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;92m[+] [0mAll test cases processed.[0m
+[1;93m[!] [1;97mWARNING: [0m[1;91mSome test cases look useless. Consider using a smaller set.[0m
+[1;92m[+] [0mHere are some useful stats:
+
+[1;90m    Test case count : [0m0 favored, 0 variable, 1 ignored, 2 total
+[1;90m       Bitmap range : [0m13 to 13 bits (average: 13.00 bits)
+[1;90m        Exec timing : [0m669 to 669 us (average: 599 us)
+[0m
+[1;94m[*] [0m-t option specified. We'll use an exec timeout of 5000 ms.[0m
+[1;92m[+] [0mAll set and ready to roll![0m
+[1;94m[*] [0mFuzzing test case #0 (2 total, 0 crashes saved[0m, state: started :-), mode=explore, perf_score=100, weight=3, favorite=0, was_fuzzed=0, exec_us=669, hits=0, map=13, ascii=0, run_time=0:00:00:00, cvg=0.02%) FS (t=0:00:00:00 (0.00%), st=0, avg=0 ms, found=0/0)...[0m
+[1;94m[*] [0mFuzzing test case #2 (4 total, [0;31m2 crashes saved[0m, state: started :-), mode=explore, perf_score=100, weight=1, favorite=1, was_fuzzed=0, exec_us=481, hits=0, map=4, ascii=0, run_time=0:00:00:11, cvg=0.02%) FS (t=0:00:00:00 (0.01%), st=2, avg=1 ms, found=0/1)...[0m
+[1;94m[*] [0mFuzzing test case #3 (4 total, [0;31m2 crashes saved[0m, state: started :-), mode=explore, perf_score=100, weight=1, favorite=1, was_fuzzed=0, exec_us=517, hits=0, map=12, ascii=0, run_time=0:00:00:17, cvg=0.02%) FS (t=0:00:00:00 (0.01%), st=4, avg=1 ms, found=0/2)...[0m
+[?25h[1;91m
+
++++ Testing aborted programmatically +++
+[0m[1;93m[!] [0mTime limit was reached
+[1;94m[*] [0mStatistics: 5 new corpus items found, 0.03% coverage achieved, 2 crashes saved, 0 timeouts saved, total runtime 0 days, 0 hrs, 0 min, 30 sec[0m
+[1;94m[*] [0mWriting /root/afl-out-s8-run2/default/fastresume.bin ...[0m
+[1;92m[+] [0mfastresume.bin successfully written with 287547 bytes.[0m
+[1;92m[+] [0mWe're done here. Have a nice day!
+[0m
+afl_exit_code=0
+=== fuzzer_stats ===
+start_time        : 1797484195
+last_update       : 1797484225
+run_time          : 30
+fuzzer_pid        : 564
+cycles_done       : 0
+cycles_wo_finds   : 0
+time_wo_finds     : 16
+fuzz_time         : 26
+calibration_time  : 0
+cmplog_time       : 0
+cmplog_tightness  : 0
+cmplog_tight_new  : 0
+cmplog_size_derive: 0
+sync_time         : 0
+trim_time         : 3
+table_time        : 0
+execs_done        : 445
+execs_per_sec     : 14.71
+execs_ps_last_min : 0.00
+corpus_count      : 7
+corpus_favored    : 2
+corpus_found      : 5
+corpus_imported   : 0
+corpus_variable   : 0
+corpus_disabled   : 1
+max_depth         : 3
+cur_item          : 3
+pending_favs      : 1
+pending_total     : 4
+stability         : 100.00%
+bitmap_cvg        : 0.03%
+saved_crashes     : 2
+saved_hangs       : 0
+total_tmout       : 0
+last_find         : 1797484218
+last_crash        : 1797484199
+last_hang         : 0
+execs_since_crash : 418
+last_edge_execs   : 234
+last_edge_find    : 1797484214
+exec_timeout      : 5000
+slowest_exec_ms   : 1
+peak_rss_mb       : 4
+cpu_affinity      : -1
+edges_found       : 17
+total_edges       : 65536
+var_byte_count    : 0
+havoc_expansion   : 0
+auto_dict_entries : 0
+testcache_size    : 139
+testcache_count   : 6
+testcache_evict   : 0
+testcache_hits    : 261
+testcache_misses  : 110
+afl_banner        : /mnt/d/NJU/softengineering/exp4/test/fuzz/target/booking_parse
+afl_version       : ++5.03c
+target_mode       : shmem_testcase default
+command_line      : /root/afl-build/AFLplusplus-5.03c/afl-fuzz -i /mnt/d/NJU/softengineering/exp4/test/fuzz/seeds -o /root/afl-out-s8-run2 -V 30 -z -m none -t 5000 -- /mnt/d/NJU/softengineering/exp4/test/fuzz/target/booking_parse
+starved_count     : 0
+=== crash files ===
+README.txt 702 bytes
+id:000000,sig:06,src:000000,time:2034,execs:14,op:trim,rep:0 14 bytes
+id:000001,sig:06,src:000000,time:4154,execs:27,op:havoc,rep:5 25 bytes
+=== hang files ===
+=== queue count ===
+7

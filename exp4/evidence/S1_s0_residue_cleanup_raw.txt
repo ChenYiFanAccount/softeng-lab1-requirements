@@ -1,0 +1,4 @@
+project files before cleanup=674
+exp3-test-* dirs removed=279
+random-named 4-byte temp files removed=8
+project files after cleanup=108

@@ -1,0 +1,19 @@
+command: wsl.exe -d Ubuntu -- bash -lc id; sudo -n true 2>&1; echo sudo_rc=\True; apt-cache policy afl++ 2>&1 | head -n 8; ls /usr/bin/afl* 2>/dev/null || true
+exit_code: 0
+started_utc: 2026-12-17T05:01:34.074186+00:00
+python: C:\Users\思虑\AppData\Local\Programs\Python\Python312\python.exe (3.12.6)
+--- stdout ---
+uid=1000(ubuntu) gid=1000(ubuntu) groups=1000(ubuntu),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users),1001(docker)
+sudo: a password is required
+sudo_rc=True
+afl++:
+  Installed: (none)
+  Candidate: 4.09c-1ubuntu3
+  Version table:
+     4.09c-1ubuntu3 500
+        500 http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages
+
+--- stderr ---
+
+--- execution error ---
+

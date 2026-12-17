@@ -1,0 +1,29 @@
+lto-wrapper: warning: using serial compilation of 7 LTRANS jobs
+lto-wrapper: note: see the ‘-flto’ option documentation for more information
+lto-wrapper: warning: using serial compilation of 2 LTRANS jobs
+lto-wrapper: note: see the ‘-flto’ option documentation for more information
+lto-wrapper: warning: using serial compilation of 2 LTRANS jobs
+lto-wrapper: note: see the ‘-flto’ option documentation for more information
+lto-wrapper: warning: using serial compilation of 2 LTRANS jobs
+lto-wrapper: note: see the ‘-flto’ option documentation for more information
+make[1]: warning: -j0 forced in submake: resetting jobserver mode.
+GNUmakefile.llvm:82: [!] llvm_mode needs llvm-config, which was not found. Set LLVM_CONFIG to its path and retry.
+GNUmakefile.llvm:148: we have trouble finding clang - llvm-config is not helping us
+GNUmakefile.llvm:163: we have trouble finding clang++ - llvm-config is not helping us
+make[1]: --includedir: No such file or directory
+make[1]: --includedir: No such file or directory
+make[1]: --includedir: No such file or directory
+instrumentation/afl-compiler-rt.o.c:2605:1: warning: constructor priorities from 0 to 100 are reserved for the implementation [-Wprio-ctor-dtor]
+ 2605 | __attribute__((constructor(EARLY_FS_PRIO))) void __early_forkserver(void) {
+      | ^~~~~~~~~~~~~
+instrumentation/afl-compiler-rt.o.c:2613:1: warning: constructor priorities from 0 to 100 are reserved for the implementation [-Wprio-ctor-dtor]
+ 2613 | __attribute__((constructor(CTOR_PRIO))) void __afl_auto_early(void) {
+      | ^~~~~~~~~~~~~
+instrumentation/afl-compiler-rt.o.c:2628:1: warning: constructor priorities from 0 to 100 are reserved for the implementation [-Wprio-ctor-dtor]
+ 2628 | __attribute__((constructor(1))) void __afl_auto_second(void) {
+      | ^~~~~~~~~~~~~
+make[1]: --includedir: No such file or directory
+make[1]: --includedir: No such file or directory
+make[1]: *** [GNUmakefile.gcc_plugin:142: test_deps] Error 1
+make: [GNUmakefile:382: gcc_plugin] Error 2 (ignored)
+make: *** [GNUmakefile:731: test_build] Error 1

@@ -1,0 +1,17 @@
+# coverage-run-exp3-venv
+# Interpreter: D:\NJU\softengineering\exp3\.venv\Scripts\python.exe
+# CWD: D:\NJU\softengineering\exp4\project
+# Command: D:\NJU\softengineering\exp3\.venv\Scripts\python.exe -m coverage run --source=app -m unittest discover -s tests -t tests
+# ExitCode: 0
+# ElapsedSeconds: 4.8998
+===== STDOUT =====
+elapsed_total_ms=3102
+assert_elapsed_lt_5s=True
+
+===== STDERR =====
+..................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 178 tests in 4.046s
+
+OK
+

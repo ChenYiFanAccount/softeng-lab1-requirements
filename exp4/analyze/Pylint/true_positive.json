@@ -1,0 +1,9 @@
+{
+  "1": {
+    "CWE": "CWE-772",
+    "name": "Resource Leak (Unclosed File Handle)",
+    "File": "app/infrastructure/report_export.py",
+    "Line": "13",
+    "At": "    handle = open(path, \"w\", encoding=\"utf-8\")"
+  }
+}

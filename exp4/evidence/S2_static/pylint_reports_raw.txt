@@ -1,0 +1,160 @@
+************* Module project.app.infrastructure.report_export
+app\infrastructure\report_export.py:13:13: R1732: Consider using 'with' for resource-allocating operations (consider-using-with)
+
+
+Report
+======
+2998 statements analysed.
+
+Statistics by type
+------------------
+
++---------+-------+-----------+-----------+------------+---------+
+|type     |number |old number |difference |%documented |%badname |
++=========+=======+===========+===========+============+=========+
+|module   |59     |59         |=          |100.00      |0.00     |
++---------+-------+-----------+-----------+------------+---------+
+|class    |93     |93         |=          |100.00      |0.00     |
++---------+-------+-----------+-----------+------------+---------+
+|method   |306    |306        |=          |100.00      |0.00     |
++---------+-------+-----------+-----------+------------+---------+
+|function |83     |83         |=          |100.00      |0.00     |
++---------+-------+-----------+-----------+------------+---------+
+
+
+
+External dependencies
+---------------------
+::
+
+    app 
+      \-application 
+      | \-account_service (project.app.ui.session)
+      | \-actor (project.app.application,project.app.application.account_service,project.app.application.admin_service,project.app.application.booking_service,project.app.application.fulfillment_service,project.app.application.inventory_service,project.app.infrastructure.db.catalog_repository,project.app.ui.session)
+      | \-admin_service (project.app.ui.session)
+      | \-audit_service (project.app.ui.session)
+      | \-booking_service (project.app.application,project.app.application.fulfillment_service,project.app.ui.session)
+      | \-catalog_service (project.app.ui.screens.results,project.app.ui.session)
+      | \-clock (project.app.application,project.app.application.admin_service,project.app.application.booking_service,project.app.application.fulfillment_service,project.app.application.inventory_service,project.app.ui.session)
+      | \-commands (project.app.application,project.app.application.booking_service,project.app.ui.screens.my_orders,project.app.ui.screens.results)
+      | \-errors (project.app.application,project.app.application.booking_service,project.app.application.inventory_service)
+      | \-fulfillment_service (project.app.application)
+      | \-inventory_service (project.app.application,project.app.ui.session)
+      | \-reconcile_service (project.app.application,project.app.ui.session)
+      | \-report_service (project.app.application,project.app.ui.session)
+      \-domain 
+      | \-enums (project.app.application.account_service,project.app.application.actor,project.app.application.admin_service,project.app.application.booking_service,project.app.application.fulfillment_service,project.app.application.inventory_service,project.app.domain,project.app.domain.models,project.app.domain.services,project.app.domain.state_machine,project.app.infrastructure.db.booking_repository,project.app.infrastructure.db.report_repository,project.app.infrastructure.db.seed,project.app.ui.app,project.app.ui.format,project.app.ui.screens.hotel_console,project.app.ui.screens.my_orders,project.app.ui.session)
+      | \-errors (project.app.application.account_service,project.app.application.admin_service,project.app.application.booking_service,project.app.application.catalog_service,project.app.application.errors,project.app.application.fulfillment_service,project.app.application.inventory_service,project.app.domain,project.app.domain.inventory,project.app.domain.models,project.app.domain.pricing,project.app.domain.services,project.app.domain.state_machine,project.app.infrastructure.db.catalog_repository,project.app.infrastructure.db.inventory_repository,project.app.ui.screens.admin,project.app.ui.screens.audit,project.app.ui.screens.hotel_console,project.app.ui.screens.inventory_admin,project.app.ui.screens.login,project.app.ui.screens.my_orders,project.app.ui.screens.reconcile,project.app.ui.screens.reports,project.app.ui.screens.results,project.app.ui.screens.search,project.app.ui.session)
+      | \-inventory (project.app.domain,project.app.domain.services)
+      | \-models (project.app.application.admin_service,project.app.application.audit_service,project.app.application.booking_service,project.app.application.inventory_service,project.app.domain,project.app.domain.inventory,project.app.domain.pricing,project.app.domain.repositories,project.app.domain.services,project.app.domain.state_machine,project.app.infrastructure.db.audit_repository,project.app.infrastructure.db.booking_repository,project.app.infrastructure.db.inventory_repository)
+      | \-pricing (project.app.application.booking_service,project.app.application.catalog_service,project.app.domain,project.app.domain.services)
+      | \-repositories (project.app.domain,project.app.domain.services,project.app.infrastructure.db.audit_repository,project.app.infrastructure.db.booking_repository,project.app.infrastructure.db.inventory_repository)
+      | \-services (project.app.domain)
+      | \-state_machine (project.app.application.booking_service,project.app.domain,project.app.domain.services)
+      \-infrastructure 
+      | \-db 
+      | | \-account_repository (project.app.application.account_service)
+      | | \-audit_repository (project.app.application.admin_service,project.app.application.audit_service,project.app.application.booking_service,project.app.application.inventory_service)
+      | | \-booking_repository (project.app.application.booking_service,project.app.application.fulfillment_service)
+      | | \-catalog_query_repository (project.app.application.admin_service,project.app.application.catalog_service)
+      | | \-catalog_repository (project.app.application.booking_service,project.app.application.inventory_service,project.app.ui.session)
+      | | \-connection (project.app.application.booking_service,project.app.application.inventory_service,project.app.infrastructure.db.seed,project.app.ui.app)
+      | | \-hotel_repository (project.app.application.admin_service)
+      | | \-inventory_repository (project.app.application.booking_service,project.app.application.catalog_service,project.app.application.inventory_service)
+      | | \-mapping (project.app.application.booking_service,project.app.application.inventory_service,project.app.infrastructure.db.account_repository,project.app.infrastructure.db.audit_repository,project.app.infrastructure.db.booking_repository,project.app.infrastructure.db.catalog_query_repository,project.app.infrastructure.db.catalog_repository,project.app.infrastructure.db.hotel_repository,project.app.infrastructure.db.inventory_repository,project.app.infrastructure.db.report_repository)
+      | | \-report_repository (project.app.application.reconcile_service,project.app.application.report_service)
+      | \-security (project.app.application.account_service,project.app.infrastructure.db.seed,project.app.ui.session)
+      \-ui 
+        \-format (project.app.ui.screens.admin,project.app.ui.screens.audit,project.app.ui.screens.base,project.app.ui.screens.hotel_console,project.app.ui.screens.inventory_admin,project.app.ui.screens.my_orders,project.app.ui.screens.reports,project.app.ui.screens.results)
+        \-screens 
+        | \-admin (project.app.ui.app)
+        | \-audit (project.app.ui.app)
+        | \-base (project.app.ui.app,project.app.ui.screens.admin,project.app.ui.screens.audit,project.app.ui.screens.hotel_console,project.app.ui.screens.inventory_admin,project.app.ui.screens.login,project.app.ui.screens.my_orders,project.app.ui.screens.reconcile,project.app.ui.screens.reports,project.app.ui.screens.results,project.app.ui.screens.search)
+        | \-hotel_console (project.app.ui.app)
+        | \-inventory_admin (project.app.ui.app)
+        | \-login (project.app.ui.app)
+        | \-my_orders (project.app.ui.app)
+        | \-reconcile (project.app.ui.app)
+        | \-reports (project.app.ui.app)
+        | \-results (project.app.ui.app)
+        | \-search (project.app.ui.app)
+        \-session (project.app.ui.app)
+        \-theme (project.app.ui.app,project.app.ui.screens.base)
+
+
+
+7572 lines have been analyzed
+
+Raw metrics
+-----------
+
++----------+-------+------+---------+-----------+
+|type      |number |%     |previous |difference |
++==========+=======+======+=========+===========+
+|code      |4900   |64.71 |NC       |NC         |
++----------+-------+------+---------+-----------+
+|docstring |1580   |20.87 |NC       |NC         |
++----------+-------+------+---------+-----------+
+|comment   |74     |0.98  |NC       |NC         |
++----------+-------+------+---------+-----------+
+|empty     |1018   |13.44 |NC       |NC         |
++----------+-------+------+---------+-----------+
+
+
+
+Duplication
+-----------
+
++-------------------------+------+---------+-----------+
+|                         |now   |previous |difference |
++=========================+======+=========+===========+
+|nb duplicated lines      |0     |0        |=          |
++-------------------------+------+---------+-----------+
+|percent duplicated lines |0.000 |0.000    |=          |
++-------------------------+------+---------+-----------+
+
+
+
+Messages by category
+--------------------
+
++-----------+-------+---------+-----------+
+|type       |number |previous |difference |
++===========+=======+=========+===========+
+|convention |0      |0        |=          |
++-----------+-------+---------+-----------+
+|refactor   |1      |1        |=          |
++-----------+-------+---------+-----------+
+|warning    |0      |0        |=          |
++-----------+-------+---------+-----------+
+|error      |0      |0        |=          |
++-----------+-------+---------+-----------+
+
+
+
+% errors / warnings by module
+-----------------------------
+
++-----------------------------------------+------+--------+---------+-----------+
+|module                                   |error |warning |refactor |convention |
++=========================================+======+========+=========+===========+
+|project.app.infrastructure.report_export |0.00  |0.00    |100.00   |0.00       |
++-----------------------------------------+------+--------+---------+-----------+
+
+
+
+Messages
+--------
+
++--------------------+------------+
+|message id          |occurrences |
++====================+============+
+|consider-using-with |1           |
++--------------------+------------+
+
+
+
+
+--------------------------------------------------------------------
+Your code has been rated at 10.00/10 (previous run: 10.00/10, +0.00)
+

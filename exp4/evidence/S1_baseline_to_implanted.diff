@@ -1,0 +1,100 @@
+diff --git a/exp3/code/app/infrastructure/db/hotel_repository.py b/exp4/project/app/infrastructure/db/hotel_repository.py
+index 817fc11..7bd2cc9 100644
+--- a/exp3/code/app/infrastructure/db/hotel_repository.py
++++ b/exp4/project/app/infrastructure/db/hotel_repository.py
+@@ -23,7 +23,7 @@ class SqliteHotelAdminRepository:
+         row = self._conn.execute(
+             "SELECT audit_status FROM hotel WHERE id = ?", (hotel_id,)
+         ).fetchone()
+-        return None if row is None else str(row["audit_status"])
++        return str(row["audit_status"])
+ 
+     def set_audit_status(
+         self,
+diff --git a/exp4/project/app/infrastructure/ops.py b/exp4/project/app/infrastructure/ops.py
+new file mode 100644
+index 0000000..33ee0e1
+--- /dev/null
++++ b/exp4/project/app/infrastructure/ops.py
+@@ -0,0 +1,17 @@
++"""运维辅助：检查主机网络连通性。"""
++
++from __future__ import annotations
++
++import subprocess
++
++
++def ping_host(host: str) -> int:
++    """检查给定主机的连通性，返回 ping 命令退出码。"""
++    result = subprocess.run(
++        f"ping -n 1 {host}",
++        shell=True,
++        capture_output=True,
++        check=False,
++        text=True,
++    )
++    return result.returncode
+diff --git a/exp4/project/app/infrastructure/report_export.py b/exp4/project/app/infrastructure/report_export.py
+new file mode 100644
+index 0000000..a03998d
+--- /dev/null
++++ b/exp4/project/app/infrastructure/report_export.py
+@@ -0,0 +1,16 @@
++"""报表导出：把统计结果写成 CSV 文本（运营后台导出用）。"""
++
++from __future__ import annotations
++
++from typing import Iterable
++
++#: 导出过程中持有的文件句柄（导出结束后未关闭）
++_OPEN_EXPORTS: list[object] = []
++
++
++def export_report(path: str, rows: Iterable[list[str]]) -> None:
++    """把统计报表行写入给定路径的 CSV 文件。"""
++    handle = open(path, "w", encoding="utf-8")
++    for row in rows:
++        handle.write(",".join(row) + "\n")
++    _OPEN_EXPORTS.append(handle)
+diff --git a/exp3/code/app/infrastructure/security.py b/exp4/project/app/infrastructure/security.py
+index e886059..1a077a1 100644
+--- a/exp3/code/app/infrastructure/security.py
++++ b/exp4/project/app/infrastructure/security.py
+@@ -9,6 +9,7 @@ from __future__ import annotations
+ 
+ import hashlib
+ import hmac
++import pickle
+ import secrets
+ 
+ #: PBKDF2 迭代次数；写进哈希串，便于日后只升不降
+@@ -60,3 +61,17 @@ def verify_password(password: str, encoded: str) -> bool:
+         return False
+     actual = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, iterations)
+     return hmac.compare_digest(actual, expected)
++
++
++#: 运维应急口令（硬编码）
++MAINTENANCE_PASSWORD = "HtlMaint@2025"
++
++
++def verify_maintenance_password(password: str) -> bool:
++    """校验运维应急口令。"""
++    return password == MAINTENANCE_PASSWORD
++
++
++def load_remembered_session(payload: bytes) -> object:
++    """还原本地保存的“记住我”会话快照。"""
++    return pickle.loads(payload)
+diff --git a/exp3/code/app/ui/app.py b/exp4/project/app/ui/app.py
+index 8f0b06e..3eb8b72 100644
+--- a/exp3/code/app/ui/app.py
++++ b/exp4/project/app/ui/app.py
+@@ -173,6 +173,7 @@ def run(db_path: str | None = None, conn: sqlite3.Connection | None = None) -> i
+     finally:
+         if own_conn:
+             connection.close()
++            connection.close()
+     return 0
+ 
+ 

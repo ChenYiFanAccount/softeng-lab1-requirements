@@ -1,0 +1,19 @@
+{
+  "command": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu",
+    "-u",
+    "root",
+    "--",
+    "bash",
+    "-lc",
+    "dpkg -i /mnt/d/NJU/softengineering/exp4/evidence/S8_fuzz/debs/libgmp-dev_*.deb /mnt/d/NJU/softengineering/exp4/evidence/S8_fuzz/debs/libmpfr-dev_*.deb /mnt/d/NJU/softengineering/exp4/evidence/S8_fuzz/debs/libmpc-dev_*.deb /mnt/d/NJU/softengineering/exp4/evidence/S8_fuzz/debs/gcc-13-plugin-dev_*.deb"
+  ],
+  "exit_code": 1,
+  "started_utc": "2026-12-17T05:06:48.007639+00:00",
+  "python": "C:\\Users\\思虑\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "stdout_bytes": 806,
+  "stderr_bytes": 1482,
+  "execution_error": ""
+}

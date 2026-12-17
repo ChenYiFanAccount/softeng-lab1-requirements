@@ -1,0 +1,19 @@
+{
+  "command": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu",
+    "-u",
+    "root",
+    "--",
+    "bash",
+    "-lc",
+    "cd /root/afl-build/AFLplusplus-5.03c && export AFL_PATH=/root/afl-build/AFLplusplus-5.03c AFL_CC=gcc AFL_USE_ASAN=1 && ./afl-gcc-fast -O1 -g -fno-omit-frame-pointer -fstack-protector-all -fsanitize=address /mnt/d/NJU/softengineering/exp4/test/fuzz/target/booking_parse.c -o /mnt/d/NJU/softengineering/exp4/test/fuzz/target/booking_parse && ls -l /mnt/d/NJU/softengineering/exp4/test/fuzz/target/booking_parse"
+  ],
+  "exit_code": 0,
+  "started_utc": "2026-12-17T05:08:11.469115+00:00",
+  "python": "C:\\Users\\思虑\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "stdout_bytes": 110,
+  "stderr_bytes": 0,
+  "execution_error": ""
+}

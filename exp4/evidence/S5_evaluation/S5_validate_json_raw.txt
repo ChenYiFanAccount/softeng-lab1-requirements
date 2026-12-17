@@ -1,0 +1,17 @@
+﻿analyze\Pylint\true_positive.json: items=1 numbering=[1] ok=True
+  item 1: CWE=CWE-772 FileExists=True Line=13 AtFoundInFile=True
+analyze\Pylint\false_positive.json: items=0 numbering=[] ok=True
+analyze\deepseek-flash\true_positive.json: items=5 numbering=[1, 2, 3, 4, 5] ok=True
+  item 1: CWE=CWE-675 FileExists=True Line=174 AtFoundInFile=True
+  item 2: CWE=CWE-476 FileExists=True Line=26 AtFoundInFile=True
+  item 3: CWE=CWE-798 FileExists=True Line=67 AtFoundInFile=True
+  item 4: CWE=CWE-78 FileExists=True Line=11 AtFoundInFile=True
+  item 5: CWE=CWE-502 FileExists=True Line=77 AtFoundInFile=True
+analyze\deepseek-flash\false_positive.json: items=0 numbering=[] ok=True
+analyze\Bandit\true_positive.json: items=3 numbering=[1, 2, 3] ok=True
+  item 1: CWE=CWE-78 FileExists=True Line=12 AtFoundInFile=True
+  item 2: CWE=CWE-502 FileExists=True Line=77 AtFoundInFile=True
+  item 3: CWE=CWE-259 FileExists=True Line=67 AtFoundInFile=True
+analyze\Bandit\false_positive.json: items=1 numbering=[1] ok=True
+  item 1: CWE=CWE-89 FileExists=True Line=83 AtFoundInFile=True
+ALL_OK=True

@@ -1,0 +1,12 @@
+make[1]: warning: -j0 forced in submake: resetting jobserver mode.
+GNUmakefile.llvm:82: [!] llvm_mode needs llvm-config, which was not found. Set LLVM_CONFIG to its path and retry.
+GNUmakefile.llvm:148: we have trouble finding clang - llvm-config is not helping us
+GNUmakefile.llvm:163: we have trouble finding clang++ - llvm-config is not helping us
+make[1]: --includedir: No such file or directory
+aflpp_driver.c:159:1: warning: constructor priorities from 0 to 100 are reserved for the implementation [-Wprio-ctor-dtor]
+  159 | __attribute__((constructor(0))) static void __decide_deferred_forkserver(void) {
+      | ^~~~~~~~~~~~~
+aflpp_driver.c: In function ‘LLVMFuzzerRunDriver’:
+aflpp_driver.c:375:5: warning: ignoring return value of ‘system’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  375 |     system(cmd);
+      |     ^~~~~~~~~~~

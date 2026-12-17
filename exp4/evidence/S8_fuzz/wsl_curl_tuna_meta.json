@@ -1,0 +1,19 @@
+{
+  "command": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu",
+    "-u",
+    "root",
+    "--",
+    "bash",
+    "-lc",
+    "curl -I -m 12 https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ 2>&1 | head -n 12; echo curl_rc=$?"
+  ],
+  "exit_code": 0,
+  "started_utc": "2026-12-17T05:03:05.809741+00:00",
+  "python": "C:\\Users\\思虑\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "stdout_bytes": 1253,
+  "stderr_bytes": 0,
+  "execution_error": ""
+}

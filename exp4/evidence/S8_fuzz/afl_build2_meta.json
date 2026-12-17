@@ -1,0 +1,19 @@
+{
+  "command": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu",
+    "-u",
+    "root",
+    "--",
+    "bash",
+    "-lc",
+    "cd /root/afl-build/AFLplusplus-5.03c && make -j2 all"
+  ],
+  "exit_code": 0,
+  "started_utc": "2026-12-17T05:07:00.200759+00:00",
+  "python": "C:\\Users\\思虑\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "stdout_bytes": 4382,
+  "stderr_bytes": 874,
+  "execution_error": ""
+}

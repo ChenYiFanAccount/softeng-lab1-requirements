@@ -1,0 +1,25 @@
+﻿== S5 boundary check ==
+timestamp=2026-12-17T12:25:00.0695430+08:00
+== project manifest verify ==
+manifest_file_count= 59 actual_file_count= 59
+manifest_total_lines= 7454 manifest_total_bytes= 288422
+mismatch_count= 0
+manifest_ok= True
+== project files ==
+project_file_count=108
+project_residue_count=0
+== exp4 top-level ==
+  .venv
+  analyze
+  evidence
+  project
+  report
+  test
+  交付包
+  实验四：软件分析、测试与修复.pdf
+  项目阶段指导.md
+== git status ==
+?? exp4/
+?? homework/
+== git status exp1 exp2 exp3 ==
+== git diff stat ==

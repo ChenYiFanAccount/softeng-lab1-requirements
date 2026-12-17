@@ -1,0 +1,10 @@
+﻿Name: bandit
+Version: 1.9.4
+Summary: Security oriented static analyser for python code.
+Home-page: https://bandit.readthedocs.io/
+Author: PyCQA
+Author-email: code-quality@python.org
+License: Apache-2.0
+Location: D:\NJU\softengineering\exp4\.venv\Lib\site-packages
+Requires: colorama, PyYAML, rich, stevedore
+Required-by: 

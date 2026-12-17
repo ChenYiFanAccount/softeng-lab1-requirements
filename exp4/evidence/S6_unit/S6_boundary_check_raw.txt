@@ -1,0 +1,53 @@
+﻿# S6 boundary check (2026-12-17)
+# CWD: D:\NJU\softengineering\exp4
+
+## exp4/project file count
+project_files=109
+
+## new test file
+test_file=D:\NJU\softengineering\exp4\project\tests\test_format_display.py bytes=5705
+sha256=823f66690d4835c4ddd6d5346e409190bfe03ced3a5a6c8352964f2dc8510887
+
+## .coverage / temp / cache residue in project
+project_dot_coverage_exists=False
+project_pycache_dirs=0
+project_temp_or_db_residue_count=0
+evidence_tmp_exists=False
+
+## coverage data file moved out of project
+evidence_dot_coverage_exists=True
+evidence_dot_coverage_bytes=69632
+
+## git status (repository root)
+?? exp4/
+?? homework/
+
+## git status -- exp1 exp2 exp3
+<empty>
+
+## git diff --stat
+<empty>
+
+## S6 evidence files
+.coverage 69632
+run_s6.py 5852
+S6_boundary_check_raw.txt 1047
+S6_coverage.json 266357
+S6_coverage_format_raw.txt 558
+S6_coverage_json_raw.txt 435
+S6_coverage_report_raw.txt 5537
+S6_coverage_run_raw.txt 673
+S6_coverage_version_raw.txt 407
+S6_driver_console.txt 5467
+S6_focused_unittest_raw.txt 3469
+S6_manifest_verify_raw.txt 145
+S6_run_meta.json 5307
+S6_unit_test_report.md 9417
+S6_unittest_raw.txt 28812
+
+## S6 deliverable files (test/unit)
+README.md 862
+S6_coverage_format.txt 558
+S6_coverage_report.txt 5537
+S6_unit_test_report.md 9417
+test_format_display.py 5705

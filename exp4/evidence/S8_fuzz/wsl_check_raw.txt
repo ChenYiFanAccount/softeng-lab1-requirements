@@ -1,0 +1,13 @@
+command: wsl.exe -l -v
+exit_code: 0
+started_utc: 2026-12-17T05:01:17.929797+00:00
+python: C:\Users\思虑\AppData\Local\Programs\Python\Python312\python.exe (3.12.6)
+--- stdout (decoded) ---
+  NAME              STATE           VERSION
+* Ubuntu            Stopped         2
+  docker-desktop    Stopped         2
+
+--- stderr (decoded) ---
+
+--- execution error ---
+

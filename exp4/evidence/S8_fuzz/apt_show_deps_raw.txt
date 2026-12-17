@@ -1,0 +1,20 @@
+command: wsl.exe -d Ubuntu -u root -- bash -lc dpkg -l | grep libgmp || true; echo ---mpc---; dpkg -l | grep libmpc || true; echo ---mpfr---; dpkg -l | grep libmpfr || true; echo ---files---; apt-get download --print-uris gcc-13-plugin-dev libgmp-dev libmpc-dev libmpfr-dev 2>&1 | head -n 20
+exit_code: 0
+started_utc: 2026-12-17T05:06:37.734080+00:00
+python: C:\Users\思虑\AppData\Local\Programs\Python\Python312\python.exe (3.12.6)
+--- stdout ---
+ii  libgmp10:amd64                       2:6.3.0+dfsg-2ubuntu6.1                 amd64        Multiprecision arithmetic library
+---mpc---
+ii  libmpc3:amd64                        1.3.1-1build1.1                         amd64        multiple precision complex floating-point library
+---mpfr---
+ii  libmpfr6:amd64                       4.2.1-1build1.1                         amd64        multiple precision floating-point computation
+---files---
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gmp/libgmp-dev_6.3.0%2bdfsg-2ubuntu6.1_amd64.deb' libgmp-dev_2%3a6.3.0+dfsg-2ubuntu6.1_amd64.deb 340090 SHA512:a917b629ee274ca85c09ed3b99d84dc79641a42a4ca02f59932f3a96a0051c8ee5a9f5000149ad4fc3a71d1b20ba425ab1c3292df27ca75333151ba0c7348c8c
+'http://archive.ubuntu.com/ubuntu/pool/main/m/mpclib3/libmpc-dev_1.3.1-1build1.1_amd64.deb' libmpc-dev_1.3.1-1build1.1_amd64.deb 70182 SHA512:7ed1350f2fed3d1333c5bcf3a50ca2de6500d7289445e6330890ca5e9f5f8c42ffed2ce79a8d6bb5a5bb1e80282de2f2601a038d55ebc47903e401f3ae95d85a
+'http://archive.ubuntu.com/ubuntu/pool/main/m/mpfr4/libmpfr-dev_4.2.1-1build1.1_amd64.deb' libmpfr-dev_4.2.1-1build1.1_amd64.deb 287642 SHA512:8bce79227b7f895af7e9c0d0cac40c35bad119a1a0e0c0643e44bc5e8855dd92f44a27a77326bc6382e9528cec82cd8242d151d0eed0167134226fd71f3a5e57
+'http://archive.ubuntu.com/ubuntu/pool/universe/g/gcc-13/gcc-13-plugin-dev_13.3.0-6ubuntu2%7e24.04.1_amd64.deb' gcc-13-plugin-dev_13.3.0-6ubuntu2~24.04.1_amd64.deb 1451870 SHA512:b729cd567396df8f2c20eb8ee643cb3f4e1e95714d1ce0b3e8ca368182c7fdc89ac7d390f0e420d6a050a236d4e396e74c0a9811f7931fe9b0c34acbaa24c1d8
+
+--- stderr ---
+
+--- execution error ---
+

@@ -1,0 +1,43 @@
+name: 实验四 CI - 单元测试
+
+# 触发条件：push 或 pull_request 到主分支 main 时自动执行全部单元测试。
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# 仅读取仓库内容，不授予写权限。
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    name: Python 3.12 单元测试
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # 项目运行期只使用标准库；requirements-dev.txt 声明开发期工具
+      # （pylint 4.1.4、coverage 7.17.5），安装它们验证依赖声明可用。
+      - name: 安装依赖
+        working-directory: exp4/project
+        run: |
+          python -m pip install --disable-pip-version-check -r requirements-dev.txt
+
+      # Ubuntu 运行器无需 apt 安装 python3-tk：当前 unittest 套件只导入
+      # app.ui.format（纯格式化函数，不导入 tkinter/UI 窗口）；
+      # WSL Ubuntu 24.04 已实测 tkinter 不可用仍可运行测试，
+      # GitHub Actions ubuntu-latest/Python 3.12 结果见 exp4/evidence/S9_ci/。
+      - name: 运行全部单元测试
+        working-directory: exp4/project
+        # 统一使用 -t tests：-t . 会把项目根当顶层包并尝试导入 code.tests，
+        # 在 S0 实测产生 15 个 ModuleNotFoundError；因此顶层目录必须是 tests。
+        run: python -m unittest discover -s tests -t tests -v

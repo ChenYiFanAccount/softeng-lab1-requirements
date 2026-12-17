@@ -1,0 +1,19 @@
+﻿=== check time (local) ===
+2026-12-17 11:40:47
+=== git status --short ===
+?? exp4/
+?? homework/
+=== git status --short -- exp1 exp2 exp3 ===
+(empty)
+=== git diff --stat ===
+(empty)
+=== exp4/project file count ===
+files=108
+=== residue (tmp/probe/exp3-test/s0check/__pycache__/.db/.coverage) in exp4/project ===
+NONE
+=== pre-existing exp3 verify artifacts (summary) ===
+exp3/.verify/tmp exp3-test-* count=372
+  range LastWriteTime: 2026-11-28 16:31:08 .. 2026-11-29 04:30:53
+exp3/.verify/zipcheck exp3-test-* count=93
+  range LastWriteTime: 2026-11-28 16:30:25 .. 2026-11-28 16:30:32
+exp1/exp2/exp3 (excluding .verify) residue count=0

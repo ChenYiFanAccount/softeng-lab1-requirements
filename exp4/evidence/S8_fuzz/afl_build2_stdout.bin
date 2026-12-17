@@ -1,0 +1,64 @@
+[*] Compiling AFL++ for OS Linux on ARCH x86_64
+[+] ZLIB detected
+[*] Checking for the default compiler cc...
+[*] Testing the PATH environment variable...
+[*] Checking for the ability to compile x86 code...
+[+] shmat seems to be working.
+[+] Python 3.12.3 support seems to be working.
+[+] Everything seems to be working, ready to compile. (cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0)
+make -j -f GNUmakefile.llvm
+make[1]: Entering directory '/root/afl-build/AFLplusplus-5.03c'
+[-] llvm_mode detected llvm < 12, afl-lto LTO will not be build.
+[-] not building LTO plugin
+[+] shmat seems to be working.
+make[1]: Leaving directory '/root/afl-build/AFLplusplus-5.03c'
+make -f GNUmakefile.gcc_plugin
+make[1]: Entering directory '/root/afl-build/AFLplusplus-5.03c'
+[+] shmat seems to be working.
+[*] Checking for working 'cc'...
+[*] Checking for gcc plugin development header files...
+[*] Checking for './afl-showmap'...
+[+] All set and ready to build.
+g++ -O3 -g -funroll-loops  -Wall -std=c++11 -fPIC -fno-rtti -fno-exceptions -I"/usr/lib/gcc/x86_64-linux-gnu/13/plugin"/include -I"/usr/lib/gcc/x86_64-linux-gnu/13/plugin" -shared instrumentation/afl-gcc-pass.so.cc -o afl-gcc-pass.so -lrt
+ln -sf afl-cc afl-gcc-fast
+ln -sf afl-cc afl-g++-fast
+ln -sf afl-cc.8 afl-gcc-fast.8
+ln -sf afl-cc.8 afl-g++-fast.8
+g++ -O3 -g -funroll-loops  -Wall -std=c++11 -fPIC -fno-rtti -fno-exceptions -I"/usr/lib/gcc/x86_64-linux-gnu/13/plugin"/include -I"/usr/lib/gcc/x86_64-linux-gnu/13/plugin" -shared instrumentation/afl-gcc-cmplog-pass.so.cc -o afl-gcc-cmplog-pass.so
+g++ -O3 -g -funroll-loops  -Wall -std=c++11 -fPIC -fno-rtti -fno-exceptions -I"/usr/lib/gcc/x86_64-linux-gnu/13/plugin"/include -I"/usr/lib/gcc/x86_64-linux-gnu/13/plugin" -shared instrumentation/afl-gcc-cmptrs-pass.so.cc -o afl-gcc-cmptrs-pass.so
+[*] Testing the CC wrapper and instrumentation output...
+unset AFL_USE_ASAN AFL_USE_MSAN AFL_LLVM_ALLOWLIST AFL_LLVM_DENYLIST; ASAN_OPTIONS=detect_leaks=0 AFL_QUIET=1 AFL_INST_RATIO=100 AFL_PATH=. AFL_CC=cc ./afl-gcc-fast -O3 -g -funroll-loops -Wall -Iinclude -Wno-pointer-sign -DAFL_PATH=\"/usr/local/lib/afl\" -DBIN_PATH=\"/usr/local/bin\" -DGCC_VERSION=\"\" -DGCC_BINDIR=\"\" -Wno-unused-function  ./test-instr.c -o test-instr -lrt
+ASAN_OPTIONS=detect_leaks=0 ./afl-showmap -m none -q -o .test-instr0 ./test-instr </dev/null
+echo 1 | ASAN_OPTIONS=detect_leaks=0 ./afl-showmap -m none -q -o .test-instr1 ./test-instr
+[+] All right, the instrumentation seems to be working!
+[+] All done! You can now use './afl-gcc-fast' to compile programs.
+make[1]: Leaving directory '/root/afl-build/AFLplusplus-5.03c'
+[*] Testing the CC wrapper afl-cc and its instrumentation output...
+ASAN_OPTIONS=detect_leaks=0 ./afl-showmap -q -m none -o .test-instr0 ./test-instr < /dev/null
+echo 1 | ASAN_OPTIONS=detect_leaks=0 ./afl-showmap -m none -q -o .test-instr1 ./test-instr
+
+[+] All right, the instrumentation of afl-cc seems to be working!
+[+] Main compiler 'afl-cc' successfully built!
+[-] LLVM mode for 'afl-cc'  failed to build, likely you either don't have llvm installed, or you need to set LLVM_CONFIG, to point to e.g. llvm-config-11. See instrumentation/README.llvm.md how to do this. Highly recommended!
+[-] LLVM LTO mode for 'afl-cc'  failed to build, this would need LLVM 11+, see instrumentation/README.lto.md how to build it
+[+] gcc_plugin for 'afl-cc' successfully built!
+[+] All done! Be sure to review the README.md - it's pretty short and useful.
+make -C utils/aflpp_driver
+make[1]: Entering directory '/root/afl-build/AFLplusplus-5.03c/utils/aflpp_driver'
+cc -I. -I../../include -O3 -funroll-loops -g -fPIC -fno-lto -c aflpp_driver.c
+cc -O3 -funroll-loops -g -fPIC -fno-lto -O0 -funroll-loops -c aflpp_qemu_driver.c
+Note: Optional aflpp_qemu_driver_hook.o not built.
+'libAFLQemuDriver.a' -> '../../libAFLQemuDriver.a'
+Note: Optional aflpp_qemu_driver_hook.so not built.
+'libAFLDriver.a' -> '../../libAFLDriver.a'
+make[1]: Leaving directory '/root/afl-build/AFLplusplus-5.03c/utils/aflpp_driver'
+
+
+
+
+Build Summary:
+[+] afl-fuzz and supporting tools successfully built
+[-] LLVM mode could not be built, please install at least llvm-13 and clang-13 or newer, see docs/INSTALL.md
+[-] LLVM LTO mode could not be built, it is optional, if you want it, please install LLVM and LLD 11+. More information at instrumentation/README.lto.md on how to build it
+[+] gcc_mode successfully built
+

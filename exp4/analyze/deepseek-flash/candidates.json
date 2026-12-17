@@ -1,0 +1,67 @@
+[
+  {
+    "id": "C-LLM-01",
+    "defect_id": "BUG-02",
+    "CWE": "CWE-675",
+    "name": "Duplicate Resource Release (Connection Double-Close)",
+    "File": "app/ui/app.py",
+    "Line": "174",
+    "At": "if own_conn:\n            connection.close()\n            connection.close()",
+    "reason": "run() 的 finally 块在同一 own_conn 条件下对同一 sqlite3 连接连续调用两次 close()，首次释放后第二次再次释放。",
+    "confidence": "高",
+    "model_cwe_raw": "CWE-404",
+    "model_batch": 4
+  },
+  {
+    "id": "C-LLM-02",
+    "defect_id": "BUG-03",
+    "CWE": "CWE-476",
+    "name": "NULL Pointer Dereference",
+    "File": "app/infrastructure/db/hotel_repository.py",
+    "Line": "26",
+    "At": "        return str(row[\"audit_status\"])",
+    "reason": "audit_status() 文档约定酒店不存在时返回 None，但 fetchone() 后未判断 row 是否为 None，直接下标访问会抛 TypeError。",
+    "confidence": "高",
+    "model_cwe_raw": "CWE-476",
+    "model_batch": 3
+  },
+  {
+    "id": "C-LLM-03",
+    "defect_id": "BUG-04",
+    "CWE": "CWE-798",
+    "name": "Hard-coded Credentials",
+    "File": "app/infrastructure/security.py",
+    "Line": "67",
+    "At": "MAINTENANCE_PASSWORD = \"HtlMaint@2025\"",
+    "reason": "模块级硬编码运维应急口令，随源代码/字节码可读；verify_maintenance_password 直接使用 == 比较。",
+    "confidence": "高",
+    "model_cwe_raw": "CWE-798",
+    "model_batch": 3
+  },
+  {
+    "id": "C-LLM-04",
+    "defect_id": "BUG-05",
+    "CWE": "CWE-78",
+    "name": "OS Command Injection",
+    "File": "app/infrastructure/ops.py",
+    "Line": "11",
+    "At": "        f\"ping -n 1 {host}\",",
+    "reason": "ping_host() 将 host 直接拼入命令字符串并以 shell=True 执行，含 shell 元字符的输入可注入额外命令。",
+    "confidence": "高",
+    "model_cwe_raw": "CWE-78",
+    "model_batch": 3
+  },
+  {
+    "id": "C-LLM-05",
+    "defect_id": "BUG-06",
+    "CWE": "CWE-502",
+    "name": "Unsafe Deserialization",
+    "File": "app/infrastructure/security.py",
+    "Line": "77",
+    "At": "    return pickle.loads(payload)",
+    "reason": "load_remembered_session() 直接对传入字节串执行 pickle.loads，未做格式校验或受限反序列化，可触发任意 __reduce__。",
+    "confidence": "高",
+    "model_cwe_raw": "CWE-502",
+    "model_batch": 3
+  }
+]

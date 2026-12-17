@@ -1,0 +1,21 @@
+﻿timestamp=2026-12-17T12:10:52.5167999+08:00 command=D:\NJU\softengineering\exp4\.venv\Scripts\python.exe -m pip install --disable-pip-version-check --no-cache-dir --timeout 15 --retries 1 bandit index_url=https://pypi.tuna.tsinghua.edu.cn/simple exit_code=0
+Looking in indexes: https://pypi.tuna.tsinghua.edu.cn/simple
+Collecting bandit
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/05/a4/a26d5b25671d27e03afb5401a0be5899d94ff8fab6a698b1ac5be3ec29ef/bandit-1.9.4-py3-none-any.whl (134 kB)
+Collecting PyYAML>=5.3.1 (from bandit)
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/53/e8/1f393fa258c0f26d284e8d511b928106754871d2b62a1bb3365aaf220540/pyyaml-6.0.5-cp312-cp312-win_amd64.whl (154 kB)
+Collecting stevedore>=1.20.0 (from bandit)
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/10/78/918aaff2864a8829d061db40acb9da04c89e5c3a01d65932b34432ebd78b/stevedore-5.10.0-py3-none-any.whl (56 kB)
+Collecting rich (from bandit)
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/82/3b/64d4899d73f91ba49a8c18a8ff3f0ea8f1c1d75481760df8c68ef5235bf5/rich-15.0.0-py3-none-any.whl (310 kB)
+Collecting colorama>=0.3.9 (from bandit)
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+Collecting markdown-it-py>=2.2.0 (from rich->bandit)
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/18/9e/fe8e0e95757f448e97099819bdfcd0efeea28b85abb4944c13fa9165fe16/markdown_it_py-4.4.0-py3-none-any.whl (100 kB)
+Collecting pygments<3.0.0,>=2.13.0 (from rich->bandit)
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/71/46/17f022dd3e953bf20a04a028a21ec746d942f8d2af30fa0f124fa0e6a684/pygments-2.21.0-py3-none-any.whl (1.3 MB)
+     ---------------------------------------- 1.3/1.3 MB 6.3 MB/s eta 0:00:00
+Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich->bandit)
+  Downloading https://pypi.tuna.tsinghua.edu.cn/packages/b3/38/89ba8ad64ae25be8de66a6d463314cf1eb366222074cfda9ee839c56a4b4/mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+Installing collected packages: stevedore, PyYAML, pygments, mdurl, colorama, markdown-it-py, rich, bandit
+Successfully installed PyYAML-6.0.5 bandit-1.9.4 colorama-0.4.6 markdown-it-py-4.4.0 mdurl-0.1.2 pygments-2.21.0 rich-15.0.0 stevedore-5.10.0

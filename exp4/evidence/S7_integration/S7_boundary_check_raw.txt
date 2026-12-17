@@ -1,0 +1,14 @@
+python=C:\Users\思虑\AppData\Local\Programs\Python\Python312\python.exe
+python_version=3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]
+app_manifest=files=59 lines=7454 bytes=288422 mismatch=0 manifest_ok=True
+project_file_count=110
+project_residue_count=0
+git_status_short_exit=0
+git_status_short_stdout=?? exp4/
+?? homework/
+git_status_scope_exit=0
+git_status_scope_stdout=
+git_diff_stat_exit=0
+git_diff_stat_stdout=
+test_file_lines=221
+test_file_sha256=2ab5cfc40db1a44d40f70400da34f3ddaa32b60df63b6b7e4073f3e272aa34cd

@@ -1,0 +1,14 @@
+Linux LAPTOP-7J9Q44Q2 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 24.04.4 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+--- afl ---
+--- gcc ---
+/usr/bin/gcc
+--- clang ---
+--- python ---
+/usr/bin/python3
+--- afl version ---
+bash: line 1: afl-fuzz: command not found
+--- gcc version ---
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0

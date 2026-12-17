@@ -1,0 +1,29 @@
+[
+  {
+    "CWE": "CWE-404",
+    "name": "Duplicate Resource Release (Connection Double-Close)",
+    "File": "app/ui/app.py",
+    "Line": 174,
+    "At": "        if own_conn:\n            connection.close()\n            connection.close()",
+    "依据": "run() 在 finally 块中对同一 sqlite3 连接连续调用两次 connection.close()（app/ui/app.py:174-176）。当 conn 参数为 None（即按默认路径自建连接，ui_smoke 或正常启动路径）且窗口 mainloop 退出后，就会走到该分支：第一次 close 释放连接，第二次 close 再对已关闭连接操作。这属于重复关闭资源；若在两次 close 之间或其内部存在状态检查，或未来 close 被替换为带副作用的释放逻辑，就会破坏资源生命周期，并可能抛出 ProgrammingError。另外，若 MainWindow 构造阶段抛异常，资源路径也不完整。",
+    "置信度": "高"
+  },
+  {
+    "CWE": "CWE-798",
+    "name": "Use of Hard-coded Credentials",
+    "File": "app/ui/screens/login.py",
+    "Line": 14,
+    "At": "DEMO_HINT = \"演示账号：13800000000 管理员 / 13800000001 顾客 / 13800000002 酒店店长，口令均为 Passw0rd!\"",
+    "依据": "登录界面源码中明文写死三个预置账号的手机号与统一口令 Passw0rd!（login.py:14 的 DEMO_HINT），并在 build() 中默认把 login_phone 填为 13800000001、login_password 填为 Passw0rd!（login.py:36-37）。这些凭证信息随界面分发，并且被界面明文展示，属于硬编码凭证泄露；任何拿到程序的人都能直接用管理员账号登录。",
+    "置信度": "中"
+  },
+  {
+    "CWE": "CWE-755",
+    "name": "Missing Exception Handling on Service Call",
+    "File": "app/ui/screens/inventory_admin.py",
+    "Line": 118,
+    "At": "        inventories = self.session.inventory().range_rows(card.room_type_id, self.days())",
+    "依据": "InventoryScreen._fill_rows() 调用 range_rows() 与 current_price()（inventory_admin.py:118、127）时完全没有 try/except DomainError，而同一屏幕的 reload()（86-97 行）与 _call()（209-213 行）都把 DomainError 翻译成界面提示。该路径会在 _call 成功回调或 reload 末尾触发（112、216 行），一旦服务层抛出 DomainError（例如库存记录缺失、权限或状态错误），异常就会直接落到 Tk 回调之外并中断界面刷新，用户看不到错误提示。",
+    "置信度": "低"
+  }
+]

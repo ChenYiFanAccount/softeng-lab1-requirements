@@ -1,0 +1,30 @@
+﻿
+== C-PYL-01 / BUG-01 resource leak (report_export.py:13) ==
+file_exists=True size=0 bytes
+handle_closed=False tracked_handles=1
+content=''
+
+== BUG-02 duplicate close (app/ui/app.py:174-176) ==
+run_return=0 close_calls=2
+
+== BUG-03 None dereference (hotel_repository.py:26) ==
+exception=TypeError: 'NoneType' object is not subscriptable
+
+== BUG-04 hard-coded credential (security.py:67) ==
+MAINTENANCE_PASSWORD='HtlMaint@2025'
+verify_maintenance_password(MAINTENANCE_PASSWORD)=True
+
+== BUG-05 command injection (ops.py:10-12) ==
+ping_host_return=0
+captured_command='ping -n 1 127.0.0.1 & whoami'
+captured_kwargs={'shell': True, 'capture_output': True, 'check': False, 'text': True}
+
+== BUG-06 unsafe deserialization (security.py:77) ==
+pickle_payload_len=31
+loaded_type=int loaded=46032 pid=46032
+arbitrary_callable_invoked=True
+
+== C-BAN-04 possible SQL injection (booking_repository.py:83) �� FP verification ==
+_BOOKING_COLUMNS_is_constant='id, booking_no, guest_id, hotel_id, room_type_id, room_count, check_in_date, check_out_date, total_price_cents, status, idempotency_key, cancel_reason, cancel_initiator, created_at, updated_at'
+parameterized_query_literal_match_rows=0
+sql_line_83_uses_constant_columns_and_question_mark=True

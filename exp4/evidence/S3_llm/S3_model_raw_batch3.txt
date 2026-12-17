@@ -1,0 +1,47 @@
+[
+  {
+    "CWE": "CWE-502",
+    "name": "Unsafe Deserialization",
+    "File": "app/infrastructure/security.py",
+    "Line": 77,
+    "At": "    return pickle.loads(payload)",
+    "依据": "该函数使用 pickle 反序列化外部传入的 payload 字节串，且没有格式校验，也没有在受限环境中执行。只要调用方能把 payload 指向本地可写路径或可被攻击者控制的“记住我”会话快照，就可以构造出能触发任意 __reduce__ 调用的 pickle 数据，从而在反序列化时执行任意代码。这是典型的 S1 植入型不安全反序列化缺陷。",
+    "置信度": "高"
+  },
+  {
+    "CWE": "CWE-78",
+    "name": "OS Command Injection",
+    "File": "app/infrastructure/ops.py",
+    "Line": 11,
+    "At": "        f\"ping -n 1 {host}\",",
+    "依据": "ping_host(host) 把参数 host 直接拼进 shell 命令字符串，并以 shell=True、check=False 执行，没有做任何转义或白名单校验。若 host 来自配置、管理界面或外部输入（例如 \"; whoami\" 或 \"127.0.0.1 & del x\"），shell 就会解析并执行额外的命令。这是典型的 S1 植入型命令注入缺陷。",
+    "置信度": "高"
+  },
+  {
+    "CWE": "CWE-404",
+    "name": "Unclosed Resource (File Handle Leak)",
+    "File": "app/infrastructure/report_export.py",
+    "Line": 13,
+    "At": "    handle = open(path, \"w\", encoding=\"utf-8\")",
+    "依据": "export_report 直接调用 open() 打开 csv 文件，然后向其中写入，函数结束时既不 close、也不使用 with 上下文管理器，还把 handle 追加到模块级全局列表 _OPEN_EXPORTS（文件第 7-8 行注释明说“导出结束后未关闭”）。每次导出都会泄漏一个文件句柄，并长期占用内存；如果写入过程中抛出异常，句柄同样不会释放，大量或长期调用最终会耗尽文件描述符。",
+    "置信度": "高"
+  },
+  {
+    "CWE": "CWE-798",
+    "name": "Hard-coded Credentials",
+    "File": "app/infrastructure/security.py",
+    "Line": 67,
+    "At": "MAINTENANCE_PASSWORD = \"HtlMaint@2025\"",
+    "依据": "模块级常量中硬编码了运维应急口令明文，verify_maintenance_password（第 70-72 行）直接拿它通过 == 做比较。任何能读取源码或字节码的人都能获得该口令；另外，这里用 == 比较也不具备常数时间特性。这是典型的 S1 植入型硬编码凭证缺陷。",
+    "置信度": "高"
+  },
+  {
+    "CWE": "CWE-476",
+    "name": "NULL Pointer Dereference",
+    "File": "app/infrastructure/db/hotel_repository.py",
+    "Line": 26,
+    "At": "        return str(row[\"audit_status\"])",
+    "依据": "audit_status(self, hotel_id) 的文档明确说明“酒店不存在时返回 None”，但第 23-25 行的查询结果 row 只做了 .fetchone()，没有先判断 row 是否为 None，第 26 行就直接用 row[\"audit_status\"] 取值。当传入不存在的 hotel_id（例如被删除的酒店，或平台管理传入越界主键）时，会抛出 TypeError: 'NoneType' object is not subscriptable，而不是按接口约定返回 None。",
+    "置信度": "高"
+  }
+]

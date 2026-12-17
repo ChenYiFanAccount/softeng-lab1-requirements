@@ -1,0 +1,10 @@
+﻿# S6 final boundary after guide update (2026-12-17)
+git status --short:
+?? exp4/
+?? homework/
+git status --short -- exp1 exp2 exp3:
+<empty>
+git diff --stat:
+<empty>
+project_files=109
+guide_S6_row=| S6 | 单元测试与覆盖率分析 | 2.2.1 | 选定子功能、用例、覆盖率证据 | S1（或 S0） | 未开始 | | S6 | 待评审 | 1 | 2026-12-17 | 已完成（见 R13） | — |

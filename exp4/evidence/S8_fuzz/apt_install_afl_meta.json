@@ -1,0 +1,19 @@
+{
+  "command": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu",
+    "-u",
+    "root",
+    "--",
+    "bash",
+    "-lc",
+    "DEBIAN_FRONTEND=noninteractive apt-get install -y afl++"
+  ],
+  "exit_code": 100,
+  "started_utc": "2026-12-17T05:01:47.861950+00:00",
+  "python": "C:\\Users\\思虑\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "stdout_bytes": 67498,
+  "stderr_bytes": 55769,
+  "execution_error": ""
+}

@@ -1,0 +1,19 @@
+{
+  "command": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu",
+    "-u",
+    "root",
+    "--",
+    "bash",
+    "-lc",
+    "bash /mnt/d/NJU/softengineering/exp4/evidence/S8_fuzz/s8_run_afl2.sh"
+  ],
+  "exit_code": 0,
+  "started_utc": "2026-12-17T05:09:55.330416+00:00",
+  "python": "C:\\Users\\思虑\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "stdout_bytes": 6537,
+  "stderr_bytes": 627,
+  "execution_error": ""
+}

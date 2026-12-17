@@ -1,0 +1,4 @@
+﻿manifest_file_count= 59 actual_file_count= 59
+manifest_total_lines= 7454 manifest_total_bytes= 288422
+mismatch_count= 0
+manifest_ok= True

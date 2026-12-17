@@ -1,0 +1,11 @@
+$ C:\Users\思虑\AppData\Local\Programs\Python\Python312\python.exe D:\NJU\softengineering\exp4\evidence\S7_integration\S7_negative_observation.py
+cwd=D:\NJU\softengineering\exp4\project
+exit_code=0
+elapsed_seconds=0.2402
+--- stdout ---
+missing_hotel_exception=TypeError
+missing_hotel_message='NoneType' object is not subscriptable
+is_expected_validation_error=False
+audit_rows_after_failed_approval=0
+hotel_rows=1
+--- stderr ---

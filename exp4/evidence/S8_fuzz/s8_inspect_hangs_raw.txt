@@ -1,0 +1,109 @@
+command: wsl.exe -d Ubuntu -u root -- bash -lc bash /mnt/d/NJU/softengineering/exp4/evidence/S8_fuzz/s8_inspect_hangs.sh
+exit_code: 0
+started_utc: 2026-12-17T05:09:27.715916+00:00
+python: C:\Users\思虑\AppData\Local\Programs\Python\Python312\python.exe (3.12.6)
+--- stdout ---
+=== crashes ===
+=== hangs ===
+id:000000,src:000000,time:1006,execs:14,op:trim,rep:0 14
+id:000001,src:000000,time:2013,execs:25,op:havoc,rep:8 31
+id:000002,src:000000,time:14128,execs:229,op:havoc,rep:13 52
+id:000003,src:000000,time:20187,execs:324,op:havoc,rep:14 74
+=== hang contents and replay ===
+--- /root/afl-out-s8/default/hangs/id:000000,src:000000,time:1006,execs:14,op:trim,rep:0 ---
+  72  6f  6f  6d  3d  31  30  31  68  74  73  3d  32  0a
+   r   o   o   m   =   1   0   1   h   t   s   =   2  \n
+replay_rc=134
+stdout:
+stderr first 12 lines:
+=================================================================
+==512==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7571e7100034 at pc 0x7571e92a7923 bp 0x7fff0fbce560 sp 0x7fff0fbcdd08
+WRITE of size 9 at 0x7571e7100034 thread T0
+    #0 0x7571e92a7922  (/lib/x86_64-linux-gnu/libasan.so.8+0xa7922) (BuildId: 0241d5a774aeb1d6babd9f68d743bdcf31b4a97d)
+    #1 0x59a507fca559  (/mnt/d/NJU/softengineering/exp4/test/fuzz/target/booking_parse+0x4559) (BuildId: de177e18061c42446f02749cbfae4cf513bd521c)
+    #2 0x7571e8e2a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: a4a7992a8e66555c8141ab2a08a8465ff6e0ea65)
+    #3 0x7571e8e2a28a  (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: a4a7992a8e66555c8141ab2a08a8465ff6e0ea65)
+    #4 0x59a507fc9b94  (/mnt/d/NJU/softengineering/exp4/test/fuzz/target/booking_parse+0x3b94) (BuildId: de177e18061c42446f02749cbfae4cf513bd521c)
+
+Address 0x7571e7100034 is located in stack of thread T0 at offset 52 in frame
+    #0 0x59a507fc9c68  (/mnt/d/NJU/softengineering/exp4/test/fuzz/target/booking_parse+0x3c68) (BuildId: de177e18061c42446f02749cbfae4cf513bd521c)
+
+--- /root/afl-out-s8/default/hangs/id:000001,src:000000,time:2013,execs:25,op:havoc,rep:8 ---
+  72  6f  6f  6d  3d  31  bb  bb  bb  a0  bb  bb  bb  bb  bb  bb
+   r   o   o   m   =   1 273 273 273 240 273 273 273 273 273 273
+  bb  bb  bb  bb  bb  d7  a3  bb  bb  bb  bb  bb  bb  bb  bb
+ 273 273 273 273 273 327 243 273 273 273 273 273 273 273 273
+replay_rc=134
+stdout:
+stderr first 12 lines:
+=================================================================
+==517==ERROR: AddressSanitizer: strcpy-param-overlap: memory ranges [0x7b89cf700030,0x7b89cf70004b) and [0x7b89cf700040, 0x7b89cf70005b) overlap
+    #0 0x7b89d18a799c  (/lib/x86_64-linux-gnu/libasan.so.8+0xa799c) (BuildId: 0241d5a774aeb1d6babd9f68d743bdcf31b4a97d)
+    #1 0x5689c4914559  (/mnt/d/NJU/softengineering/exp4/test/fuzz/target/booking_parse+0x4559) (BuildId: de177e18061c42446f02749cbfae4cf513bd521c)
+    #2 0x7b89d142a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: a4a7992a8e66555c8141ab2a08a8465ff6e0ea65)
+    #3 0x7b89d142a28a  (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: a4a7992a8e66555c8141ab2a08a8465ff6e0ea65)
+    #4 0x5689c4913b94  (/mnt/d/NJU/softengineering/exp4/test/fuzz/target/booking_parse+0x3b94) (BuildId: de177e18061c42446f02749cbfae4cf513bd521c)
+
+Address 0x7b89cf700030 is located in stack of thread T0 at offset 48 in frame
+    #0 0x5689c4913c68  (/mnt/d/NJU/softengineering/exp4/test/fuzz/target/booking_parse+0x3c68) (BuildId: de177e18061c42446f02749cbfae4cf513bd521c)
+
+  This frame has 3 object(s):
+--- /root/afl-out-s8/default/hangs/id:000002,src:000000,time:14128,execs:229,op:havoc,rep:13 ---
+  69  67  5f  6f  6f  6f  8b  8b  8b  72  6f  6f  6d  3d  8b  8b
+   i   g   _   o   o   o 213 213 213   r   o   o   m   = 213 213
+  8b  8b  8b  8b  8b  8b  8b  8b  8b  8b  6d  3d  31  30  31  39
+ 213 213 213 213 213 213 213 213 213 213   m   =   1   0   1   9
+  39  72  91  6f  6d  7f  ff  ff  ff  31  0d  31  26  6e  20  67
+   9   r 221   o   m 177 377 377 377   1  \r   1   &   n       g
+  68  74  73  3d
+   h   t   s   =
+replay_rc=134
+stdout:
+stderr first 12 lines:
+=================================================================
+==522==ERROR: AddressSanitizer: strcpy-param-overlap: memory ranges [0x783abfb00030,0x783abfb0004d) and [0x783abfb00040, 0x783abfb0005d) overlap
+    #0 0x783ac1ca799c  (/lib/x86_64-linux-gnu/libasan.so.8+0xa799c) (BuildId: 0241d5a774aeb1d6babd9f68d743bdcf31b4a97d)
+    #1 0x5a130b231559  (/mnt/d/NJU/softengineering/exp4/test/fuzz/target/booking_parse+0x4559) (BuildId: de177e18061c42446f02749cbfae4cf513bd521c)
+    #2 0x783ac182a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: a4a7992a8e66555c8141ab2a08a8465ff6e0ea65)
+    #3 0x783ac182a28a  (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: a4a7992a8e66555c8141ab2a08a8465ff6e0ea65)
+    #4 0x5a130b230b94  (/mnt/d/NJU/softengineering/exp4/test/fuzz/target/booking_parse+0x3b94) (BuildId: de177e18061c42446f02749cbfae4cf513bd521c)
+
+Address 0x783abfb00030 is located in stack of thread T0 at offset 48 in frame
+    #0 0x5a130b230c68  (/mnt/d/NJU/softengineering/exp4/test/fuzz/target/booking_parse+0x3c68) (BuildId: de177e18061c42446f02749cbfae4cf513bd521c)
+
+  This frame has 3 object(s):
+--- /root/afl-out-s8/default/hangs/id:000003,src:000000,time:20187,execs:324,op:havoc,rep:14 ---
+  72  6f  6f  6d  3d  14  30  47  1e  b7  b7  b7  b7  b7  b7  b7
+   r   o   o   m   = 024   0   G 036 267 267 267 267 267 267 267
+  b7  e9  b7  b7  b7  b7  b7  b7  b7  b7  b7  b7  b7  b7  b2  b7
+ 267 351 267 267 267 267 267 267 267 267 267 267 267 267 262 267
+  f7  b7  b7  b7  96  b7  b7  b7  b7  b7  1e  b7  b7  e9  b7  b7
+ 367 267 267 267 226 267 267 267 267 267 036 267 267 351 267 267
+  b7  b7  b7  b7  b7  b7  b7  b7  b7  b7  b2  b7  f7  b7  b7  b7
+ 267 267 267 267 267 267 267 267 267 267 262 267 367 267 267 267
+  b7  b7  b7  b7  b7  b7  68  74  73  3d
+ 267 267 267 267 267 267   h   t   s   =
+replay_rc=134
+stdout:
+stderr first 12 lines:
+=================================================================
+==527==ERROR: AddressSanitizer: strcpy-param-overlap: memory ranges [0x70e1cdb00030,0x70e1cdb00070) and [0x70e1cdb00040, 0x70e1cdb00080) overlap
+    #0 0x70e1cfca799c  (/lib/x86_64-linux-gnu/libasan.so.8+0xa799c) (BuildId: 0241d5a774aeb1d6babd9f68d743bdcf31b4a97d)
+    #1 0x56bdbaaad559  (/mnt/d/NJU/softengineering/exp4/test/fuzz/target/booking_parse+0x4559) (BuildId: de177e18061c42446f02749cbfae4cf513bd521c)
+    #2 0x70e1cf82a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: a4a7992a8e66555c8141ab2a08a8465ff6e0ea65)
+    #3 0x70e1cf82a28a  (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: a4a7992a8e66555c8141ab2a08a8465ff6e0ea65)
+    #4 0x56bdbaaacb94  (/mnt/d/NJU/softengineering/exp4/test/fuzz/target/booking_parse+0x3b94) (BuildId: de177e18061c42446f02749cbfae4cf513bd521c)
+
+Address 0x70e1cdb00030 is located in stack of thread T0 at offset 48 in frame
+    #0 0x56bdbaaacc68  (/mnt/d/NJU/softengineering/exp4/test/fuzz/target/booking_parse+0x3c68) (BuildId: de177e18061c42446f02749cbfae4cf513bd521c)
+
+  This frame has 3 object(s):
+
+--- stderr ---
+/mnt/d/NJU/softengineering/exp4/evidence/S8_fuzz/s8_inspect_hangs.sh: line 11:   511 Aborted                 timeout 3 "$TARGET" < "$f" > /tmp/s8_hang_out.txt 2> /tmp/s8_hang_err.txt
+/mnt/d/NJU/softengineering/exp4/evidence/S8_fuzz/s8_inspect_hangs.sh: line 11:   516 Aborted                 timeout 3 "$TARGET" < "$f" > /tmp/s8_hang_out.txt 2> /tmp/s8_hang_err.txt
+/mnt/d/NJU/softengineering/exp4/evidence/S8_fuzz/s8_inspect_hangs.sh: line 11:   521 Aborted                 timeout 3 "$TARGET" < "$f" > /tmp/s8_hang_out.txt 2> /tmp/s8_hang_err.txt
+/mnt/d/NJU/softengineering/exp4/evidence/S8_fuzz/s8_inspect_hangs.sh: line 11:   526 Aborted                 timeout 3 "$TARGET" < "$f" > /tmp/s8_hang_out.txt 2> /tmp/s8_hang_err.txt
+
+--- execution error ---
+

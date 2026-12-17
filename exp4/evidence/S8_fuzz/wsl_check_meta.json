@@ -1,0 +1,13 @@
+{
+  "command": [
+    "wsl.exe",
+    "-l",
+    "-v"
+  ],
+  "exit_code": 0,
+  "started_utc": "2026-12-17T05:01:17.929797+00:00",
+  "python": "C:\\Users\\思虑\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "stdout_bytes": 246,
+  "stderr_bytes": 0,
+  "execution_error": ""
+}

@@ -1,0 +1,61 @@
+﻿Name                                                Stmts   Miss  Cover   Missing
+---------------------------------------------------------------------------------
+app\__init__.py                                         0      0   100%
+app\application\__init__.py                            10      0   100%
+app\application\account_service.py                     35      1    97%   47
+app\application\actor.py                               28      1    96%   55
+app\application\admin_service.py                       45     45     0%   9-94
+app\application\audit_service.py                       14     14     0%   3-32
+app\application\booking_service.py                    194     20    90%   180-182, 186-188, 192-201, 399, 413, 420, 426, 445, 452, 492
+app\application\catalog_service.py                     60     60     0%   10-140
+app\application\clock.py                               29      0   100%
+app\application\commands.py                            18      0   100%
+app\application\errors.py                              10      1    90%   34
+app\application\fulfillment_service.py                118      9    92%   223-232, 240, 252, 272-275
+app\application\inventory_service.py                   80     15    81%   119, 136-143, 154, 157-161, 176, 192, 206
+app\application\reconcile_service.py                   63      1    98%   55
+app\application\report_service.py                      63      0   100%
+app\domain\__init__.py                                 10      0   100%
+app\domain\enums.py                                    69      3    96%   80, 92, 105
+app\domain\errors.py                                   34      1    97%   32
+app\domain\inventory.py                                32      0   100%
+app\domain\models.py                                  170      0   100%
+app\domain\pricing.py                                  41      0   100%
+app\domain\repositories.py                             23      0   100%
+app\domain\services.py                                 64      8    88%   51, 71-72, 79, 82, 110, 172-175
+app\domain\state_machine.py                            68      8    88%   51, 153, 166-169, 264-265
+app\infrastructure\__init__.py                          0      0   100%
+app\infrastructure\db\__init__.py                       0      0   100%
+app\infrastructure\db\account_repository.py            14      1    93%   51
+app\infrastructure\db\audit_repository.py              34      8    76%   72-78, 82-96, 100, 104
+app\infrastructure\db\booking_repository.py            59      4    93%   113-118, 122-127
+app\infrastructure\db\catalog_query_repository.py      79     79     0%   8-161
+app\infrastructure\db\catalog_repository.py            33     10    70%   28, 38, 47-49, 61, 65-69, 73-78
+app\infrastructure\db\connection.py                    54      9    83%   58, 64-66, 157-161
+app\infrastructure\db\hotel_repository.py              12     12     0%   7-36
+app\infrastructure\db\inventory_query.py               37      2    95%   118-119
+app\infrastructure\db\inventory_repository.py          42     13    69%   47, 71, 84-90, 110-113
+app\infrastructure\db\mapping.py                       24      5    79%   24, 39, 44-45, 47
+app\infrastructure\db\migrate_runner.py                75     13    83%   51, 55, 84, 120, 124, 131, 145-148, 157-161
+app\infrastructure\db\report_repository.py             82     12    85%   79-80, 96-97, 113-114, 124-125, 150-151, 176-177
+app\infrastructure\db\seed.py                          95     95     0%   11-278
+app\infrastructure\security.py                         27     13    52%   26-27, 52-62
+app\ui\__init__.py                                      0      0   100%
+app\ui\app.py                                         116    116     0%   7-181
+app\ui\format.py                                       55     55     0%   7-101
+app\ui\screens\__init__.py                              0      0   100%
+app\ui\screens\admin.py                                69     69     0%   3-147
+app\ui\screens\audit.py                                39     39     0%   3-87
+app\ui\screens\base.py                                 93     93     0%   7-176
+app\ui\screens\hotel_console.py                        77     77     0%   3-150
+app\ui\screens\inventory_admin.py                     127    127     0%   3-216
+app\ui\screens\login.py                                68     68     0%   6-101
+app\ui\screens\my_orders.py                            81     81     0%   3-171
+app\ui\screens\reconcile.py                            45     45     0%   3-93
+app\ui\screens\reports.py                              60     60     0%   3-107
+app\ui\screens\results.py                             105    105     0%   3-189
+app\ui\screens\search.py                               58     58     0%   7-99
+app\ui\session.py                                      69     69     0%   9-119
+app\ui\theme.py                                        63     63     0%   7-147
+---------------------------------------------------------------------------------
+TOTAL                                                3070   1588    48%

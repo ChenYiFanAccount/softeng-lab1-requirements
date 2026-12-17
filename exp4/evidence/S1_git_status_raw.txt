@@ -1,0 +1,4 @@
+=== git status --short -- exp1 exp2 exp3 ===
+=== git status --short (overall) ===
+?? exp4/
+?? homework/

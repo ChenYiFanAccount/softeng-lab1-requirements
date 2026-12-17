@@ -1,0 +1,84 @@
+command: wsl.exe -d Ubuntu -u root -- bash -lc rm -rf /root/afl-build && mkdir -p /root/afl-build && tar -xzf /mnt/d/NJU/softengineering/exp4/evidence/S8_fuzz/aflplusplus-5.03c.tar.gz -C /root/afl-build && cd /root/afl-build/AFLplusplus-5.03c && make -j2 all
+exit_code: 2
+started_utc: 2026-12-17T05:05:38.093827+00:00
+python: C:\Users\思虑\AppData\Local\Programs\Python\Python312\python.exe (3.12.6)
+--- stdout ---
+[*] Compiling AFL++ for OS Linux on ARCH x86_64
+[+] ZLIB detected
+[*] Checking for the default compiler cc...
+[*] Testing the PATH environment variable...
+[*] Checking for the ability to compile x86 code...
+[+] shmat seems to be working.
+[+] Python 3.12.3 support seems to be working.
+[+] Everything seems to be working, ready to compile. (cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0)
+cc -O2 -Wno-format-truncation -g -Wno-pointer-sign -Wno-variadic-macros -Wall -Wextra -Wno-pointer-arith -fPIC -I include/ -DAFL_PATH=\"/usr/local/lib/afl\" -DBIN_PATH=\"/usr/local/bin\" -DDOC_PATH=\"/usr/local/share/doc/afl\" -flto -DHAVE_ZLIB -c src/afl-common.c -o src/afl-common.o
+cc -O2 -Wno-format-truncation -g -Wno-pointer-sign -Wno-variadic-macros -Wall -Wextra -Wno-pointer-arith -fPIC -I include/ -DAFL_PATH=\"/usr/local/lib/afl\" -DBIN_PATH=\"/usr/local/bin\" -DDOC_PATH=\"/usr/local/share/doc/afl\" -flto -DHAVE_ZLIB -c src/afl-sharedmem.c -o src/afl-sharedmem.o
+cc -O2 -Wno-format-truncation -g -Wno-pointer-sign -Wno-variadic-macros -Wall -Wextra -Wno-pointer-arith -fPIC -I include/ -DAFL_PATH=\"/usr/local/lib/afl\" -DBIN_PATH=\"/usr/local/bin\" -DDOC_PATH=\"/usr/local/share/doc/afl\" -flto -DHAVE_ZLIB -c src/afl-forkserver.c -o src/afl-forkserver.o
+cc -O2 -Wno-format-truncation -g -Wno-pointer-sign -Wno-variadic-macros -Wall -Wextra -Wno-pointer-arith -fPIC -I include/ -DAFL_PATH=\"/usr/local/lib/afl\" -DBIN_PATH=\"/usr/local/bin\" -DDOC_PATH=\"/usr/local/share/doc/afl\" -flto -Wno-format-truncation -DHAVE_ZLIB -Iinclude -c src/afl-performance.c -o src/afl-performance.o
+cc -O2 -Wno-format-truncation -g -Wno-pointer-sign -Wno-variadic-macros -Wall -Wextra -Wno-pointer-arith -fPIC -I include/ -DAFL_PATH=\"/usr/local/lib/afl\" -DBIN_PATH=\"/usr/local/bin\" -DDOC_PATH=\"/usr/local/share/doc/afl\"  -flto -DHAVE_ZLIB src/afl-fuzz-bitmap.c src/afl-fuzz-cmplog.c src/afl-fuzz-coverage.c src/afl-fuzz-extras.c src/afl-fuzz-frameshift.c src/afl-fuzz-ijon.c src/afl-fuzz-init.c src/afl-fuzz-mopt-adaptive.c src/afl-fuzz-mutators.c src/afl-fuzz-one.c src/afl-fuzz-python.c src/afl-fuzz-queue.c src/afl-fuzz-redqueen.c src/afl-fuzz-run.c src/afl-fuzz-sanfuzz.c src/afl-fuzz-skipdet.c src/afl-fuzz-state.c src/afl-fuzz-stats.c src/afl-fuzz-statsd.c src/afl-fuzz-valprof.c src/afl-fuzz.c src/afl-main.c src/afl-common.o src/afl-sharedmem.o src/afl-forkserver.o src/afl-performance.o -o afl-fuzz -DUSE_PYTHON -I/usr/include/python3.12 -I/usr/include/python3.12 -ldl -lrt -lm -lz -lpython3.12 -ldl  -lm  -L/usr/lib/python3.12/config-3.12-x86_64-linux-gnu -L/usr/lib/x86_64-linux-gnu -lpython3.12 -ldl  -lm  -DPYTHON_VERSION="\"Python 3.12.3\"" -ldl -lrt -lm -lz -lm
+cc -O2 -Wno-format-truncation -g -Wno-pointer-sign -Wno-variadic-macros -Wall -Wextra -Wno-pointer-arith -fPIC -I include/ -DAFL_PATH=\"/usr/local/lib/afl\" -DBIN_PATH=\"/usr/local/bin\" -DDOC_PATH=\"/usr/local/share/doc/afl\"  -flto -DHAVE_ZLIB src/afl-showmap.c src/afl-fuzz-mutators.c src/afl-fuzz-python.c src/afl-common.o src/afl-sharedmem.o src/afl-forkserver.o src/afl-performance.o -o afl-showmap -DUSE_PYTHON -I/usr/include/python3.12 -I/usr/include/python3.12 -ldl -lrt -lm -lz -lpython3.12 -ldl  -lm  -L/usr/lib/python3.12/config-3.12-x86_64-linux-gnu -L/usr/lib/x86_64-linux-gnu -lpython3.12 -ldl  -lm  -DPYTHON_VERSION="\"Python 3.12.3\"" -ldl -lrt -lm -lz
+cc -O2 -Wno-format-truncation -g -Wno-pointer-sign -Wno-variadic-macros -Wall -Wextra -Wno-pointer-arith -fPIC -I include/ -DAFL_PATH=\"/usr/local/lib/afl\" -DBIN_PATH=\"/usr/local/bin\" -DDOC_PATH=\"/usr/local/share/doc/afl\"   -c -o src/afl-fuzz-python.o src/afl-fuzz-python.c
+cc -O2 -Wno-format-truncation -g -Wno-pointer-sign -Wno-variadic-macros -Wall -Wextra -Wno-pointer-arith -fPIC -I include/ -DAFL_PATH=\"/usr/local/lib/afl\" -DBIN_PATH=\"/usr/local/bin\" -DDOC_PATH=\"/usr/local/share/doc/afl\"   -c -o src/afl-fuzz-mutators.o src/afl-fuzz-mutators.c
+cc -O2 -Wno-format-truncation -g -Wno-pointer-sign -Wno-variadic-macros -Wall -Wextra -Wno-pointer-arith -fPIC -I include/ -DAFL_PATH=\"/usr/local/lib/afl\" -DBIN_PATH=\"/usr/local/bin\" -DDOC_PATH=\"/usr/local/share/doc/afl\"  -flto -DHAVE_ZLIB src/afl-tmin.c src/afl-common.o src/afl-sharedmem.o src/afl-forkserver.o src/afl-performance.o src/afl-fuzz-python.o src/afl-fuzz-mutators.o -o afl-tmin -DUSE_PYTHON -I/usr/include/python3.12 -I/usr/include/python3.12 -ldl -lrt -lm -lz -lpython3.12 -ldl  -lm  -L/usr/lib/python3.12/config-3.12-x86_64-linux-gnu -L/usr/lib/x86_64-linux-gnu -lpython3.12 -ldl  -lm  -DPYTHON_VERSION="\"Python 3.12.3\"" -ldl -lrt -lm -lz
+cc -O2 -Wno-format-truncation -g -Wno-pointer-sign -Wno-variadic-macros -Wall -Wextra -Wno-pointer-arith -fPIC -I include/ -DAFL_PATH=\"/usr/local/lib/afl\" -DBIN_PATH=\"/usr/local/bin\" -DDOC_PATH=\"/usr/local/share/doc/afl\"  -flto -DHAVE_ZLIB src/afl-gotcpu.c src/afl-common.o -o afl-gotcpu -ldl -lrt -lm -lz
+cc -O2 -Wno-format-truncation -g -Wno-pointer-sign -Wno-variadic-macros -Wall -Wextra -Wno-pointer-arith -fPIC -I include/ -DAFL_PATH=\"/usr/local/lib/afl\" -DBIN_PATH=\"/usr/local/bin\" -DDOC_PATH=\"/usr/local/share/doc/afl\"  -flto -DHAVE_ZLIB src/afl-analyze.c src/afl-common.o src/afl-sharedmem.o src/afl-performance.o src/afl-forkserver.o -o afl-analyze -ldl -lrt -lm -lz
+cc -O2 -Wno-format-truncation -g -Wno-pointer-sign -Wno-variadic-macros -Wall -Wextra -Wno-pointer-arith -fPIC -I include/ -DAFL_PATH=\"/usr/local/lib/afl\" -DBIN_PATH=\"/usr/local/bin\" -DDOC_PATH=\"/usr/local/share/doc/afl\"  -flto -DHAVE_ZLIB src/afl-cmin.c src/afl-common.o src/afl-sharedmem.o src/afl-forkserver.o src/afl-performance.o -o afl-cmin -DUSE_PYTHON -I/usr/include/python3.12 -I/usr/include/python3.12 -ldl -lrt -lm -lz -lpython3.12 -ldl  -lm  -L/usr/lib/python3.12/config-3.12-x86_64-linux-gnu -L/usr/lib/x86_64-linux-gnu -lpython3.12 -ldl  -lm  -DPYTHON_VERSION="\"Python 3.12.3\"" -ldl -lrt -lm -lz -pthread
+ln -sf afl-cmin afl-merge
+make -j -f GNUmakefile.llvm
+make[1]: Entering directory '/root/afl-build/AFLplusplus-5.03c'
+[-] llvm_mode detected llvm < 12, afl-lto LTO will not be build.
+[-] not building LTO plugin
+[+] shmat seems to be working.
+cc -O3 -funroll-loops -fPIC -Wall -g -Wno-cast-qual -Wno-variadic-macros -Wno-pointer-sign -I ./include/ -I ./instrumentation/ -DAFL_PATH=\"/usr/local/lib/afl\" -DBIN_PATH=\"/usr/local/bin\" -DLLVM_BINDIR=\"\" -DVERSION=\"++5.03c\" -DLLVM_LIBDIR=\"\" -DLLVM_VERSION=\"\" -DAFL_CLANG_FLTO=\"\" -DAFL_REAL_LD=\"\" -DAFL_CLANG_LDPATH=\"\" -DAFL_CLANG_FUSELD=\"\" -DCLANG_BIN=\"/clang\" -DCLANGPP_BIN=\"/clang++\" -DUSE_BINDIR=1 -Wno-unused-function -Wno-deprecated  -c src/afl-common.c -o instrumentation/afl-common.o -lrt
+cc -I -O3 -funroll-loops -fPIC -Wall -g -Wno-cast-qual -Wno-variadic-macros -Wno-pointer-sign -I ./include/ -I ./instrumentation/ -DAFL_PATH=\"/usr/local/lib/afl\" -DBIN_PATH=\"/usr/local/bin\" -DLLVM_BINDIR=\"\" -DVERSION=\"++5.03c\" -DLLVM_LIBDIR=\"\" -DLLVM_VERSION=\"\" -DAFL_CLANG_FLTO=\"\" -DAFL_REAL_LD=\"\" -DAFL_CLANG_LDPATH=\"\" -DAFL_CLANG_FUSELD=\"\" -DCLANG_BIN=\"/clang\" -DCLANGPP_BIN=\"/clang++\" -DUSE_BINDIR=1 -Wno-unused-function -Wno-deprecated  -DAFL_INCLUDE_PATH=\"/usr/local/include/afl\" src/afl-cc.c instrumentation/afl-common.o -o afl-cc -DLLVM_MINOR= -DLLVM_MAJOR= -lrt -DCFLAGS_OPT=\"\" -lm
+cc -I -Wall -g -Wno-cast-qual -Wno-variadic-macros -Wno-pointer-sign -I ./include/ -I ./instrumentation/ -DAFL_PATH=\"/usr/local/lib/afl\" -DBIN_PATH=\"/usr/local/bin\" -DLLVM_BINDIR=\"\" -DVERSION=\"++5.03c\" -DLLVM_LIBDIR=\"\" -DLLVM_VERSION=\"\" -DAFL_CLANG_FLTO=\"\" -DAFL_REAL_LD=\"\" -DAFL_CLANG_LDPATH=\"\" -DAFL_CLANG_FUSELD=\"\" -DCLANG_BIN=\"/clang\" -DCLANGPP_BIN=\"/clang++\" -DUSE_BINDIR=1 -Wno-unused-function -Wno-deprecated  -O3 -Wno-unused-result -fPIC -c instrumentation/afl-compiler-rt.o.c -o afl-compiler-rt.o
+[*] Building 32-bit variant of the runtime (-m32)... success!
+[*] Building 64-bit variant of the runtime (-m64)... success!
+make[1]: Leaving directory '/root/afl-build/AFLplusplus-5.03c'
+make -f GNUmakefile.gcc_plugin
+make[1]: Entering directory '/root/afl-build/AFLplusplus-5.03c'
+[+] shmat seems to be working.
+[*] Checking for working 'cc'...
+[*] Checking for gcc plugin development header files...
+[-] Oops, can't find gcc header files. Be sure to install 'gcc-X-plugin-dev'.
+make[1]: Leaving directory '/root/afl-build/AFLplusplus-5.03c'
+[*] Testing the CC wrapper afl-cc and its instrumentation output...
+[?25h[0m[1;91m
+[-] PROGRAM ABORT : [0mno compiler mode available[1;91m
+         Location : [0mmode_final_checkout(), src/afl-cc.c:1183
+
+Oops, afl-cc failed
+
+--- stderr ---
+lto-wrapper: warning: using serial compilation of 7 LTRANS jobs
+lto-wrapper: note: see the ‘-flto’ option documentation for more information
+lto-wrapper: warning: using serial compilation of 2 LTRANS jobs
+lto-wrapper: note: see the ‘-flto’ option documentation for more information
+lto-wrapper: warning: using serial compilation of 2 LTRANS jobs
+lto-wrapper: note: see the ‘-flto’ option documentation for more information
+lto-wrapper: warning: using serial compilation of 2 LTRANS jobs
+lto-wrapper: note: see the ‘-flto’ option documentation for more information
+make[1]: warning: -j0 forced in submake: resetting jobserver mode.
+GNUmakefile.llvm:82: [!] llvm_mode needs llvm-config, which was not found. Set LLVM_CONFIG to its path and retry.
+GNUmakefile.llvm:148: we have trouble finding clang - llvm-config is not helping us
+GNUmakefile.llvm:163: we have trouble finding clang++ - llvm-config is not helping us
+make[1]: --includedir: No such file or directory
+make[1]: --includedir: No such file or directory
+make[1]: --includedir: No such file or directory
+instrumentation/afl-compiler-rt.o.c:2605:1: warning: constructor priorities from 0 to 100 are reserved for the implementation [-Wprio-ctor-dtor]
+ 2605 | __attribute__((constructor(EARLY_FS_PRIO))) void __early_forkserver(void) {
+      | ^~~~~~~~~~~~~
+instrumentation/afl-compiler-rt.o.c:2613:1: warning: constructor priorities from 0 to 100 are reserved for the implementation [-Wprio-ctor-dtor]
+ 2613 | __attribute__((constructor(CTOR_PRIO))) void __afl_auto_early(void) {
+      | ^~~~~~~~~~~~~
+instrumentation/afl-compiler-rt.o.c:2628:1: warning: constructor priorities from 0 to 100 are reserved for the implementation [-Wprio-ctor-dtor]
+ 2628 | __attribute__((constructor(1))) void __afl_auto_second(void) {
+      | ^~~~~~~~~~~~~
+make[1]: --includedir: No such file or directory
+make[1]: --includedir: No such file or directory
+make[1]: *** [GNUmakefile.gcc_plugin:142: test_deps] Error 1
+make: [GNUmakefile:382: gcc_plugin] Error 2 (ignored)
+make: *** [GNUmakefile:731: test_build] Error 1
+
+--- execution error ---
+

@@ -1,0 +1,32 @@
+Package: gcc-13-plugin-dev
+Source: gcc-13
+Priority: optional
+Section: universe/devel
+Installed-Size: 9943
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Architecture: amd64
+Version: 13.3.0-6ubuntu2~24.04.1
+Depends: gcc-13-base (= 13.3.0-6ubuntu2~24.04.1), gcc-13 (= 13.3.0-6ubuntu2~24.04.1), libgmp-dev (>= 2:5.0.1~), libmpc-dev (>= 1.0), libc6 (>= 2.38)
+Filename: pool/universe/g/gcc-13/gcc-13-plugin-dev_13.3.0-6ubuntu2~24.04.1_amd64.deb
+Size: 1451870
+MD5sum: b71fd928fbfe45eae7022bb027b29be2
+SHA1: 1aec1bb6b7e7b67725c6bdea00f7f68b5994b217
+SHA256: 3a64b52ae21aa6bc9f2a9aeff336a925bd22675e34c9fd2040785ee4f38a917f
+SHA512: b729cd567396df8f2c20eb8ee643cb3f4e1e95714d1ce0b3e8ca368182c7fdc89ac7d390f0e420d6a050a236d4e396e74c0a9811f7931fe9b0c34acbaa24c1d8
+Homepage: http://gcc.gnu.org/
+Description-en: Files for GNU GCC plugin development.
+ This package contains (header) files for GNU GCC plugin development. It
+ is only used for the development of GCC plugins, but not needed to run
+ plugins.
+Description-md5: f04e3fe2e4b62ffb72f0dc5ae683f155
+Original-Maintainer: Debian GCC Maintainers <debian-gcc@lists.debian.org>
+Origin: Ubuntu
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+
+Package: gcc-13-plugin-dev
+Architecture: amd64
+Version: 13.2.0-23ubuntu4
+Priority: optional
+Section: universe/devel
+---
+ls: cannot access '/usr/lib/gcc/x86_64-linux-gnu/13/plugin/include': No such file or directory

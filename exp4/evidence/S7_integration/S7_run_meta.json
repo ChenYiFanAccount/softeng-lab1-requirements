@@ -1,0 +1,58 @@
+{
+  "python": "C:\\Users\\思虑\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "python_version": "3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]",
+  "test_file": "D:\\NJU\\softengineering\\exp4\\project\\tests\\test_integration_s7.py",
+  "test_file_lines": 221,
+  "test_file_sha256": "2ab5cfc40db1a44d40f70400da34f3ddaa32b60df63b6b7e4073f3e272aa34cd",
+  "commands": {
+    "targeted": {
+      "command": [
+        "C:\\Users\\思虑\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "tests.test_integration_s7",
+        "-v"
+      ],
+      "cwd": "D:\\NJU\\softengineering\\exp4\\project",
+      "exit_code": 0,
+      "elapsed_seconds": 0.3811,
+      "stdout_chars": 0,
+      "stderr_chars": 316,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "872848c48487fc712bd910c36897b74f87aa30c5c90dd636d5741e01034bc517"
+    },
+    "full": {
+      "command": [
+        "C:\\Users\\思虑\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-t",
+        "tests",
+        "-v"
+      ],
+      "cwd": "D:\\NJU\\softengineering\\exp4\\project",
+      "exit_code": 0,
+      "elapsed_seconds": 4.3012,
+      "stdout_chars": 48,
+      "stderr_chars": 18489,
+      "stdout_sha256": "9e85246abd95913fd7efefc147bdb50633bba6fd41e2975d701b9fa42663bd34",
+      "stderr_sha256": "8cfcef0923d0aa6284e8402d674d8e874f72e6e0d9b52742ff19f59bf9cfd5e3"
+    },
+    "negative_observation": {
+      "command": [
+        "C:\\Users\\思虑\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "D:\\NJU\\softengineering\\exp4\\evidence\\S7_integration\\S7_negative_observation.py"
+      ],
+      "cwd": "D:\\NJU\\softengineering\\exp4\\project",
+      "exit_code": 0,
+      "elapsed_seconds": 0.2402,
+      "stdout_chars": 178,
+      "stderr_chars": 0,
+      "stdout_sha256": "3f87e32af96ee284f1636f31fd96ec0d32115cfa4d25a0b6900c0f9e060468c1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

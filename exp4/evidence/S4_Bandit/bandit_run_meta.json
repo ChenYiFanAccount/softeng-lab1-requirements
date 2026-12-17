@@ -1,0 +1,62 @@
+{
+  "python_executable": "C:\\Users\\思虑\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "version": {
+    "command": [
+      "D:\\NJU\\softengineering\\exp4\\.venv\\Scripts\\python.exe",
+      "-m",
+      "bandit",
+      "--version"
+    ],
+    "exit_code": 0,
+    "stdout": "__main__.py 1.9.4\n  python version = 3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]",
+    "stderr": ""
+  },
+  "runs": [
+    {
+      "command": [
+        "D:\\NJU\\softengineering\\exp4\\.venv\\Scripts\\python.exe",
+        "-m",
+        "bandit",
+        "-r",
+        "app",
+        "-f",
+        "txt"
+      ],
+      "cwd": "D:\\NJU\\softengineering\\exp4\\project",
+      "interpreter": "D:\\NJU\\softengineering\\exp4\\.venv\\Scripts\\python.exe",
+      "format": "txt",
+      "started": "2026-12-17T12:11:01.278154",
+      "elapsed_seconds": 0.8392,
+      "exit_code": 1,
+      "stdout_chars": 14423,
+      "stderr_chars": 189,
+      "stdout_sha256": "ac8adb18ea1f93fee7c91bf4d684b6475c31d86f4e90d7c76f7f61770c804765",
+      "stderr_sha256": "e13df662023c4210088a6e49548d80de01bdb162a992654e38ffeff59fcdb7d7",
+      "stdout_file": "bandit_text_raw.txt",
+      "stderr_file": "bandit_text_raw.txt.stderr.txt"
+    },
+    {
+      "command": [
+        "D:\\NJU\\softengineering\\exp4\\.venv\\Scripts\\python.exe",
+        "-m",
+        "bandit",
+        "-r",
+        "app",
+        "-f",
+        "json"
+      ],
+      "cwd": "D:\\NJU\\softengineering\\exp4\\project",
+      "interpreter": "D:\\NJU\\softengineering\\exp4\\.venv\\Scripts\\python.exe",
+      "format": "json",
+      "started": "2026-12-17T12:11:02.118088",
+      "elapsed_seconds": 0.8176,
+      "exit_code": 1,
+      "stdout_chars": 40500,
+      "stderr_chars": 152,
+      "stdout_sha256": "7f1d4ce02624da25736b173ad2129857008a4e0bc87b65defba47c5d800fe747",
+      "stderr_sha256": "82545cad2075b66a954c9474dbda750b66caab3ffdde9e60d9ac5ddac75fc25d",
+      "stdout_file": "bandit_json_raw.json",
+      "stderr_file": "bandit_json_raw.json.stderr.txt"
+    }
+  ]
+}

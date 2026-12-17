@@ -1,0 +1,7 @@
+test_审核通过后酒店进入搜索详情并留下审计 (tests.test_integration_s7.AdminAuditToSearchTest.test_审核通过后酒店进入搜索详情并留下审计) ... ok
+test_注册搜索下单审计与超时取消全链路 (tests.test_integration_s7.RegisterSearchBookingTimeoutTest.test_注册搜索下单审计与超时取消全链路) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.126s
+
+OK

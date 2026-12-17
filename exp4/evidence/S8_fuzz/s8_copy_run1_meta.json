@@ -1,0 +1,19 @@
+{
+  "command": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu",
+    "-u",
+    "root",
+    "--",
+    "bash",
+    "-lc",
+    "mkdir -p /mnt/d/NJU/softengineering/exp4/evidence/S8_fuzz/afl_run1 && cp /root/afl-out-s8/default/fuzzer_stats /mnt/d/NJU/softengineering/exp4/evidence/S8_fuzz/afl_run1/ && cp /root/afl-out-s8/default/plot_data /mnt/d/NJU/softengineering/exp4/evidence/S8_fuzz/afl_run1/ && mkdir -p /mnt/d/NJU/softengineering/exp4/evidence/S8_fuzz/afl_run1/hangs && cp /root/afl-out-s8/default/hangs/id:* /mnt/d/NJU/softengineering/exp4/evidence/S8_fuzz/afl_run1/hangs/ && mkdir -p /mnt/d/NJU/softengineering/exp4/evidence/S8_fuzz/afl_run1/crashes && cp /root/afl-out-s8/default/crashes/id:* /mnt/d/NJU/softengineering/exp4/evidence/S8_fuzz/afl_run1/crashes/ 2>/dev/null || true; ls -l /mnt/d/NJU/softengineering/exp4/evidence/S8_fuzz/afl_run1 /mnt/d/NJU/softengineering/exp4/evidence/S8_fuzz/afl_run1/hangs"
+  ],
+  "exit_code": 0,
+  "started_utc": "2026-12-17T05:09:45.966142+00:00",
+  "python": "C:\\Users\\思虑\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "stdout_bytes": 755,
+  "stderr_bytes": 0,
+  "execution_error": ""
+}

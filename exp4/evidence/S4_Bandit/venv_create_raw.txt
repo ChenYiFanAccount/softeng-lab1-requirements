@@ -1,0 +1,2 @@
+﻿command=C:\Users\思虑\AppData\Local\Programs\Python\Python312\python.exe -m venv D:\NJU\softengineering\exp4\.venv exit_code=0
+

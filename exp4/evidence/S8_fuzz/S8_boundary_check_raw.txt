@@ -1,0 +1,21 @@
+python=C:\Users\思虑\AppData\Local\Programs\Python\Python312\python.exe
+python_version=3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]
+app_manifest=files=59 lines=7454 bytes=288422 mismatch=0 manifest_ok=True
+project_file_count=110
+project_residue_count=0
+git_status_short_exit=0
+git_status_short_stdout=?? exp4/
+?? homework/
+git_status_scope_exit=0
+git_status_scope_stdout=
+git_diff_stat_exit=0
+git_diff_stat_stdout=
+fuzz_file_count=8
+fuzz_file=crashes/crash_001.bin bytes=14 sha256=17344c1c00cc40bcbdd6f51f2a7e78ae64ebaf4db679ff96b63e31137974c220
+fuzz_file=crashes/crash_002.bin bytes=25 sha256=c46cb756179ef79e56d4c73f92c6f779a14d60957e20e8611a0ac0b9c576593e
+fuzz_file=README.md bytes=4619 sha256=3ccaba91a80611c7fc83fe8e6faf3c605b7e99441a4326c492d9aa74d3cce468
+fuzz_file=S8_fuzz_report.md bytes=11141 sha256=860aebffd12c78a24334a2682a4eb34dfade7612b81f55ac6f71ef40f280aa22
+fuzz_file=seeds/room_101.txt bytes=18 sha256=8bbe6a72a8a5708c5de98e5635a9f2a1f0a9ea862cc8b69a26bb0206f394e7dc
+fuzz_file=seeds/room_999.txt bytes=18 sha256=f383b46a6597e3c41982e4af5f77ddcac1b3e878359476365c86576a75178f92
+fuzz_file=target/booking_parse bytes=557152 sha256=de8c2b4e7eaf898a841ee03f5cb3c260ad69fa7a6300a97a7a9d248d2832f40a
+fuzz_file=target/booking_parse.c bytes=1440 sha256=3305c78553d10fa5b6bfd5d1ddfa100179dbb9ebde3f669e614e91726e0756df

@@ -1,0 +1,24 @@
+command: wsl.exe -d Ubuntu -- bash -lc uname -a; cat /etc/os-release | head -n 3; echo '--- afl ---'; command -v afl-fuzz || true; echo '--- gcc ---'; command -v gcc || true; echo '--- clang ---'; command -v clang || true; echo '--- python ---'; command -v python3 || true; echo '--- afl version ---'; afl-fuzz -V 2>&1 | head -n 2 || true; echo '--- gcc version ---'; gcc --version 2>&1 | head -n 1 || true
+exit_code: 0
+started_utc: 2026-12-17T05:01:23.490184+00:00
+python: C:\Users\思虑\AppData\Local\Programs\Python\Python312\python.exe (3.12.6)
+--- stdout ---
+Linux LAPTOP-7J9Q44Q2 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 24.04.4 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+--- afl ---
+--- gcc ---
+/usr/bin/gcc
+--- clang ---
+--- python ---
+/usr/bin/python3
+--- afl version ---
+bash: line 1: afl-fuzz: command not found
+--- gcc version ---
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+
+--- stderr ---
+
+--- execution error ---
+

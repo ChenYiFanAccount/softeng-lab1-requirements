@@ -1,0 +1,12 @@
+# coverage-version
+# Interpreter: D:\NJU\softengineering\exp3\.venv\Scripts\python.exe
+# CWD: D:\NJU\softengineering\exp4\project
+# Command: D:\NJU\softengineering\exp3\.venv\Scripts\python.exe -m coverage --version
+# ExitCode: 0
+# ElapsedSeconds: 0.3661
+===== STDOUT =====
+Coverage.py, version 7.17.5 with C extension
+Full documentation is at https://coverage.readthedocs.io/en/7.17.5
+
+===== STDERR =====
+

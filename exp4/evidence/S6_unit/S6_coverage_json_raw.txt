@@ -1,0 +1,11 @@
+# coverage-json
+# Interpreter: D:\NJU\softengineering\exp3\.venv\Scripts\python.exe
+# CWD: D:\NJU\softengineering\exp4\project
+# Command: D:\NJU\softengineering\exp3\.venv\Scripts\python.exe -m coverage json -o D:\NJU\softengineering\exp4\evidence\S6_unit\S6_coverage.json
+# ExitCode: 0
+# ElapsedSeconds: 0.6837
+===== STDOUT =====
+
+===== STDERR =====
+Wrote JSON report to D:\NJU\softengineering\exp4\evidence\S6_unit\S6_coverage.json
+

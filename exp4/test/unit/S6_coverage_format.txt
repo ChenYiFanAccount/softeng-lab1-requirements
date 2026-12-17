@@ -1,0 +1,15 @@
+# coverage-report-format-only
+# Interpreter: D:\NJU\softengineering\exp3\.venv\Scripts\python.exe
+# CWD: D:\NJU\softengineering\exp4\project
+# Command: D:\NJU\softengineering\exp3\.venv\Scripts\python.exe -m coverage report -m --include=app/ui/format.py
+# ExitCode: 0
+# ElapsedSeconds: 0.4694
+===== STDOUT =====
+Name               Stmts   Miss  Cover   Missing
+------------------------------------------------
+app\ui\format.py      55      0   100%
+------------------------------------------------
+TOTAL                 55      0   100%
+
+===== STDERR =====
+

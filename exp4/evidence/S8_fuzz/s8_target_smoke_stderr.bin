@@ -1,0 +1,53 @@
+=================================================================
+==537==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x796780f00034 at pc 0x7967830a7923 bp 0x7ffc63d24c10 sp 0x7ffc63d243b8
+WRITE of size 6 at 0x796780f00034 thread T0
+    #0 0x7967830a7922  (/lib/x86_64-linux-gnu/libasan.so.8+0xa7922) (BuildId: 0241d5a774aeb1d6babd9f68d743bdcf31b4a97d)
+    #1 0x578038315559  (/mnt/d/NJU/softengineering/exp4/test/fuzz/target/booking_parse+0x4559) (BuildId: de177e18061c42446f02749cbfae4cf513bd521c)
+    #2 0x796782c2a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: a4a7992a8e66555c8141ab2a08a8465ff6e0ea65)
+    #3 0x796782c2a28a  (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: a4a7992a8e66555c8141ab2a08a8465ff6e0ea65)
+    #4 0x578038314b94  (/mnt/d/NJU/softengineering/exp4/test/fuzz/target/booking_parse+0x3b94) (BuildId: de177e18061c42446f02749cbfae4cf513bd521c)
+
+Address 0x796780f00034 is located in stack of thread T0 at offset 52 in frame
+    #0 0x578038314c68  (/mnt/d/NJU/softengineering/exp4/test/fuzz/target/booking_parse+0x3c68) (BuildId: de177e18061c42446f02749cbfae4cf513bd521c)
+
+  This frame has 3 object(s):
+    [48, 52) 'room_no' (line 33) <== Memory access at offset 52 overflows this variable
+    [64, 128) 'value' (line 24)
+    [160, 288) 'input' (line 16)
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow (/lib/x86_64-linux-gnu/libasan.so.8+0xa7922) (BuildId: 0241d5a774aeb1d6babd9f68d743bdcf31b4a97d) 
+Shadow bytes around the buggy address:
+  0x796780effd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x796780effe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x796780effe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x796780efff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x796780efff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x796780f00000: f1 f1 f1 f1 f1 f1[04]f2 00 00 00 00 00 00 00 00
+  0x796780f00080: f2 f2 f2 f2 00 00 00 00 00 00 00 00 00 00 00 00
+  0x796780f00100: 00 00 00 00 f3 f3 f3 f3 00 00 00 00 00 00 00 00
+  0x796780f00180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x796780f00200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x796780f00280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==537==ABORTING
+/mnt/d/NJU/softengineering/exp4/evidence/S8_fuzz/s8_smoke.sh: line 7:   536 Done                    printf 'room=12345&nights=2\n'
+       537 Aborted                 (core dumped) | "$target"

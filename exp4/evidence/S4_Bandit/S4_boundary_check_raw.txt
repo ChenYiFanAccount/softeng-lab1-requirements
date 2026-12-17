@@ -1,0 +1,18 @@
+﻿$ git status --short
+?? ./
+?? ../homework/
+$ git status --short -- exp1 exp2 exp3
+
+$ git diff --stat
+
+$ project file count
+108
+$ project residue check
+none
+$ exp4 top-level tmp/probe check
+none
+$ git -C .. status --short (repo root view)
+?? exp4/
+?? homework/
+$ git -C .. diff --stat
+

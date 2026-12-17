@@ -1,0 +1,33 @@
+dpkg: dependency problems prevent configuration of libgmp-dev:amd64:
+ libgmp-dev:amd64 depends on libgmpxx4ldbl (= 2:6.3.0+dfsg-2ubuntu6.1); however:
+  Package libgmpxx4ldbl is not installed.
+
+dpkg: error processing package libgmp-dev:amd64 (--install):
+ dependency problems - leaving unconfigured
+dpkg: dependency problems prevent configuration of libmpfr-dev:amd64:
+ libmpfr-dev:amd64 depends on libgmp-dev; however:
+  Package libgmp-dev:amd64 is not configured yet.
+
+dpkg: error processing package libmpfr-dev:amd64 (--install):
+ dependency problems - leaving unconfigured
+dpkg: dependency problems prevent configuration of libmpc-dev:amd64:
+ libmpc-dev:amd64 depends on libmpfr-dev (>= 4.0.0); however:
+  Package libmpfr-dev:amd64 is not configured yet.
+ libmpc-dev:amd64 depends on libgmp-dev; however:
+  Package libgmp-dev:amd64 is not configured yet.
+
+dpkg: error processing package libmpc-dev:amd64 (--install):
+ dependency problems - leaving unconfigured
+dpkg: dependency problems prevent configuration of gcc-13-plugin-dev:
+ gcc-13-plugin-dev depends on libgmp-dev (>= 2:5.0.1~); however:
+  Package libgmp-dev:amd64 is not configured yet.
+ gcc-13-plugin-dev depends on libmpc-dev (>= 1.0); however:
+  Package libmpc-dev:amd64 is not configured yet.
+
+dpkg: error processing package gcc-13-plugin-dev (--install):
+ dependency problems - leaving unconfigured
+Errors were encountered while processing:
+ libgmp-dev:amd64
+ libmpfr-dev:amd64
+ libmpc-dev:amd64
+ gcc-13-plugin-dev

@@ -1,0 +1,17 @@
+{
+  "command": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu",
+    "--",
+    "bash",
+    "-lc",
+    "uname -a; cat /etc/os-release | head -n 3; echo '--- afl ---'; command -v afl-fuzz || true; echo '--- gcc ---'; command -v gcc || true; echo '--- clang ---'; command -v clang || true; echo '--- python ---'; command -v python3 || true; echo '--- afl version ---'; afl-fuzz -V 2>&1 | head -n 2 || true; echo '--- gcc version ---'; gcc --version 2>&1 | head -n 1 || true"
+  ],
+  "exit_code": 0,
+  "started_utc": "2026-12-17T05:01:23.490184+00:00",
+  "python": "C:\\Users\\思虑\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "stdout_bytes": 413,
+  "stderr_bytes": 0,
+  "execution_error": ""
+}

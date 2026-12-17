@@ -1,0 +1,41 @@
+# focused-new-tests-base-python
+# Interpreter: C:\Users\思虑\AppData\Local\Programs\Python\Python312\python.exe
+# CWD: D:\NJU\softengineering\exp4\project
+# Command: C:\Users\思虑\AppData\Local\Programs\Python\Python312\python.exe -m unittest discover -s tests -t tests -p test_format_display.py -v
+# ExitCode: 0
+# ElapsedSeconds: 0.1607
+===== STDOUT =====
+
+===== STDERR =====
+test_日期时间只取日期部分 (test_format_display.DateAndMomentDisplayTest.test_日期时间只取日期部分) ... ok
+test_本地时刻显示到分钟 (test_format_display.DateAndMomentDisplayTest.test_本地时刻显示到分钟) ... ok
+test_空日期返回占位符 (test_format_display.DateAndMomentDisplayTest.test_空日期返回占位符) ... ok
+test_空时刻返回占位符 (test_format_display.DateAndMomentDisplayTest.test_空时刻返回占位符) ... ok
+test_纯日期按ISO格式显示 (test_format_display.DateAndMomentDisplayTest.test_纯日期按ISO格式显示) ... ok
+test_仅角分金额补足两位小数 (test_format_display.MoneyDisplayTest.test_仅角分金额补足两位小数) ... ok
+test_整元金额补足两位小数 (test_format_display.MoneyDisplayTest.test_整元金额补足两位小数) ... ok
+test_未配价返回占位符 (test_format_display.MoneyDisplayTest.test_未配价返回占位符) ... ok
+test_负金额符号在货币符号之前 (test_format_display.MoneyDisplayTest.test_负金额符号在货币符号之前) ... ok
+test_零金额保留两位小数 (test_format_display.MoneyDisplayTest.test_零金额保留两位小数) ... ok
+test_不足一个百分点 (test_format_display.PermilleDisplayTest.test_不足一个百分点) ... ok
+test_整千分比显示一位小数 (test_format_display.PermilleDisplayTest.test_整千分比显示一位小数) ... ok
+test_负千分比 (test_format_display.PermilleDisplayTest.test_负千分比) ... ok
+test_零千分比 (test_format_display.PermilleDisplayTest.test_零千分比) ... ok
+test_操作者角色转中文 (test_format_display.StatusDisplayTest.test_操作者角色转中文) ... ok
+test_未知节假日状态码原样返回 (test_format_display.StatusDisplayTest.test_未知节假日状态码原样返回) ... ok
+test_未知角色码原样返回 (test_format_display.StatusDisplayTest.test_未知角色码原样返回) ... ok
+test_未知订单事件码原样返回 (test_format_display.StatusDisplayTest.test_未知订单事件码原样返回) ... ok
+test_未知订单状态码原样返回 (test_format_display.StatusDisplayTest.test_未知订单状态码原样返回) ... ok
+test_未知账号状态码原样返回 (test_format_display.StatusDisplayTest.test_未知账号状态码原样返回) ... ok
+test_未知酒店审核状态码原样返回 (test_format_display.StatusDisplayTest.test_未知酒店审核状态码原样返回) ... ok
+test_节假日状态转中文 (test_format_display.StatusDisplayTest.test_节假日状态转中文) ... ok
+test_订单各事件码转中文 (test_format_display.StatusDisplayTest.test_订单各事件码转中文) ... ok
+test_订单各状态码转中文 (test_format_display.StatusDisplayTest.test_订单各状态码转中文) ... ok
+test_账号状态转中文 (test_format_display.StatusDisplayTest.test_账号状态转中文) ... ok
+test_酒店审核状态转中文 (test_format_display.StatusDisplayTest.test_酒店审核状态转中文) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.001s
+
+OK
+

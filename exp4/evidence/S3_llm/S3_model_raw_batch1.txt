@@ -1,0 +1,38 @@
+[
+  {
+    "CWE": "CWE-20",
+    "name": "Improper Input Validation",
+    "File": "app/domain/services.py",
+    "Line": 76,
+    "At": "        if new_available < 0:\n            raise ValidationError(\"可售间数不能为负\", new_available=new_available)",
+    "依据": "InventoryService.ensure_can_adjust（services.py:74-88）的文档写明“新可售不得低于当日已占用，也不得超过总房量”，但实现只检查 new_available < 0 与 new_available > room_type.total_rooms，从未读取任何日期或当日 occupied_rooms，也未调用 RoomInventory.can_adjust_available（models.py:156-158）。当管理员把某日 available_rooms 调到低于 occupied_rooms（如占用 5 间改可售 3 间）时该方法放行，随后 RoomInventory.remaining 变为负数（models.py:145），破坏“余量≥0”的不变量，并导致后续库存/订单校验与对账异常。应按日期读取库存行或要求传入库存行，对占用做下界校验。",
+    "置信度": "中"
+  },
+  {
+    "CWE": "CWE-670",
+    "name": "Always-Incorrect Control Flow Implementation",
+    "File": "app/domain/services.py",
+    "Line": 172,
+    "At": "        self._inventories.plan(\n            room_type_id, room_count, self._dates(check_in_date, check_out_date)\n        )",
+    "依据": "BookingService.quote_for（services.py:163-175）的约定是“只报价不校验余量（列表页展示用）”，但实现调用了 InventoryService.plan（services.py:67-72），而 plan 内部执行 lock_rows + plan_occupancy/assert_can_occupy（inventory.py:55-108），会对停售、缺行或余量不足的日期抛出 NoAvailabilityError（409）或 ValidationError（422），且对库存行加锁。结果是列表页为满房/停售日期展示价格时直接失败，与只读报价语义相反；该调用返回的 OccupancyPlan 也被丢弃，可见是误用校验入口。应直接调用 pricing.quote（pricing.py:77-120）而不触碰库存仓储。",
+    "置信度": "中"
+  },
+  {
+    "CWE": "CWE-393",
+    "name": "Return of Wrong Status Code",
+    "File": "app/domain/inventory.py",
+    "Line": 69,
+    "At": "    if not inventories:\n        raise ValidationError(\"区间内没有库存行，无法判定余量\")",
+    "依据": "模块文档（inventory.py:9-10）规定“整段区间缺行一律按余量 0 处理：宁可拒绝”，函数 assert_can_occupy 的 Raises 文档（inventory.py:63-65）也把“缺行”归入 NoAvailabilityError（409），而 repositories.py:47-51 明确要求 lock_rows 对缺行“显式表现为空列表”。因此当某晚库存行缺失时，lock_rows 返回空列表，assert_can_occupy 却在第 69-70 行抛出 ValidationError（422，errors.py:41-45），与缺行应作为“无房”返回 409 的约定矛盾，调用方/界面会把可售日期缺失误判为请求参数错误，并按 422 分支处理。",
+    "置信度": "中"
+  },
+  {
+    "CWE": "CWE-754",
+    "name": "Improper Check for Unusual or Exceptional Conditions",
+    "File": "app/domain/inventory.py",
+    "Line": 52,
+    "At": "    return min(limits) if limits else 0",
+    "依据": "range_remaining（inventory.py:39-52）的参数文档称 inventories “可少行”，且模块文档（inventory.py:9-10）要求缺行按余量 0 处理，但实现只对传入的现有行取 min，没有校验行数是否覆盖整个区间。例如 3 晚区间只传入 2 行且两行 remaining=5 时，函数返回 5 而非 0，调用方据此会认为整段可订 5 间；InventoryService.remaining（services.py:53-58）同样直接对 range_remaining 返回的列表取 min，不核对日期数量。应在函数内或在调用处核对日期覆盖长度，否则可用于绕过缺行保护。",
+    "置信度": "低"
+  }
+]

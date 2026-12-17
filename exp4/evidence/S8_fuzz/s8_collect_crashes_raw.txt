@@ -1,0 +1,26 @@
+command: wsl.exe -d Ubuntu -u root -- bash -lc bash /mnt/d/NJU/softengineering/exp4/evidence/S8_fuzz/s8_collect_crashes.sh
+exit_code: 0
+started_utc: 2026-12-17T05:10:36.153284+00:00
+python: C:\Users\思虑\AppData\Local\Programs\Python\Python312\python.exe (3.12.6)
+--- stdout ---
+crash_001.bin <= id:000000,sig:06,src:000000,time:2034,execs:14,op:trim,rep:0
+crash_002.bin <= id:000001,sig:06,src:000000,time:4154,execs:27,op:havoc,rep:5
+hang_001.bin <= id:000000,src:000000,time:1006,execs:14,op:trim,rep:0
+hang_002.bin <= id:000001,src:000000,time:2013,execs:25,op:havoc,rep:8
+hang_003.bin <= id:000002,src:000000,time:14128,execs:229,op:havoc,rep:13
+hang_004.bin <= id:000003,src:000000,time:20187,execs:324,op:havoc,rep:14
+/mnt/d/NJU/softengineering/exp4/evidence/S8_fuzz/afl_run2:
+total 4
+drwxrwxrwx 1 ubuntu ubuntu 4096 Dec 17 13:10 crashes
+-rwxrwxrwx 1 ubuntu ubuntu 1682 Dec 17 13:10 fuzzer_stats.txt
+-rwxrwxrwx 1 ubuntu ubuntu  258 Dec 17 13:10 plot_data.txt
+
+/mnt/d/NJU/softengineering/exp4/test/fuzz/crashes:
+total 0
+-rwxrwxrwx 1 ubuntu ubuntu 14 Dec 17 13:10 crash_001.bin
+-rwxrwxrwx 1 ubuntu ubuntu 25 Dec 17 13:10 crash_002.bin
+
+--- stderr ---
+
+--- execution error ---
+

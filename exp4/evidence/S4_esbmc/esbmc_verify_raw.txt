@@ -1,0 +1,6 @@
+﻿timestamp=2026-12-17T12:10:03.4166364+08:00
+cwd=D:\NJU\softengineering
+command=Get-Command esbmc -ErrorAction SilentlyContinue; if found then esbmc --version
+--- output ---
+esbmc: NOT FOUND (no esbmc on PATH)
+exit_code=127

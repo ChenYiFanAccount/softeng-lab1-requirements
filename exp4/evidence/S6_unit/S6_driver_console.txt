@@ -1,0 +1,157 @@
+﻿{
+  "stage": "S6",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python_in_driver": "3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]",
+  "base_python": "C:\\Users\\思虑\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "coverage_python": "D:\\NJU\\softengineering\\exp3\\.venv\\Scripts\\python.exe",
+  "project": "D:\\NJU\\softengineering\\exp4\\project",
+  "new_test_file": "D:\\NJU\\softengineering\\exp4\\project\\tests\\test_format_display.py",
+  "new_test_sha256": "823f66690d4835c4ddd6d5346e409190bfe03ced3a5a6c8352964f2dc8510887",
+  "coverage_data_file": "D:\\NJU\\softengineering\\exp4\\evidence\\S6_unit\\.coverage",
+  "runs": [
+    {
+      "label": "focused-new-tests-base-python",
+      "cmd": [
+        "C:\\Users\\思虑\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-t",
+        "tests",
+        "-p",
+        "test_format_display.py",
+        "-v"
+      ],
+      "interpreter": "C:\\Users\\思虑\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "cwd": "D:\\NJU\\softengineering\\exp4\\project",
+      "exit_code": 0,
+      "elapsed_seconds": 0.1607,
+      "stdout_chars": 0,
+      "stderr_chars": 2147,
+      "raw_file": "S6_focused_unittest_raw.txt",
+      "raw_sha256": "27e21aab458034bbcb2d272981423cd39df672afabdd09e67e3838a34cba0ec3"
+    },
+    {
+      "label": "full-unittest-base-python",
+      "cmd": [
+        "C:\\Users\\思虑\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-t",
+        "tests",
+        "-v"
+      ],
+      "interpreter": "C:\\Users\\思虑\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "cwd": "D:\\NJU\\softengineering\\exp4\\project",
+      "exit_code": 0,
+      "elapsed_seconds": 4.2355,
+      "stdout_chars": 48,
+      "stderr_chars": 18283,
+      "raw_file": "S6_unittest_raw.txt",
+      "raw_sha256": "a8213a17c51d139ee1fdc6701c14a886b050645c1360206e10cf2ec925eff3d2"
+    },
+    {
+      "label": "coverage-run-exp3-venv",
+      "cmd": [
+        "D:\\NJU\\softengineering\\exp3\\.venv\\Scripts\\python.exe",
+        "-m",
+        "coverage",
+        "run",
+        "--source=app",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-t",
+        "tests"
+      ],
+      "interpreter": "D:\\NJU\\softengineering\\exp3\\.venv\\Scripts\\python.exe",
+      "cwd": "D:\\NJU\\softengineering\\exp4\\project",
+      "exit_code": 0,
+      "elapsed_seconds": 4.8998,
+      "stdout_chars": 48,
+      "stderr_chars": 278,
+      "raw_file": "S6_coverage_run_raw.txt",
+      "raw_sha256": "a445e46f454e2f3ad5f984c46b45f29dbf64c09cc1d27c0a3e3098f06c52d968"
+    },
+    {
+      "label": "coverage-report-full",
+      "cmd": [
+        "D:\\NJU\\softengineering\\exp3\\.venv\\Scripts\\python.exe",
+        "-m",
+        "coverage",
+        "report",
+        "-m"
+      ],
+      "interpreter": "D:\\NJU\\softengineering\\exp3\\.venv\\Scripts\\python.exe",
+      "cwd": "D:\\NJU\\softengineering\\exp4\\project",
+      "exit_code": 0,
+      "elapsed_seconds": 0.6278,
+      "stdout_chars": 5238,
+      "stderr_chars": 0,
+      "raw_file": "S6_coverage_report_raw.txt",
+      "raw_sha256": "5aa144489bcdada8f192e559d69c6200c87dbd1d0db8fd9f5f929d413dd7114c"
+    },
+    {
+      "label": "coverage-report-format-only",
+      "cmd": [
+        "D:\\NJU\\softengineering\\exp3\\.venv\\Scripts\\python.exe",
+        "-m",
+        "coverage",
+        "report",
+        "-m",
+        "--include=app/ui/format.py"
+      ],
+      "interpreter": "D:\\NJU\\softengineering\\exp3\\.venv\\Scripts\\python.exe",
+      "cwd": "D:\\NJU\\softengineering\\exp4\\project",
+      "exit_code": 0,
+      "elapsed_seconds": 0.4694,
+      "stdout_chars": 225,
+      "stderr_chars": 0,
+      "raw_file": "S6_coverage_format_raw.txt",
+      "raw_sha256": "a642d79aebc1cf75d286dd21624b4fd8d545a15c85c11d15489193db956bfbfd"
+    },
+    {
+      "label": "coverage-json",
+      "cmd": [
+        "D:\\NJU\\softengineering\\exp3\\.venv\\Scripts\\python.exe",
+        "-m",
+        "coverage",
+        "json",
+        "-o",
+        "D:\\NJU\\softengineering\\exp4\\evidence\\S6_unit\\S6_coverage.json"
+      ],
+      "interpreter": "D:\\NJU\\softengineering\\exp3\\.venv\\Scripts\\python.exe",
+      "cwd": "D:\\NJU\\softengineering\\exp4\\project",
+      "exit_code": 0,
+      "elapsed_seconds": 0.6837,
+      "stdout_chars": 0,
+      "stderr_chars": 83,
+      "raw_file": "S6_coverage_json_raw.txt",
+      "raw_sha256": "92e70217886ca267e898f25d8db20de5429e6b7d72ff0245232b573fb07b02ee"
+    },
+    {
+      "label": "coverage-version",
+      "cmd": [
+        "D:\\NJU\\softengineering\\exp3\\.venv\\Scripts\\python.exe",
+        "-m",
+        "coverage",
+        "--version"
+      ],
+      "interpreter": "D:\\NJU\\softengineering\\exp3\\.venv\\Scripts\\python.exe",
+      "cwd": "D:\\NJU\\softengineering\\exp4\\project",
+      "exit_code": 0,
+      "elapsed_seconds": 0.3661,
+      "stdout_chars": 112,
+      "stderr_chars": 0,
+      "raw_file": "S6_coverage_version_raw.txt",
+      "raw_sha256": "b7bc2766cc1825bb077a5101271b99e730d7dfe7aff7ccdad4c87b059be2db0b"
+    }
+  ]
+}
