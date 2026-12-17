@@ -12,12 +12,12 @@
 
 | 编号 | 类型 | CWE | 文件:行号 | 植入方式 | 预期检出工具（S2/S3/S4 验证） | 修复阶段 | 状态 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| BUG-01 | 资源泄漏（≈Memory Leak） | CWE-772 | `app/infrastructure/report_export.py:13-16` | 新建模块：`open()` 后不 `close()`，并把句柄追加到模块级列表 | Pylint（R1732）、LLM；Bandit 预期不报 | S10 | 已植入，触发/工具已验证 |
-| BUG-02 | 重复关闭连接（≈Double Free） | CWE-415（备注 CWE-675） | `app/ui/app.py:175-176` | `run()` 的 finally 中连续调用两次 `connection.close()` | LLM；Pylint/Bandit 预期不报 | S10 | 已植入，代码级验证 |
-| BUG-03 | None 解引用（≈NULL Pointer Dereference） | CWE-476 | `app/infrastructure/db/hotel_repository.py:26` | 删去 `row is None` 守卫，直接 `str(row["audit_status"])` | LLM、Mypy（若 S4 启用）；Pylint 4.1.4 实测未报 | S10 | 已植入，触发已验证 |
-| BUG-04 | 硬编码凭证 | CWE-798 | `app/infrastructure/security.py:67,70-72` | 新增常量 `MAINTENANCE_PASSWORD` 与校验函数 | Bandit B105（预期）、LLM | S10 | 已植入，触发已验证 |
-| BUG-05 | 命令注入 | CWE-78 | `app/infrastructure/ops.py:10-12` | 新建模块：`subprocess.run(f"ping -n 1 {host}", shell=True, ...)` | Bandit B602（预期）、LLM | S10 | 已植入，触发已验证（mock 方式） |
-| BUG-06 | 不安全反序列化 | CWE-502 | `app/infrastructure/security.py:12,75-77` | 新增 `pickle.loads(payload)` 会话恢复函数 | Bandit B301（预期）、LLM | S10 | 已植入，触发已验证 |
+| BUG-01 | 资源泄漏（≈Memory Leak） | CWE-772 | `app/infrastructure/report_export.py:13-16` | 新建模块：`open()` 后不 `close()`，并把句柄追加到模块级列表 | Pylint（R1732）、LLM；Bandit 预期不报 | S10 | 已修复（S10） |
+| BUG-02 | 重复关闭连接（≈Double Free） | CWE-675（台账备注 CWE-415） | `app/ui/app.py:175-176` | `run()` 的 finally 中连续调用两次 `connection.close()` | LLM；Pylint/Bandit 预期不报 | S10 | 已修复（S10） |
+| BUG-03 | None 解引用（≈NULL Pointer Dereference） | CWE-476 | `app/infrastructure/db/hotel_repository.py:26` | 删去 `row is None` 守卫，直接 `str(row["audit_status"])` | LLM、Mypy（若 S4 启用）；Pylint 4.1.4 实测未报 | S10 | 已修复（S10） |
+| BUG-04 | 硬编码凭证 | CWE-798 | `app/infrastructure/security.py:67,70-72` | 新增常量 `MAINTENANCE_PASSWORD` 与校验函数 | Bandit B105（预期）、LLM | S10 | 已修复（S10） |
+| BUG-05 | 命令注入 | CWE-78 | `app/infrastructure/ops.py:10-12` | 新建模块：`subprocess.run(f"ping -n 1 {host}", shell=True, ...)` | Bandit B602（预期）、LLM | S10 | 已修复（S10） |
+| BUG-06 | 不安全反序列化 | CWE-502 | `app/infrastructure/security.py:12,75-77` | 新增 `pickle.loads(payload)` 会话恢复函数 | Bandit B301（预期）、LLM | S10 | 已修复（S10） |
 
 ## 逐条记录
 
@@ -194,3 +194,21 @@ def load_remembered_session(payload: bytes) -> object:
 | BUG-04 | 移除硬编码常量与校验函数，改为哈希校验/配置注入（实际按 S10 审查决定） | 校验函数对正确/错误口令行为；源码无明文口令 |
 | BUG-05 | 移除 `shell=True`，参数列表调用并校验 host | mock `subprocess.run` 断言无 shell、参数为列表；非法 host 拒绝 |
 | BUG-06 | 用 JSON 解析替换 `pickle.loads`，移除 pickle 导入；校验字段 | 非法/恶意 payload 不执行可调用对象；合法 JSON 会话恢复 |
+
+## S10 修复记录（2026-12-17）
+
+本轮共修复 6 个植入缺陷（≥3），全部为 S1 台账缺陷；未改动 S5 分析时点的 `exp4/analyze/` JSON。
+
+| 编号 | 位置（修复后） | 根因 | 修复方案 | 修复后验证 |
+| --- | --- | --- | --- | --- |
+| BUG-01 | `app/infrastructure/report_export.py:7-11` | `open()` 返回的句柄未关闭且被模块级 `_OPEN_EXPORTS` 长期持有 | 删除 `_OPEN_EXPORTS`，改用 `with open(...) as handle:` | 定向回归 15 条通过；`S10_verify_fixes_raw.txt` 显示导出内容完整、`_OPEN_EXPORTS` 不存在 |
+| BUG-02 | `app/ui/app.py:173-176` | `run()` 的 `finally` 对同一 `sqlite3.Connection` 连续调用两次 `close()` | 删除重复的第二次 `connection.close()`，仅保留一次 | AST 回归断言 `run()` 中 close 调用数为 1；`S10_verify_fixes_raw.txt` |
+| BUG-03 | `app/infrastructure/db/hotel_repository.py:26` | `fetchone()` 返回 `None` 后仍下标访问，违反 docstring 的 `None` 契约 | 恢复 `return None if row is None else str(row["audit_status"])` | `audit_status(999999)` 返回 `None`；`AdminService.approve(999999, admin)` 抛 `ValidationError("酒店不存在")` 且不写审计；新增回归测试断言转正 |
+| BUG-04 | `app/infrastructure/security.py`（移除 67-72 行） | 运维后门口令以明文常量写入源码 | 删除 `MAINTENANCE_PASSWORD` 与 `verify_maintenance_password`（源码中无合法调用方） | 模块无这两个属性、源码不含明文；`S10_verify_fixes_raw.txt` |
+| BUG-05 | `app/infrastructure/ops.py:6-25` | 对外部 `host` 使用 `shell=True` 拼接命令，允许追加任意命令 | 移除 `shell=True`，改用参数列表 `["ping", "-n", "1", host]`，并用 `_HOST_PATTERN` 拒绝非法主机名 | mock 断言参数列表、无 `shell`；`"127.0.0.1 & whoami"` 被 `ValueError` 拒绝；`S10_verify_fixes_raw.txt` |
+| BUG-06 | `app/infrastructure/security.py:8-76` | `pickle.loads` 反序列化不可信字节可执行任意可调用对象的 `__reduce__` | 移除 `pickle`，改用 `json.loads` 并要求结果是 JSON 对象，异常转为 `ValueError` | 合法 JSON 可恢复；非法 JSON/非对象 JSON 抛 `ValueError`；恶意 pickle 载荷不执行 marker；`S10_verify_fixes_raw.txt` |
+
+- 回归测试文件：`exp4/project/tests/test_s10_regression.py`（15 个 test 方法，覆盖 BUG-01..06）；全量测试 195 条通过；coverage 报告 `TOTAL 3094 1336 57%`；Pylint 修复后 `10.00/10` 且无 R1732；Bandit 修复后 20 条（Medium 16/Low 4/High 0），BUG-04/05/06 的 B105/B602/B301 已消失，余留 B608 16 条与 ops 的 B404/B607/B603 低危提示已如实记录。
+- 修复前后 diff：`exp4/evidence/S10_fix/S10_fix.diff`；`before/`、`after/` 快照及 `S10_changed_files.txt`。
+- 回归与验证原始输出：`exp4/evidence/S10_fix/S10_targeted_unittest_raw.txt`、`S10_unittest_raw.txt`、`S10_coverage_run_raw.txt`、`S10_coverage_report_raw.txt`、`S10_pylint_after_raw.txt`、`S10_bandit_after_raw.txt`/`.json`、`S10_verify_fixes_raw.txt`。
+

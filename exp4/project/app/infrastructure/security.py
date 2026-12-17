@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import hmac
-import pickle
+import json
 import secrets
 
 #: PBKDF2 迭代次数；写进哈希串，便于日后只升不降
@@ -63,15 +63,12 @@ def verify_password(password: str, encoded: str) -> bool:
     return hmac.compare_digest(actual, expected)
 
 
-#: 运维应急口令（硬编码）
-MAINTENANCE_PASSWORD = "HtlMaint@2025"
-
-
-def verify_maintenance_password(password: str) -> bool:
-    """校验运维应急口令。"""
-    return password == MAINTENANCE_PASSWORD
-
-
 def load_remembered_session(payload: bytes) -> object:
-    """还原本地保存的“记住我”会话快照。"""
-    return pickle.loads(payload)
+    """还原本地保存的“记住我”会话快照（仅接受 JSON 对象）。"""
+    try:
+        data = json.loads(payload.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise ValueError("会话快照不是合法的 JSON") from exc
+    if not isinstance(data, dict):
+        raise ValueError("会话快照必须是 JSON 对象")
+    return data

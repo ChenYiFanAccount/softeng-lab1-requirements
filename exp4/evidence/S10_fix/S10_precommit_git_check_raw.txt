@@ -1,0 +1,75 @@
+﻿--- S10 pre-commit boundary ---
+--- git status --short ---
+A  exp4/evidence/S10_fix/S10_bandit_after_raw.json
+A  exp4/evidence/S10_fix/S10_bandit_after_raw.txt
+A  exp4/evidence/S10_fix/S10_boundary_check_raw.txt
+A  exp4/evidence/S10_fix/S10_changed_files.txt
+A  exp4/evidence/S10_fix/S10_coverage_report_raw.txt
+A  exp4/evidence/S10_fix/S10_coverage_run_raw.txt
+A  exp4/evidence/S10_fix/S10_files_sha256.txt
+A  exp4/evidence/S10_fix/S10_fix.diff
+A  exp4/evidence/S10_fix/S10_fix_report.md
+A  exp4/evidence/S10_fix/S10_precommit_git_check_raw.txt
+A  exp4/evidence/S10_fix/S10_pylint_after_raw.txt
+A  exp4/evidence/S10_fix/S10_targeted_unittest_raw.txt
+A  exp4/evidence/S10_fix/S10_unittest_raw.txt
+A  exp4/evidence/S10_fix/S10_verify_fixes.py
+A  exp4/evidence/S10_fix/S10_verify_fixes_raw.txt
+A  exp4/evidence/S10_fix/after/app/infrastructure/db/hotel_repository.py
+A  exp4/evidence/S10_fix/after/app/infrastructure/ops.py
+A  exp4/evidence/S10_fix/after/app/infrastructure/report_export.py
+A  exp4/evidence/S10_fix/after/app/infrastructure/security.py
+A  exp4/evidence/S10_fix/after/app/ui/app.py
+A  exp4/evidence/S10_fix/before/app/infrastructure/db/hotel_repository.py
+A  exp4/evidence/S10_fix/before/app/infrastructure/ops.py
+A  exp4/evidence/S10_fix/before/app/infrastructure/report_export.py
+A  exp4/evidence/S10_fix/before/app/infrastructure/security.py
+A  exp4/evidence/S10_fix/before/app/ui/app.py
+M  exp4/evidence/defect_registry.md
+M  exp4/project/app/infrastructure/db/hotel_repository.py
+M  exp4/project/app/infrastructure/ops.py
+M  exp4/project/app/infrastructure/report_export.py
+M  exp4/project/app/infrastructure/security.py
+M  exp4/project/app/ui/app.py
+A  exp4/project/tests/test_s10_regression.py
+A  exp4/report/S10_fix_report.md
+M  exp4/项目阶段指导.md
+?? homework/
+--- staged names count ---
+staged_count=34
+staged_bad_count=0
+--- staged names ---
+exp4/evidence/S10_fix/S10_bandit_after_raw.json
+exp4/evidence/S10_fix/S10_bandit_after_raw.txt
+exp4/evidence/S10_fix/S10_boundary_check_raw.txt
+exp4/evidence/S10_fix/S10_changed_files.txt
+exp4/evidence/S10_fix/S10_coverage_report_raw.txt
+exp4/evidence/S10_fix/S10_coverage_run_raw.txt
+exp4/evidence/S10_fix/S10_files_sha256.txt
+exp4/evidence/S10_fix/S10_fix.diff
+exp4/evidence/S10_fix/S10_fix_report.md
+exp4/evidence/S10_fix/S10_precommit_git_check_raw.txt
+exp4/evidence/S10_fix/S10_pylint_after_raw.txt
+exp4/evidence/S10_fix/S10_targeted_unittest_raw.txt
+exp4/evidence/S10_fix/S10_unittest_raw.txt
+exp4/evidence/S10_fix/S10_verify_fixes.py
+exp4/evidence/S10_fix/S10_verify_fixes_raw.txt
+exp4/evidence/S10_fix/after/app/infrastructure/db/hotel_repository.py
+exp4/evidence/S10_fix/after/app/infrastructure/ops.py
+exp4/evidence/S10_fix/after/app/infrastructure/report_export.py
+exp4/evidence/S10_fix/after/app/infrastructure/security.py
+exp4/evidence/S10_fix/after/app/ui/app.py
+exp4/evidence/S10_fix/before/app/infrastructure/db/hotel_repository.py
+exp4/evidence/S10_fix/before/app/infrastructure/ops.py
+exp4/evidence/S10_fix/before/app/infrastructure/report_export.py
+exp4/evidence/S10_fix/before/app/infrastructure/security.py
+exp4/evidence/S10_fix/before/app/ui/app.py
+exp4/evidence/defect_registry.md
+exp4/project/app/infrastructure/db/hotel_repository.py
+exp4/project/app/infrastructure/ops.py
+exp4/project/app/infrastructure/report_export.py
+exp4/project/app/infrastructure/security.py
+exp4/project/app/ui/app.py
+exp4/project/tests/test_s10_regression.py
+exp4/report/S10_fix_report.md
+exp4/项目阶段指导.md

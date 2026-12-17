@@ -1,0 +1,31 @@
+﻿--- S10 boundary check ---
+--- git status --short ---
+ M exp4/evidence/defect_registry.md
+ M exp4/evidence/pylint_home/project.app_1.stats
+ M exp4/project/app/infrastructure/db/hotel_repository.py
+ M exp4/project/app/infrastructure/ops.py
+ M exp4/project/app/infrastructure/report_export.py
+ M exp4/project/app/infrastructure/security.py
+ M exp4/project/app/ui/app.py
+ M exp4/项目阶段指导.md
+?? exp4/evidence/S10_fix/
+?? exp4/project/tests/test_s10_regression.py
+?? exp4/report/S10_fix_report.md
+?? homework/
+--- git diff --name-only -- exp4/analyze ---
+(empty)
+--- git status --short -- exp1 exp2 exp3 ---
+(empty)
+--- git diff --stat ---
+ exp4/evidence/defect_registry.md                   | 30 +++++++++++---
+ exp4/evidence/pylint_home/project.app_1.stats      |  2 +-
+ .../app/infrastructure/db/hotel_repository.py      |  2 +-
+ exp4/project/app/infrastructure/ops.py             | 14 +++++--
+ exp4/project/app/infrastructure/report_export.py   | 11 ++----
+ exp4/project/app/infrastructure/security.py        | 21 +++++-----
+ exp4/project/app/ui/app.py                         |  1 -
+ ...230\266\346\256\265\346\214\207\345\257\274.md" | 46 ++++++++++++++++++++--
+ 8 files changed, 92 insertions(+), 35 deletions(-)
+project_file_count=111
+project_residue_count=0
+app_python_files=59

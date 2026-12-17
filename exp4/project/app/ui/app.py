@@ -173,7 +173,6 @@ def run(db_path: str | None = None, conn: sqlite3.Connection | None = None) -> i
     finally:
         if own_conn:
             connection.close()
-            connection.close()
     return 0
 
 

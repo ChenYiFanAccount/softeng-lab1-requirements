@@ -23,7 +23,7 @@ class SqliteHotelAdminRepository:
         row = self._conn.execute(
             "SELECT audit_status FROM hotel WHERE id = ?", (hotel_id,)
         ).fetchone()
-        return str(row["audit_status"])
+        return None if row is None else str(row["audit_status"])
 
     def set_audit_status(
         self,
