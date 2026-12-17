@@ -1,0 +1,97 @@
+﻿{
+    "total_count":  1,
+    "jobs":  [
+                 {
+                     "id":  154097416459,
+                     "run_id":  49991934020,
+                     "workflow_name":  "实验四 CI - 单元测试",
+                     "head_branch":  "main",
+                     "run_url":  "https://api.github.com/repos/ChenYiFanAccount/softeng-lab1-requirements/actions/runs/49991934020",
+                     "run_attempt":  1,
+                     "node_id":  "CR_kwDOVbWaVc8AAAAj4Ov5Cw",
+                     "head_sha":  "92d2890ef04c225186cd3235fcb06d439664638e",
+                     "url":  "https://api.github.com/repos/ChenYiFanAccount/softeng-lab1-requirements/actions/jobs/154097416459",
+                     "html_url":  "https://github.com/ChenYiFanAccount/softeng-lab1-requirements/actions/runs/49991934020/job/154097416459",
+                     "status":  "completed",
+                     "conclusion":  "success",
+                     "created_at":  "2026-12-17T06:26:12Z",
+                     "started_at":  "2026-12-17T06:26:15Z",
+                     "completed_at":  "2026-12-17T06:26:29Z",
+                     "name":  "Python 3.12 单元测试",
+                     "steps":  [
+                                   {
+                                       "name":  "Set up job",
+                                       "status":  "completed",
+                                       "conclusion":  "success",
+                                       "number":  1,
+                                       "started_at":  "2026-12-17T06:26:16Z",
+                                       "completed_at":  "2026-12-17T06:26:16Z"
+                                   },
+                                   {
+                                       "name":  "检出代码",
+                                       "status":  "completed",
+                                       "conclusion":  "success",
+                                       "number":  2,
+                                       "started_at":  "2026-12-17T06:26:16Z",
+                                       "completed_at":  "2026-12-17T06:26:18Z"
+                                   },
+                                   {
+                                       "name":  "安装 Python 3.12",
+                                       "status":  "completed",
+                                       "conclusion":  "success",
+                                       "number":  3,
+                                       "started_at":  "2026-12-17T06:26:18Z",
+                                       "completed_at":  "2026-12-17T06:26:19Z"
+                                   },
+                                   {
+                                       "name":  "安装依赖",
+                                       "status":  "completed",
+                                       "conclusion":  "success",
+                                       "number":  4,
+                                       "started_at":  "2026-12-17T06:26:19Z",
+                                       "completed_at":  "2026-12-17T06:26:24Z"
+                                   },
+                                   {
+                                       "name":  "运行全部单元测试",
+                                       "status":  "completed",
+                                       "conclusion":  "success",
+                                       "number":  5,
+                                       "started_at":  "2026-12-17T06:26:24Z",
+                                       "completed_at":  "2026-12-17T06:26:26Z"
+                                   },
+                                   {
+                                       "name":  "Post 安装 Python 3.12",
+                                       "status":  "completed",
+                                       "conclusion":  "success",
+                                       "number":  9,
+                                       "started_at":  "2026-12-17T06:26:26Z",
+                                       "completed_at":  "2026-12-17T06:26:26Z"
+                                   },
+                                   {
+                                       "name":  "Post 检出代码",
+                                       "status":  "completed",
+                                       "conclusion":  "success",
+                                       "number":  10,
+                                       "started_at":  "2026-12-17T06:26:26Z",
+                                       "completed_at":  "2026-12-17T06:26:27Z"
+                                   },
+                                   {
+                                       "name":  "Complete job",
+                                       "status":  "completed",
+                                       "conclusion":  "success",
+                                       "number":  11,
+                                       "started_at":  "2026-12-17T06:26:27Z",
+                                       "completed_at":  "2026-12-17T06:26:27Z"
+                                   }
+                               ],
+                     "check_run_url":  "https://api.github.com/repos/ChenYiFanAccount/softeng-lab1-requirements/check-runs/154097416459",
+                     "labels":  [
+                                    "ubuntu-latest"
+                                ],
+                     "runner_id":  1000000006,
+                     "runner_name":  "GitHub Actions 1000000006",
+                     "runner_group_id":  0,
+                     "runner_group_name":  "GitHub Actions"
+                 }
+             ]
+}

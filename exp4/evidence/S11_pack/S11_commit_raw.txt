@@ -1,0 +1,11 @@
+﻿commit=92d2890
+92d2890ef04c225186cd3235fcb06d439664638e
+2026-12-17T14:26:00+08:00
+[S11] 完成实验四报告撰写与交付包验证
+--- status before amend ---
+?? exp4/evidence/S11_pack/S11_actions_jobs_raw.json
+?? exp4/evidence/S11_pack/S11_actions_run_raw.json
+?? exp4/evidence/S11_pack/S11_actions_steps_summary.txt
+?? exp4/evidence/S11_pack/S11_commit_raw.txt
+?? exp4/evidence/S11_pack/S11_push_raw.txt
+?? homework/
