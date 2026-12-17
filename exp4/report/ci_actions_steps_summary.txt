@@ -1,0 +1,19 @@
+﻿workflow_run_id=49985076442
+workflow_name=实验四 CI - 单元测试
+event=push
+status=completed
+conclusion=success
+head_branch=main
+head_sha=43c11d817dea2b53797b5a170c7031d8ab3b5383
+run_number=1 run_attempt=1
+created_at=2026-12-17T05:36:50Z updated_at=2026-12-17T05:37:06Z
+html_url=https://github.com/ChenYiFanAccount/softeng-lab1-requirements/actions/runs/49985076442
+JOB id=154075101467 name=Python 3.12 单元测试 status=completed conclusion=success started=2026-12-17T05:36:54Z completed=2026-12-17T05:37:06Z
+  step 1: Set up job | status=completed conclusion=success started=2026-12-17T05:36:55Z completed=2026-12-17T05:36:56Z
+  step 2: 检出代码 | status=completed conclusion=success started=2026-12-17T05:36:56Z completed=2026-12-17T05:36:58Z
+  step 3: 安装 Python 3.12 | status=completed conclusion=success started=2026-12-17T05:36:58Z completed=2026-12-17T05:36:58Z
+  step 4: 安装依赖 | status=completed conclusion=success started=2026-12-17T05:36:58Z completed=2026-12-17T05:37:01Z
+  step 5: 运行全部单元测试 | status=completed conclusion=success started=2026-12-17T05:37:01Z completed=2026-12-17T05:37:03Z
+  step 9: Post 安装 Python 3.12 | status=completed conclusion=success started=2026-12-17T05:37:03Z completed=2026-12-17T05:37:03Z
+  step 10: Post 检出代码 | status=completed conclusion=success started=2026-12-17T05:37:03Z completed=2026-12-17T05:37:03Z
+  step 11: Complete job | status=completed conclusion=success started=2026-12-17T05:37:03Z completed=2026-12-17T05:37:03Z

@@ -1,0 +1,1184 @@
+﻿--- git status --short before add ---
+?? .github/
+?? exp4/
+?? homework/
+--- git add -- exp4 .github/workflows/ci.yml ---
+--- git status --short after add ---
+A  .github/workflows/ci.yml
+A  exp4/.gitignore
+A  exp4/analyze/Bandit/README.md
+A  exp4/analyze/Bandit/S4_Bandit_analysis.md
+A  exp4/analyze/Bandit/candidates.json
+A  exp4/analyze/Bandit/false_positive.json
+A  exp4/analyze/Bandit/true_positive.json
+A  exp4/analyze/Pylint/README.md
+A  exp4/analyze/Pylint/false_positive.json
+A  exp4/analyze/Pylint/true_positive.json
+A  exp4/analyze/deepseek-flash/README.md
+A  exp4/analyze/deepseek-flash/S3_llm_analysis.md
+A  exp4/analyze/deepseek-flash/candidates.json
+A  exp4/analyze/deepseek-flash/false_positive.json
+A  exp4/analyze/deepseek-flash/raw/S3_model_raw_batch1.txt
+A  exp4/analyze/deepseek-flash/raw/S3_model_raw_batch2.txt
+A  exp4/analyze/deepseek-flash/raw/S3_model_raw_batch3.txt
+A  exp4/analyze/deepseek-flash/raw/S3_model_raw_batch4.txt
+A  exp4/analyze/deepseek-flash/true_positive.json
+A  exp4/evidence/S0_baseline.md
+A  exp4/evidence/S0_coverage_data
+A  exp4/evidence/S0_coverage_report_raw.txt
+A  exp4/evidence/S0_coverage_run_raw.txt
+A  exp4/evidence/S0_git_status_raw.txt
+A  exp4/evidence/S0_linecount_raw.txt
+A  exp4/evidence/S0_manifest_sha256.txt
+A  exp4/evidence/S0_project_files_raw.txt
+A  exp4/evidence/S0_pylint_raw.txt
+A  exp4/evidence/S0_unittest_raw.txt
+A  exp4/evidence/S0_unittest_t-dot_failed_raw.txt
+A  exp4/evidence/S1_baseline_to_implanted.diff
+A  exp4/evidence/S1_baseline_to_implanted_stat.txt
+A  exp4/evidence/S1_defect_triggers.py
+A  exp4/evidence/S1_defect_triggers_raw.txt
+A  exp4/evidence/S1_environment_check.md
+A  exp4/evidence/S1_environment_check_raw.txt
+A  exp4/evidence/S1_git_status_raw.txt
+A  exp4/evidence/S1_pylint_after_injection_raw.txt
+A  exp4/evidence/S1_s0_residue_cleanup_raw.txt
+A  exp4/evidence/S1_unittest_raw.txt
+A  exp4/evidence/S2_run_pylint.py
+A  exp4/evidence/S2_static/S2_boundary_check_raw.txt
+A  exp4/evidence/S2_static/S2_run_driver_raw.txt
+A  exp4/evidence/S2_static/S2_static_analysis.md
+A  exp4/evidence/S2_static/pylint_failunder0_raw.txt
+A  exp4/evidence/S2_static/pylint_failunder0_raw_stderr.txt
+A  exp4/evidence/S2_static/pylint_json_raw.json
+A  exp4/evidence/S2_static/pylint_json_raw_json_stderr.txt
+A  exp4/evidence/S2_static/pylint_reports_raw.txt
+A  exp4/evidence/S2_static/pylint_reports_raw_stderr.txt
+A  exp4/evidence/S2_static/pylint_run_meta.json
+A  exp4/evidence/S2_static/pylint_text_raw.txt
+A  exp4/evidence/S2_static/pylint_text_raw_stderr.txt
+A  exp4/evidence/S3_llm/S3_batch1_files.txt
+A  exp4/evidence/S3_llm/S3_batch2_files.txt
+A  exp4/evidence/S3_llm/S3_batch3_files.txt
+A  exp4/evidence/S3_llm/S3_batch4_files.txt
+A  exp4/evidence/S3_llm/S3_boundary_check_raw.txt
+A  exp4/evidence/S3_llm/S3_llm_analysis.md
+A  exp4/evidence/S3_llm/S3_llm_files_sha256.txt
+A  exp4/evidence/S3_llm/S3_manifest_build_raw.txt
+A  exp4/evidence/S3_llm/S3_manifest_verify.py
+A  exp4/evidence/S3_llm/S3_manifest_verify_raw.txt
+A  exp4/evidence/S3_llm/S3_model_raw_batch1.txt
+A  exp4/evidence/S3_llm/S3_model_raw_batch2.txt
+A  exp4/evidence/S3_llm/S3_model_raw_batch3.txt
+A  exp4/evidence/S3_llm/S3_model_raw_batch4.txt
+A  exp4/evidence/S3_llm/S3_prompt_batch1.md
+A  exp4/evidence/S3_llm/S3_prompt_batch2.md
+A  exp4/evidence/S3_llm/S3_prompt_batch3.md
+A  exp4/evidence/S3_llm/S3_prompt_batch4.md
+A  exp4/evidence/S3_llm/S3_prompt_build_raw.txt
+A  exp4/evidence/S3_llm/_list_batches.py
+A  exp4/evidence/S3_llm/build_manifest.py
+A  exp4/evidence/S3_llm/build_prompts.py
+A  exp4/evidence/S3_llm/input_manifest.json
+A  exp4/evidence/S4_Bandit/S4_Bandit_analysis.md
+A  exp4/evidence/S4_Bandit/S4_boundary_check_raw.txt
+A  exp4/evidence/S4_Bandit/S4_files_sha256.txt
+A  exp4/evidence/S4_Bandit/S4_json_summary_raw.txt
+A  exp4/evidence/S4_Bandit/S4_manifest_verify_raw.txt
+A  exp4/evidence/S4_Bandit/S4_run_driver_raw.txt
+A  exp4/evidence/S4_Bandit/bandit_json_clean.json
+A  exp4/evidence/S4_Bandit/bandit_json_raw.json
+A  exp4/evidence/S4_Bandit/bandit_json_raw.json.stderr.txt
+A  exp4/evidence/S4_Bandit/bandit_mirror_install_raw.txt
+A  exp4/evidence/S4_Bandit/bandit_offline_install_raw.txt
+A  exp4/evidence/S4_Bandit/bandit_pip_show_raw.txt
+A  exp4/evidence/S4_Bandit/bandit_run_meta.json
+A  exp4/evidence/S4_Bandit/bandit_text_raw.txt
+A  exp4/evidence/S4_Bandit/bandit_text_raw.txt.stderr.txt
+A  exp4/evidence/S4_Bandit/bandit_version_raw.txt
+A  exp4/evidence/S4_Bandit/offline_wheels_listing.txt
+A  exp4/evidence/S4_Bandit/pip_config_raw.txt
+A  exp4/evidence/S4_Bandit/run_bandit.py
+A  exp4/evidence/S4_Bandit/summarize_bandit.py
+A  exp4/evidence/S4_Bandit/venv_create_raw.txt
+A  exp4/evidence/S4_Mypy/mypy_offline_install_raw.txt
+A  exp4/evidence/S4_esbmc/esbmc_verify_raw.txt
+A  exp4/evidence/S5_evaluation/S5_boundary_check_raw.txt
+A  exp4/evidence/S5_evaluation/S5_evaluation.md
+A  exp4/evidence/S5_evaluation/S5_files_sha256.txt
+A  exp4/evidence/S5_evaluation/S5_validate_json.py
+A  exp4/evidence/S5_evaluation/S5_validate_json_raw.txt
+A  exp4/evidence/S5_evaluation/S5_verify_evidence.py
+A  exp4/evidence/S5_evaluation/S5_verify_evidence_raw.txt
+A  exp4/evidence/S6_unit/S6_boundary_check_raw.txt
+A  exp4/evidence/S6_unit/S6_coverage.json
+A  exp4/evidence/S6_unit/S6_coverage_format_raw.txt
+A  exp4/evidence/S6_unit/S6_coverage_json_raw.txt
+A  exp4/evidence/S6_unit/S6_coverage_report_raw.txt
+A  exp4/evidence/S6_unit/S6_coverage_run_raw.txt
+A  exp4/evidence/S6_unit/S6_coverage_version_raw.txt
+A  exp4/evidence/S6_unit/S6_driver_console.txt
+A  exp4/evidence/S6_unit/S6_files_sha256.txt
+A  exp4/evidence/S6_unit/S6_final_git_status_raw.txt
+A  exp4/evidence/S6_unit/S6_focused_unittest_raw.txt
+A  exp4/evidence/S6_unit/S6_manifest_verify_raw.txt
+A  exp4/evidence/S6_unit/S6_run_meta.json
+A  exp4/evidence/S6_unit/S6_unit_test_report.md
+A  exp4/evidence/S6_unit/S6_unittest_raw.txt
+A  exp4/evidence/S6_unit/run_s6.py
+A  exp4/evidence/S7_integration/S7_boundary_check.py
+A  exp4/evidence/S7_integration/S7_boundary_check_raw.txt
+A  exp4/evidence/S7_integration/S7_files_sha256.txt
+A  exp4/evidence/S7_integration/S7_full_unittest.stderr.txt
+A  exp4/evidence/S7_integration/S7_full_unittest.stdout.txt
+A  exp4/evidence/S7_integration/S7_full_unittest_raw.txt
+A  exp4/evidence/S7_integration/S7_integration.md
+A  exp4/evidence/S7_integration/S7_integration_unittest.stderr.txt
+A  exp4/evidence/S7_integration/S7_integration_unittest.stdout.txt
+A  exp4/evidence/S7_integration/S7_integration_unittest_raw.txt
+A  exp4/evidence/S7_integration/S7_negative_observation.py
+A  exp4/evidence/S7_integration/S7_negative_observation.stderr.txt
+A  exp4/evidence/S7_integration/S7_negative_observation.stdout.txt
+A  exp4/evidence/S7_integration/S7_negative_observation_raw.txt
+A  exp4/evidence/S7_integration/S7_run_meta.json
+A  exp4/evidence/S7_integration/run_s7.py
+A  exp4/evidence/S8_fuzz/S8_boundary_check.py
+A  exp4/evidence/S8_fuzz/S8_boundary_check_raw.txt
+A  exp4/evidence/S8_fuzz/S8_files_sha256.txt
+A  exp4/evidence/S8_fuzz/S8_fuzz_report.md
+A  exp4/evidence/S8_fuzz/afl_build2_meta.json
+A  exp4/evidence/S8_fuzz/afl_build2_raw.txt
+A  exp4/evidence/S8_fuzz/afl_build2_stderr.bin
+A  exp4/evidence/S8_fuzz/afl_build2_stdout.bin
+A  exp4/evidence/S8_fuzz/afl_build_meta.json
+A  exp4/evidence/S8_fuzz/afl_build_raw.txt
+A  exp4/evidence/S8_fuzz/afl_build_stderr.bin
+A  exp4/evidence/S8_fuzz/afl_build_stdout.bin
+A  exp4/evidence/S8_fuzz/afl_run1/fuzzer_stats
+A  exp4/evidence/S8_fuzz/afl_run1/hangs/hang_001.bin
+A  exp4/evidence/S8_fuzz/afl_run1/hangs/hang_002.bin
+A  exp4/evidence/S8_fuzz/afl_run1/hangs/hang_003.bin
+A  exp4/evidence/S8_fuzz/afl_run1/hangs/hang_004.bin
+A  exp4/evidence/S8_fuzz/afl_run1/plot_data
+A  exp4/evidence/S8_fuzz/afl_run2/crashes/README.txt
+A  exp4/evidence/S8_fuzz/afl_run2/crashes/crash_001.bin
+A  exp4/evidence/S8_fuzz/afl_run2/crashes/crash_002.bin
+A  exp4/evidence/S8_fuzz/afl_run2/fuzzer_stats.txt
+A  exp4/evidence/S8_fuzz/afl_run2/plot_data.txt
+A  exp4/evidence/S8_fuzz/aflplusplus-5.03c.tar.gz
+A  exp4/evidence/S8_fuzz/apt_install_afl_meta.json
+A  exp4/evidence/S8_fuzz/apt_install_afl_raw.txt
+A  exp4/evidence/S8_fuzz/apt_install_afl_stderr.bin
+A  exp4/evidence/S8_fuzz/apt_install_afl_stdout.bin
+A  exp4/evidence/S8_fuzz/apt_show_deps_meta.json
+A  exp4/evidence/S8_fuzz/apt_show_deps_raw.txt
+A  exp4/evidence/S8_fuzz/apt_show_deps_stderr.bin
+A  exp4/evidence/S8_fuzz/apt_show_deps_stdout.bin
+A  exp4/evidence/S8_fuzz/apt_show_plugin_meta.json
+A  exp4/evidence/S8_fuzz/apt_show_plugin_raw.txt
+A  exp4/evidence/S8_fuzz/apt_show_plugin_stderr.bin
+A  exp4/evidence/S8_fuzz/apt_show_plugin_stdout.bin
+A  exp4/evidence/S8_fuzz/check_wsl.py
+A  exp4/evidence/S8_fuzz/check_wsl_toolchain.py
+A  exp4/evidence/S8_fuzz/debs/gcc-13-plugin-dev_13.3.0-6ubuntu2%7e24.04.1_amd64.deb
+A  exp4/evidence/S8_fuzz/debs/libgmp-dev_6.3.0%2bdfsg-2ubuntu6.1_amd64.deb
+A  exp4/evidence/S8_fuzz/debs/libgmpxx4ldbl_6.3.0%2bdfsg-2ubuntu6.1_amd64.deb
+A  exp4/evidence/S8_fuzz/debs/libmpc-dev_1.3.1-1build1.1_amd64.deb
+A  exp4/evidence/S8_fuzz/debs/libmpfr-dev_4.2.1-1build1.1_amd64.deb
+A  exp4/evidence/S8_fuzz/dpkg_gcc_plugin_fix_meta.json
+A  exp4/evidence/S8_fuzz/dpkg_gcc_plugin_fix_raw.txt
+A  exp4/evidence/S8_fuzz/dpkg_gcc_plugin_fix_stderr.bin
+A  exp4/evidence/S8_fuzz/dpkg_gcc_plugin_fix_stdout.bin
+A  exp4/evidence/S8_fuzz/dpkg_gcc_plugin_meta.json
+A  exp4/evidence/S8_fuzz/dpkg_gcc_plugin_raw.txt
+A  exp4/evidence/S8_fuzz/dpkg_gcc_plugin_stderr.bin
+A  exp4/evidence/S8_fuzz/dpkg_gcc_plugin_stdout.bin
+A  exp4/evidence/S8_fuzz/s8_afl_run2_meta.json
+A  exp4/evidence/S8_fuzz/s8_afl_run2_raw.txt
+A  exp4/evidence/S8_fuzz/s8_afl_run2_stderr.bin
+A  exp4/evidence/S8_fuzz/s8_afl_run2_stdout.bin
+A  exp4/evidence/S8_fuzz/s8_afl_run_meta.json
+A  exp4/evidence/S8_fuzz/s8_afl_run_raw.txt
+A  exp4/evidence/S8_fuzz/s8_afl_run_stderr.bin
+A  exp4/evidence/S8_fuzz/s8_afl_run_stdout.bin
+A  exp4/evidence/S8_fuzz/s8_collect_crashes.sh
+A  exp4/evidence/S8_fuzz/s8_collect_crashes_meta.json
+A  exp4/evidence/S8_fuzz/s8_collect_crashes_raw.txt
+A  exp4/evidence/S8_fuzz/s8_collect_crashes_stderr.bin
+A  exp4/evidence/S8_fuzz/s8_collect_crashes_stdout.bin
+A  exp4/evidence/S8_fuzz/s8_compile_meta.json
+A  exp4/evidence/S8_fuzz/s8_compile_raw.txt
+A  exp4/evidence/S8_fuzz/s8_compile_stderr.bin
+A  exp4/evidence/S8_fuzz/s8_compile_stdout.bin
+A  exp4/evidence/S8_fuzz/s8_copy_run1_meta.json
+A  exp4/evidence/S8_fuzz/s8_copy_run1_raw.txt
+A  exp4/evidence/S8_fuzz/s8_copy_run1_stderr.bin
+A  exp4/evidence/S8_fuzz/s8_copy_run1_stdout.bin
+A  exp4/evidence/S8_fuzz/s8_inspect_hangs.sh
+A  exp4/evidence/S8_fuzz/s8_inspect_hangs_meta.json
+A  exp4/evidence/S8_fuzz/s8_inspect_hangs_raw.txt
+A  exp4/evidence/S8_fuzz/s8_inspect_hangs_stderr.bin
+A  exp4/evidence/S8_fuzz/s8_inspect_hangs_stdout.bin
+A  exp4/evidence/S8_fuzz/s8_reproduce.sh
+A  exp4/evidence/S8_fuzz/s8_reproduce_meta.json
+A  exp4/evidence/S8_fuzz/s8_reproduce_raw.txt
+A  exp4/evidence/S8_fuzz/s8_reproduce_stderr.bin
+A  exp4/evidence/S8_fuzz/s8_reproduce_stdout.bin
+A  exp4/evidence/S8_fuzz/s8_run_afl.sh
+A  exp4/evidence/S8_fuzz/s8_run_afl2.sh
+A  exp4/evidence/S8_fuzz/s8_smoke.sh
+A  exp4/evidence/S8_fuzz/s8_target_smoke_meta.json
+A  exp4/evidence/S8_fuzz/s8_target_smoke_raw.txt
+A  exp4/evidence/S8_fuzz/s8_target_smoke_stderr.bin
+A  exp4/evidence/S8_fuzz/s8_target_smoke_stdout.bin
+A  exp4/evidence/S8_fuzz/wsl_check_meta.json
+A  exp4/evidence/S8_fuzz/wsl_check_raw.txt
+A  exp4/evidence/S8_fuzz/wsl_check_stderr.bin
+A  exp4/evidence/S8_fuzz/wsl_check_stdout.bin
+A  exp4/evidence/S8_fuzz/wsl_curl_tuna_meta.json
+A  exp4/evidence/S8_fuzz/wsl_curl_tuna_raw.txt
+A  exp4/evidence/S8_fuzz/wsl_curl_tuna_stderr.bin
+A  exp4/evidence/S8_fuzz/wsl_curl_tuna_stdout.bin
+A  exp4/evidence/S8_fuzz/wsl_exec.py
+A  exp4/evidence/S8_fuzz/wsl_root_check_meta.json
+A  exp4/evidence/S8_fuzz/wsl_root_check_raw.txt
+A  exp4/evidence/S8_fuzz/wsl_root_check_stderr.bin
+A  exp4/evidence/S8_fuzz/wsl_root_check_stdout.bin
+A  exp4/evidence/S8_fuzz/wsl_toolchain_meta.json
+A  exp4/evidence/S8_fuzz/wsl_toolchain_raw.txt
+A  exp4/evidence/S8_fuzz/wsl_toolchain_stderr.bin
+A  exp4/evidence/S8_fuzz/wsl_toolchain_stdout.bin
+A  exp4/evidence/S8_fuzz/wsl_user_meta.json
+A  exp4/evidence/S8_fuzz/wsl_user_raw.txt
+A  exp4/evidence/S8_fuzz/wsl_user_stderr.bin
+A  exp4/evidence/S8_fuzz/wsl_user_stdout.bin
+A  exp4/evidence/S9_ci/S9_ubuntu_check_console.txt
+A  exp4/evidence/S9_ci/S9_ubuntu_tkinter_and_tests_meta.json
+A  exp4/evidence/S9_ci/S9_ubuntu_tkinter_and_tests_raw.txt
+A  exp4/evidence/S9_ci/S9_ubuntu_tkinter_and_tests_stderr.bin
+A  exp4/evidence/S9_ci/S9_ubuntu_tkinter_and_tests_stdout.bin
+A  exp4/evidence/S9_ci/check_ubuntu_env.py
+A  exp4/evidence/defect_registry.md
+A  exp4/evidence/pylint_home/project.app_1.stats
+A  exp4/project/.pylintrc
+A  exp4/project/README.md
+A  exp4/project/__init__.py
+A  exp4/project/app/__init__.py
+A  exp4/project/app/application/.gitkeep
+A  exp4/project/app/application/__init__.py
+A  exp4/project/app/application/account_service.py
+A  exp4/project/app/application/actor.py
+A  exp4/project/app/application/admin_service.py
+A  exp4/project/app/application/audit_service.py
+A  exp4/project/app/application/booking_service.py
+A  exp4/project/app/application/catalog_service.py
+A  exp4/project/app/application/clock.py
+A  exp4/project/app/application/commands.py
+A  exp4/project/app/application/errors.py
+A  exp4/project/app/application/fulfillment_service.py
+A  exp4/project/app/application/inventory_service.py
+A  exp4/project/app/application/reconcile_service.py
+A  exp4/project/app/application/report_service.py
+A  exp4/project/app/domain/.gitkeep
+A  exp4/project/app/domain/__init__.py
+A  exp4/project/app/domain/enums.py
+A  exp4/project/app/domain/errors.py
+A  exp4/project/app/domain/inventory.py
+A  exp4/project/app/domain/models.py
+A  exp4/project/app/domain/pricing.py
+A  exp4/project/app/domain/repositories.py
+A  exp4/project/app/domain/services.py
+A  exp4/project/app/domain/state_machine.py
+A  exp4/project/app/infrastructure/.gitkeep
+A  exp4/project/app/infrastructure/__init__.py
+A  exp4/project/app/infrastructure/db/__init__.py
+A  exp4/project/app/infrastructure/db/account_repository.py
+A  exp4/project/app/infrastructure/db/audit_repository.py
+A  exp4/project/app/infrastructure/db/booking_repository.py
+A  exp4/project/app/infrastructure/db/catalog_query_repository.py
+A  exp4/project/app/infrastructure/db/catalog_repository.py
+A  exp4/project/app/infrastructure/db/connection.py
+A  exp4/project/app/infrastructure/db/hotel_repository.py
+A  exp4/project/app/infrastructure/db/inventory_query.py
+A  exp4/project/app/infrastructure/db/inventory_repository.py
+A  exp4/project/app/infrastructure/db/mapping.py
+A  exp4/project/app/infrastructure/db/migrate_runner.py
+A  exp4/project/app/infrastructure/db/migrations/0001_init.sql
+A  exp4/project/app/infrastructure/db/report_repository.py
+A  exp4/project/app/infrastructure/db/seed.py
+A  exp4/project/app/infrastructure/ops.py
+A  exp4/project/app/infrastructure/report_export.py
+A  exp4/project/app/infrastructure/security.py
+A  exp4/project/app/ui/.gitkeep
+A  exp4/project/app/ui/__init__.py
+A  exp4/project/app/ui/app.py
+A  exp4/project/app/ui/format.py
+A  exp4/project/app/ui/screens/__init__.py
+A  exp4/project/app/ui/screens/admin.py
+A  exp4/project/app/ui/screens/audit.py
+A  exp4/project/app/ui/screens/base.py
+A  exp4/project/app/ui/screens/hotel_console.py
+A  exp4/project/app/ui/screens/inventory_admin.py
+A  exp4/project/app/ui/screens/login.py
+A  exp4/project/app/ui/screens/my_orders.py
+A  exp4/project/app/ui/screens/reconcile.py
+A  exp4/project/app/ui/screens/reports.py
+A  exp4/project/app/ui/screens/results.py
+A  exp4/project/app/ui/screens/search.py
+A  exp4/project/app/ui/session.py
+A  exp4/project/app/ui/theme.py
+A  exp4/project/config/.gitkeep
+A  exp4/project/config/settings.json
+A  exp4/project/data/.gitkeep
+A  exp4/project/requirements-dev.txt
+A  exp4/project/run.py
+A  exp4/project/tests/.gitkeep
+A  exp4/project/tests/__init__.py
+A  exp4/project/tests/support.py
+A  exp4/project/tests/test_account_register.py
+A  exp4/project/tests/test_audit.py
+A  exp4/project/tests/test_config_override.py
+A  exp4/project/tests/test_constraints.py
+A  exp4/project/tests/test_domain_models.py
+A  exp4/project/tests/test_flows.py
+A  exp4/project/tests/test_format_display.py
+A  exp4/project/tests/test_idempotency.py
+A  exp4/project/tests/test_integration_s7.py
+A  exp4/project/tests/test_inventory_admin.py
+A  exp4/project/tests/test_inventory_domain.py
+A  exp4/project/tests/test_inventory_query.py
+A  exp4/project/tests/test_noshow_clock.py
+A  exp4/project/tests/test_permission.py
+A  exp4/project/tests/test_pricing.py
+A  exp4/project/tests/test_reconcile_alert.py
+A  exp4/project/tests/test_report_matches_sql.py
+A  exp4/project/tests/test_reschedule_rollback.py
+A  exp4/project/tests/test_services.py
+A  exp4/project/tests/test_state_machine.py
+A  exp4/project/tests/test_timeout_scan.py
+A  exp4/project/tests/test_tx.py
+A  exp4/project/tools/.gitkeep
+A  exp4/project/tools/check_source_rules.py
+A  exp4/project/tools/check_uml_sync.py
+A  exp4/project/tools/concurrency_probe.py
+A  exp4/project/tools/count_loc.py
+A  exp4/project/tools/fetch_wheels.py
+A  exp4/project/tools/init_db.py
+A  exp4/project/tools/migrate.py
+A  exp4/project/tools/reconcile_report.py
+A  exp4/project/tools/scan_once.py
+A  exp4/project/tools/take_screenshots.py
+A  exp4/project/tools/ui_chain.py
+A  exp4/project/tools/ui_smoke.py
+A  "exp4/report/\345\210\206\346\236\220\350\257\204\344\274\260.md"
+A  exp4/test/fuzz/README.md
+A  exp4/test/fuzz/S8_fuzz_report.md
+A  exp4/test/fuzz/crashes/crash_001.bin
+A  exp4/test/fuzz/crashes/crash_002.bin
+A  exp4/test/fuzz/seeds/room_101.txt
+A  exp4/test/fuzz/seeds/room_999.txt
+A  exp4/test/fuzz/target/booking_parse
+A  exp4/test/fuzz/target/booking_parse.c
+A  exp4/test/integration/README.md
+A  exp4/test/integration/S7_integration_report.md
+A  exp4/test/integration/test_integration_s7.py
+A  exp4/test/unit/README.md
+A  exp4/test/unit/S6_coverage_format.txt
+A  exp4/test/unit/S6_coverage_report.txt
+A  exp4/test/unit/S6_unit_test_report.md
+A  exp4/test/unit/test_format_display.py
+A  "exp4/\345\256\236\351\252\214\345\233\233\357\274\232\350\275\257\344\273\266\345\210\206\346\236\220\343\200\201\346\265\213\350\257\225\344\270\216\344\277\256\345\244\215.pdf"
+A  "exp4/\351\241\271\347\233\256\351\230\266\346\256\265\346\214\207\345\257\274.md"
+?? homework/
+--- staged names ---
+.github/workflows/ci.yml
+exp4/.gitignore
+exp4/analyze/Bandit/README.md
+exp4/analyze/Bandit/S4_Bandit_analysis.md
+exp4/analyze/Bandit/candidates.json
+exp4/analyze/Bandit/false_positive.json
+exp4/analyze/Bandit/true_positive.json
+exp4/analyze/Pylint/README.md
+exp4/analyze/Pylint/false_positive.json
+exp4/analyze/Pylint/true_positive.json
+exp4/analyze/deepseek-flash/README.md
+exp4/analyze/deepseek-flash/S3_llm_analysis.md
+exp4/analyze/deepseek-flash/candidates.json
+exp4/analyze/deepseek-flash/false_positive.json
+exp4/analyze/deepseek-flash/raw/S3_model_raw_batch1.txt
+exp4/analyze/deepseek-flash/raw/S3_model_raw_batch2.txt
+exp4/analyze/deepseek-flash/raw/S3_model_raw_batch3.txt
+exp4/analyze/deepseek-flash/raw/S3_model_raw_batch4.txt
+exp4/analyze/deepseek-flash/true_positive.json
+exp4/evidence/S0_baseline.md
+exp4/evidence/S0_coverage_data
+exp4/evidence/S0_coverage_report_raw.txt
+exp4/evidence/S0_coverage_run_raw.txt
+exp4/evidence/S0_git_status_raw.txt
+exp4/evidence/S0_linecount_raw.txt
+exp4/evidence/S0_manifest_sha256.txt
+exp4/evidence/S0_project_files_raw.txt
+exp4/evidence/S0_pylint_raw.txt
+exp4/evidence/S0_unittest_raw.txt
+exp4/evidence/S0_unittest_t-dot_failed_raw.txt
+exp4/evidence/S1_baseline_to_implanted.diff
+exp4/evidence/S1_baseline_to_implanted_stat.txt
+exp4/evidence/S1_defect_triggers.py
+exp4/evidence/S1_defect_triggers_raw.txt
+exp4/evidence/S1_environment_check.md
+exp4/evidence/S1_environment_check_raw.txt
+exp4/evidence/S1_git_status_raw.txt
+exp4/evidence/S1_pylint_after_injection_raw.txt
+exp4/evidence/S1_s0_residue_cleanup_raw.txt
+exp4/evidence/S1_unittest_raw.txt
+exp4/evidence/S2_run_pylint.py
+exp4/evidence/S2_static/S2_boundary_check_raw.txt
+exp4/evidence/S2_static/S2_run_driver_raw.txt
+exp4/evidence/S2_static/S2_static_analysis.md
+exp4/evidence/S2_static/pylint_failunder0_raw.txt
+exp4/evidence/S2_static/pylint_failunder0_raw_stderr.txt
+exp4/evidence/S2_static/pylint_json_raw.json
+exp4/evidence/S2_static/pylint_json_raw_json_stderr.txt
+exp4/evidence/S2_static/pylint_reports_raw.txt
+exp4/evidence/S2_static/pylint_reports_raw_stderr.txt
+exp4/evidence/S2_static/pylint_run_meta.json
+exp4/evidence/S2_static/pylint_text_raw.txt
+exp4/evidence/S2_static/pylint_text_raw_stderr.txt
+exp4/evidence/S3_llm/S3_batch1_files.txt
+exp4/evidence/S3_llm/S3_batch2_files.txt
+exp4/evidence/S3_llm/S3_batch3_files.txt
+exp4/evidence/S3_llm/S3_batch4_files.txt
+exp4/evidence/S3_llm/S3_boundary_check_raw.txt
+exp4/evidence/S3_llm/S3_llm_analysis.md
+exp4/evidence/S3_llm/S3_llm_files_sha256.txt
+exp4/evidence/S3_llm/S3_manifest_build_raw.txt
+exp4/evidence/S3_llm/S3_manifest_verify.py
+exp4/evidence/S3_llm/S3_manifest_verify_raw.txt
+exp4/evidence/S3_llm/S3_model_raw_batch1.txt
+exp4/evidence/S3_llm/S3_model_raw_batch2.txt
+exp4/evidence/S3_llm/S3_model_raw_batch3.txt
+exp4/evidence/S3_llm/S3_model_raw_batch4.txt
+exp4/evidence/S3_llm/S3_prompt_batch1.md
+exp4/evidence/S3_llm/S3_prompt_batch2.md
+exp4/evidence/S3_llm/S3_prompt_batch3.md
+exp4/evidence/S3_llm/S3_prompt_batch4.md
+exp4/evidence/S3_llm/S3_prompt_build_raw.txt
+exp4/evidence/S3_llm/_list_batches.py
+exp4/evidence/S3_llm/build_manifest.py
+exp4/evidence/S3_llm/build_prompts.py
+exp4/evidence/S3_llm/input_manifest.json
+exp4/evidence/S4_Bandit/S4_Bandit_analysis.md
+exp4/evidence/S4_Bandit/S4_boundary_check_raw.txt
+exp4/evidence/S4_Bandit/S4_files_sha256.txt
+exp4/evidence/S4_Bandit/S4_json_summary_raw.txt
+exp4/evidence/S4_Bandit/S4_manifest_verify_raw.txt
+exp4/evidence/S4_Bandit/S4_run_driver_raw.txt
+exp4/evidence/S4_Bandit/bandit_json_clean.json
+exp4/evidence/S4_Bandit/bandit_json_raw.json
+exp4/evidence/S4_Bandit/bandit_json_raw.json.stderr.txt
+exp4/evidence/S4_Bandit/bandit_mirror_install_raw.txt
+exp4/evidence/S4_Bandit/bandit_offline_install_raw.txt
+exp4/evidence/S4_Bandit/bandit_pip_show_raw.txt
+exp4/evidence/S4_Bandit/bandit_run_meta.json
+exp4/evidence/S4_Bandit/bandit_text_raw.txt
+exp4/evidence/S4_Bandit/bandit_text_raw.txt.stderr.txt
+exp4/evidence/S4_Bandit/bandit_version_raw.txt
+exp4/evidence/S4_Bandit/offline_wheels_listing.txt
+exp4/evidence/S4_Bandit/pip_config_raw.txt
+exp4/evidence/S4_Bandit/run_bandit.py
+exp4/evidence/S4_Bandit/summarize_bandit.py
+exp4/evidence/S4_Bandit/venv_create_raw.txt
+exp4/evidence/S4_Mypy/mypy_offline_install_raw.txt
+exp4/evidence/S4_esbmc/esbmc_verify_raw.txt
+exp4/evidence/S5_evaluation/S5_boundary_check_raw.txt
+exp4/evidence/S5_evaluation/S5_evaluation.md
+exp4/evidence/S5_evaluation/S5_files_sha256.txt
+exp4/evidence/S5_evaluation/S5_validate_json.py
+exp4/evidence/S5_evaluation/S5_validate_json_raw.txt
+exp4/evidence/S5_evaluation/S5_verify_evidence.py
+exp4/evidence/S5_evaluation/S5_verify_evidence_raw.txt
+exp4/evidence/S6_unit/S6_boundary_check_raw.txt
+exp4/evidence/S6_unit/S6_coverage.json
+exp4/evidence/S6_unit/S6_coverage_format_raw.txt
+exp4/evidence/S6_unit/S6_coverage_json_raw.txt
+exp4/evidence/S6_unit/S6_coverage_report_raw.txt
+exp4/evidence/S6_unit/S6_coverage_run_raw.txt
+exp4/evidence/S6_unit/S6_coverage_version_raw.txt
+exp4/evidence/S6_unit/S6_driver_console.txt
+exp4/evidence/S6_unit/S6_files_sha256.txt
+exp4/evidence/S6_unit/S6_final_git_status_raw.txt
+exp4/evidence/S6_unit/S6_focused_unittest_raw.txt
+exp4/evidence/S6_unit/S6_manifest_verify_raw.txt
+exp4/evidence/S6_unit/S6_run_meta.json
+exp4/evidence/S6_unit/S6_unit_test_report.md
+exp4/evidence/S6_unit/S6_unittest_raw.txt
+exp4/evidence/S6_unit/run_s6.py
+exp4/evidence/S7_integration/S7_boundary_check.py
+exp4/evidence/S7_integration/S7_boundary_check_raw.txt
+exp4/evidence/S7_integration/S7_files_sha256.txt
+exp4/evidence/S7_integration/S7_full_unittest.stderr.txt
+exp4/evidence/S7_integration/S7_full_unittest.stdout.txt
+exp4/evidence/S7_integration/S7_full_unittest_raw.txt
+exp4/evidence/S7_integration/S7_integration.md
+exp4/evidence/S7_integration/S7_integration_unittest.stderr.txt
+exp4/evidence/S7_integration/S7_integration_unittest.stdout.txt
+exp4/evidence/S7_integration/S7_integration_unittest_raw.txt
+exp4/evidence/S7_integration/S7_negative_observation.py
+exp4/evidence/S7_integration/S7_negative_observation.stderr.txt
+exp4/evidence/S7_integration/S7_negative_observation.stdout.txt
+exp4/evidence/S7_integration/S7_negative_observation_raw.txt
+exp4/evidence/S7_integration/S7_run_meta.json
+exp4/evidence/S7_integration/run_s7.py
+exp4/evidence/S8_fuzz/S8_boundary_check.py
+exp4/evidence/S8_fuzz/S8_boundary_check_raw.txt
+exp4/evidence/S8_fuzz/S8_files_sha256.txt
+exp4/evidence/S8_fuzz/S8_fuzz_report.md
+exp4/evidence/S8_fuzz/afl_build2_meta.json
+exp4/evidence/S8_fuzz/afl_build2_raw.txt
+exp4/evidence/S8_fuzz/afl_build2_stderr.bin
+exp4/evidence/S8_fuzz/afl_build2_stdout.bin
+exp4/evidence/S8_fuzz/afl_build_meta.json
+exp4/evidence/S8_fuzz/afl_build_raw.txt
+exp4/evidence/S8_fuzz/afl_build_stderr.bin
+exp4/evidence/S8_fuzz/afl_build_stdout.bin
+exp4/evidence/S8_fuzz/afl_run1/fuzzer_stats
+exp4/evidence/S8_fuzz/afl_run1/hangs/hang_001.bin
+exp4/evidence/S8_fuzz/afl_run1/hangs/hang_002.bin
+exp4/evidence/S8_fuzz/afl_run1/hangs/hang_003.bin
+exp4/evidence/S8_fuzz/afl_run1/hangs/hang_004.bin
+exp4/evidence/S8_fuzz/afl_run1/plot_data
+exp4/evidence/S8_fuzz/afl_run2/crashes/README.txt
+exp4/evidence/S8_fuzz/afl_run2/crashes/crash_001.bin
+exp4/evidence/S8_fuzz/afl_run2/crashes/crash_002.bin
+exp4/evidence/S8_fuzz/afl_run2/fuzzer_stats.txt
+exp4/evidence/S8_fuzz/afl_run2/plot_data.txt
+exp4/evidence/S8_fuzz/aflplusplus-5.03c.tar.gz
+exp4/evidence/S8_fuzz/apt_install_afl_meta.json
+exp4/evidence/S8_fuzz/apt_install_afl_raw.txt
+exp4/evidence/S8_fuzz/apt_install_afl_stderr.bin
+exp4/evidence/S8_fuzz/apt_install_afl_stdout.bin
+exp4/evidence/S8_fuzz/apt_show_deps_meta.json
+exp4/evidence/S8_fuzz/apt_show_deps_raw.txt
+exp4/evidence/S8_fuzz/apt_show_deps_stderr.bin
+exp4/evidence/S8_fuzz/apt_show_deps_stdout.bin
+exp4/evidence/S8_fuzz/apt_show_plugin_meta.json
+exp4/evidence/S8_fuzz/apt_show_plugin_raw.txt
+exp4/evidence/S8_fuzz/apt_show_plugin_stderr.bin
+exp4/evidence/S8_fuzz/apt_show_plugin_stdout.bin
+exp4/evidence/S8_fuzz/check_wsl.py
+exp4/evidence/S8_fuzz/check_wsl_toolchain.py
+exp4/evidence/S8_fuzz/debs/gcc-13-plugin-dev_13.3.0-6ubuntu2%7e24.04.1_amd64.deb
+exp4/evidence/S8_fuzz/debs/libgmp-dev_6.3.0%2bdfsg-2ubuntu6.1_amd64.deb
+exp4/evidence/S8_fuzz/debs/libgmpxx4ldbl_6.3.0%2bdfsg-2ubuntu6.1_amd64.deb
+exp4/evidence/S8_fuzz/debs/libmpc-dev_1.3.1-1build1.1_amd64.deb
+exp4/evidence/S8_fuzz/debs/libmpfr-dev_4.2.1-1build1.1_amd64.deb
+exp4/evidence/S8_fuzz/dpkg_gcc_plugin_fix_meta.json
+exp4/evidence/S8_fuzz/dpkg_gcc_plugin_fix_raw.txt
+exp4/evidence/S8_fuzz/dpkg_gcc_plugin_fix_stderr.bin
+exp4/evidence/S8_fuzz/dpkg_gcc_plugin_fix_stdout.bin
+exp4/evidence/S8_fuzz/dpkg_gcc_plugin_meta.json
+exp4/evidence/S8_fuzz/dpkg_gcc_plugin_raw.txt
+exp4/evidence/S8_fuzz/dpkg_gcc_plugin_stderr.bin
+exp4/evidence/S8_fuzz/dpkg_gcc_plugin_stdout.bin
+exp4/evidence/S8_fuzz/s8_afl_run2_meta.json
+exp4/evidence/S8_fuzz/s8_afl_run2_raw.txt
+exp4/evidence/S8_fuzz/s8_afl_run2_stderr.bin
+exp4/evidence/S8_fuzz/s8_afl_run2_stdout.bin
+exp4/evidence/S8_fuzz/s8_afl_run_meta.json
+exp4/evidence/S8_fuzz/s8_afl_run_raw.txt
+exp4/evidence/S8_fuzz/s8_afl_run_stderr.bin
+exp4/evidence/S8_fuzz/s8_afl_run_stdout.bin
+exp4/evidence/S8_fuzz/s8_collect_crashes.sh
+exp4/evidence/S8_fuzz/s8_collect_crashes_meta.json
+exp4/evidence/S8_fuzz/s8_collect_crashes_raw.txt
+exp4/evidence/S8_fuzz/s8_collect_crashes_stderr.bin
+exp4/evidence/S8_fuzz/s8_collect_crashes_stdout.bin
+exp4/evidence/S8_fuzz/s8_compile_meta.json
+exp4/evidence/S8_fuzz/s8_compile_raw.txt
+exp4/evidence/S8_fuzz/s8_compile_stderr.bin
+exp4/evidence/S8_fuzz/s8_compile_stdout.bin
+exp4/evidence/S8_fuzz/s8_copy_run1_meta.json
+exp4/evidence/S8_fuzz/s8_copy_run1_raw.txt
+exp4/evidence/S8_fuzz/s8_copy_run1_stderr.bin
+exp4/evidence/S8_fuzz/s8_copy_run1_stdout.bin
+exp4/evidence/S8_fuzz/s8_inspect_hangs.sh
+exp4/evidence/S8_fuzz/s8_inspect_hangs_meta.json
+exp4/evidence/S8_fuzz/s8_inspect_hangs_raw.txt
+exp4/evidence/S8_fuzz/s8_inspect_hangs_stderr.bin
+exp4/evidence/S8_fuzz/s8_inspect_hangs_stdout.bin
+exp4/evidence/S8_fuzz/s8_reproduce.sh
+exp4/evidence/S8_fuzz/s8_reproduce_meta.json
+exp4/evidence/S8_fuzz/s8_reproduce_raw.txt
+exp4/evidence/S8_fuzz/s8_reproduce_stderr.bin
+exp4/evidence/S8_fuzz/s8_reproduce_stdout.bin
+exp4/evidence/S8_fuzz/s8_run_afl.sh
+exp4/evidence/S8_fuzz/s8_run_afl2.sh
+exp4/evidence/S8_fuzz/s8_smoke.sh
+exp4/evidence/S8_fuzz/s8_target_smoke_meta.json
+exp4/evidence/S8_fuzz/s8_target_smoke_raw.txt
+exp4/evidence/S8_fuzz/s8_target_smoke_stderr.bin
+exp4/evidence/S8_fuzz/s8_target_smoke_stdout.bin
+exp4/evidence/S8_fuzz/wsl_check_meta.json
+exp4/evidence/S8_fuzz/wsl_check_raw.txt
+exp4/evidence/S8_fuzz/wsl_check_stderr.bin
+exp4/evidence/S8_fuzz/wsl_check_stdout.bin
+exp4/evidence/S8_fuzz/wsl_curl_tuna_meta.json
+exp4/evidence/S8_fuzz/wsl_curl_tuna_raw.txt
+exp4/evidence/S8_fuzz/wsl_curl_tuna_stderr.bin
+exp4/evidence/S8_fuzz/wsl_curl_tuna_stdout.bin
+exp4/evidence/S8_fuzz/wsl_exec.py
+exp4/evidence/S8_fuzz/wsl_root_check_meta.json
+exp4/evidence/S8_fuzz/wsl_root_check_raw.txt
+exp4/evidence/S8_fuzz/wsl_root_check_stderr.bin
+exp4/evidence/S8_fuzz/wsl_root_check_stdout.bin
+exp4/evidence/S8_fuzz/wsl_toolchain_meta.json
+exp4/evidence/S8_fuzz/wsl_toolchain_raw.txt
+exp4/evidence/S8_fuzz/wsl_toolchain_stderr.bin
+exp4/evidence/S8_fuzz/wsl_toolchain_stdout.bin
+exp4/evidence/S8_fuzz/wsl_user_meta.json
+exp4/evidence/S8_fuzz/wsl_user_raw.txt
+exp4/evidence/S8_fuzz/wsl_user_stderr.bin
+exp4/evidence/S8_fuzz/wsl_user_stdout.bin
+exp4/evidence/S9_ci/S9_ubuntu_check_console.txt
+exp4/evidence/S9_ci/S9_ubuntu_tkinter_and_tests_meta.json
+exp4/evidence/S9_ci/S9_ubuntu_tkinter_and_tests_raw.txt
+exp4/evidence/S9_ci/S9_ubuntu_tkinter_and_tests_stderr.bin
+exp4/evidence/S9_ci/S9_ubuntu_tkinter_and_tests_stdout.bin
+exp4/evidence/S9_ci/check_ubuntu_env.py
+exp4/evidence/defect_registry.md
+exp4/evidence/pylint_home/project.app_1.stats
+exp4/project/.pylintrc
+exp4/project/README.md
+exp4/project/__init__.py
+exp4/project/app/__init__.py
+exp4/project/app/application/.gitkeep
+exp4/project/app/application/__init__.py
+exp4/project/app/application/account_service.py
+exp4/project/app/application/actor.py
+exp4/project/app/application/admin_service.py
+exp4/project/app/application/audit_service.py
+exp4/project/app/application/booking_service.py
+exp4/project/app/application/catalog_service.py
+exp4/project/app/application/clock.py
+exp4/project/app/application/commands.py
+exp4/project/app/application/errors.py
+exp4/project/app/application/fulfillment_service.py
+exp4/project/app/application/inventory_service.py
+exp4/project/app/application/reconcile_service.py
+exp4/project/app/application/report_service.py
+exp4/project/app/domain/.gitkeep
+exp4/project/app/domain/__init__.py
+exp4/project/app/domain/enums.py
+exp4/project/app/domain/errors.py
+exp4/project/app/domain/inventory.py
+exp4/project/app/domain/models.py
+exp4/project/app/domain/pricing.py
+exp4/project/app/domain/repositories.py
+exp4/project/app/domain/services.py
+exp4/project/app/domain/state_machine.py
+exp4/project/app/infrastructure/.gitkeep
+exp4/project/app/infrastructure/__init__.py
+exp4/project/app/infrastructure/db/__init__.py
+exp4/project/app/infrastructure/db/account_repository.py
+exp4/project/app/infrastructure/db/audit_repository.py
+exp4/project/app/infrastructure/db/booking_repository.py
+exp4/project/app/infrastructure/db/catalog_query_repository.py
+exp4/project/app/infrastructure/db/catalog_repository.py
+exp4/project/app/infrastructure/db/connection.py
+exp4/project/app/infrastructure/db/hotel_repository.py
+exp4/project/app/infrastructure/db/inventory_query.py
+exp4/project/app/infrastructure/db/inventory_repository.py
+exp4/project/app/infrastructure/db/mapping.py
+exp4/project/app/infrastructure/db/migrate_runner.py
+exp4/project/app/infrastructure/db/migrations/0001_init.sql
+exp4/project/app/infrastructure/db/report_repository.py
+exp4/project/app/infrastructure/db/seed.py
+exp4/project/app/infrastructure/ops.py
+exp4/project/app/infrastructure/report_export.py
+exp4/project/app/infrastructure/security.py
+exp4/project/app/ui/.gitkeep
+exp4/project/app/ui/__init__.py
+exp4/project/app/ui/app.py
+exp4/project/app/ui/format.py
+exp4/project/app/ui/screens/__init__.py
+exp4/project/app/ui/screens/admin.py
+exp4/project/app/ui/screens/audit.py
+exp4/project/app/ui/screens/base.py
+exp4/project/app/ui/screens/hotel_console.py
+exp4/project/app/ui/screens/inventory_admin.py
+exp4/project/app/ui/screens/login.py
+exp4/project/app/ui/screens/my_orders.py
+exp4/project/app/ui/screens/reconcile.py
+exp4/project/app/ui/screens/reports.py
+exp4/project/app/ui/screens/results.py
+exp4/project/app/ui/screens/search.py
+exp4/project/app/ui/session.py
+exp4/project/app/ui/theme.py
+exp4/project/config/.gitkeep
+exp4/project/config/settings.json
+exp4/project/data/.gitkeep
+exp4/project/requirements-dev.txt
+exp4/project/run.py
+exp4/project/tests/.gitkeep
+exp4/project/tests/__init__.py
+exp4/project/tests/support.py
+exp4/project/tests/test_account_register.py
+exp4/project/tests/test_audit.py
+exp4/project/tests/test_config_override.py
+exp4/project/tests/test_constraints.py
+exp4/project/tests/test_domain_models.py
+exp4/project/tests/test_flows.py
+exp4/project/tests/test_format_display.py
+exp4/project/tests/test_idempotency.py
+exp4/project/tests/test_integration_s7.py
+exp4/project/tests/test_inventory_admin.py
+exp4/project/tests/test_inventory_domain.py
+exp4/project/tests/test_inventory_query.py
+exp4/project/tests/test_noshow_clock.py
+exp4/project/tests/test_permission.py
+exp4/project/tests/test_pricing.py
+exp4/project/tests/test_reconcile_alert.py
+exp4/project/tests/test_report_matches_sql.py
+exp4/project/tests/test_reschedule_rollback.py
+exp4/project/tests/test_services.py
+exp4/project/tests/test_state_machine.py
+exp4/project/tests/test_timeout_scan.py
+exp4/project/tests/test_tx.py
+exp4/project/tools/.gitkeep
+exp4/project/tools/check_source_rules.py
+exp4/project/tools/check_uml_sync.py
+exp4/project/tools/concurrency_probe.py
+exp4/project/tools/count_loc.py
+exp4/project/tools/fetch_wheels.py
+exp4/project/tools/init_db.py
+exp4/project/tools/migrate.py
+exp4/project/tools/reconcile_report.py
+exp4/project/tools/scan_once.py
+exp4/project/tools/take_screenshots.py
+exp4/project/tools/ui_chain.py
+exp4/project/tools/ui_smoke.py
+"exp4/report/\345\210\206\346\236\220\350\257\204\344\274\260.md"
+exp4/test/fuzz/README.md
+exp4/test/fuzz/S8_fuzz_report.md
+exp4/test/fuzz/crashes/crash_001.bin
+exp4/test/fuzz/crashes/crash_002.bin
+exp4/test/fuzz/seeds/room_101.txt
+exp4/test/fuzz/seeds/room_999.txt
+exp4/test/fuzz/target/booking_parse
+exp4/test/fuzz/target/booking_parse.c
+exp4/test/integration/README.md
+exp4/test/integration/S7_integration_report.md
+exp4/test/integration/test_integration_s7.py
+exp4/test/unit/README.md
+exp4/test/unit/S6_coverage_format.txt
+exp4/test/unit/S6_coverage_report.txt
+exp4/test/unit/S6_unit_test_report.md
+exp4/test/unit/test_format_display.py
+"exp4/\345\256\236\351\252\214\345\233\233\357\274\232\350\275\257\344\273\266\345\210\206\346\236\220\343\200\201\346\265\213\350\257\225\344\270\216\344\277\256\345\244\215.pdf"
+"exp4/\351\241\271\347\233\256\351\230\266\346\256\265\346\214\207\345\257\274.md"
+--- staged_count=385 bad_staged=3 ---
+"exp4/report/\345\210\206\346\236\220\350\257\204\344\274\260.md"
+"exp4/\345\256\236\351\252\214\345\233\233\357\274\232\350\275\257\344\273\266\345\210\206\346\236\220\343\200\201\346\265\213\350\257\225\344\270\216\344\277\256\345\244\215.pdf"
+"exp4/\351\241\271\347\233\256\351\230\266\346\256\265\346\214\207\345\257\274.md"
+--- diff --cached --stat (tail) ---
+ exp4/test/unit/README.md                           |   10 +
+ exp4/test/unit/S6_coverage_format.txt              |   15 +
+ exp4/test/unit/S6_coverage_report.txt              |   73 ++
+ exp4/test/unit/S6_unit_test_report.md              |  102 ++
+ exp4/test/unit/test_format_display.py              |  168 +++
+ ...57\225\344\270\216\344\277\256\345\244\215.pdf" |  Bin 0 -> 303690 bytes
+ ...230\266\346\256\265\346\214\207\345\257\274.md" | 1333 ++++++++++++++++++++
+ 385 files changed, 31176 insertions(+)
+--- unquoted staged boundary recheck ---
+staged_count=385 bad_staged=0
+bad_staged_list: (empty)
+--- status --short (unquoted) ---
+A  .github/workflows/ci.yml
+A  exp4/.gitignore
+A  exp4/analyze/Bandit/README.md
+A  exp4/analyze/Bandit/S4_Bandit_analysis.md
+A  exp4/analyze/Bandit/candidates.json
+A  exp4/analyze/Bandit/false_positive.json
+A  exp4/analyze/Bandit/true_positive.json
+A  exp4/analyze/Pylint/README.md
+A  exp4/analyze/Pylint/false_positive.json
+A  exp4/analyze/Pylint/true_positive.json
+A  exp4/analyze/deepseek-flash/README.md
+A  exp4/analyze/deepseek-flash/S3_llm_analysis.md
+A  exp4/analyze/deepseek-flash/candidates.json
+A  exp4/analyze/deepseek-flash/false_positive.json
+A  exp4/analyze/deepseek-flash/raw/S3_model_raw_batch1.txt
+A  exp4/analyze/deepseek-flash/raw/S3_model_raw_batch2.txt
+A  exp4/analyze/deepseek-flash/raw/S3_model_raw_batch3.txt
+A  exp4/analyze/deepseek-flash/raw/S3_model_raw_batch4.txt
+A  exp4/analyze/deepseek-flash/true_positive.json
+A  exp4/evidence/S0_baseline.md
+A  exp4/evidence/S0_coverage_data
+A  exp4/evidence/S0_coverage_report_raw.txt
+A  exp4/evidence/S0_coverage_run_raw.txt
+A  exp4/evidence/S0_git_status_raw.txt
+A  exp4/evidence/S0_linecount_raw.txt
+A  exp4/evidence/S0_manifest_sha256.txt
+A  exp4/evidence/S0_project_files_raw.txt
+A  exp4/evidence/S0_pylint_raw.txt
+A  exp4/evidence/S0_unittest_raw.txt
+A  exp4/evidence/S0_unittest_t-dot_failed_raw.txt
+A  exp4/evidence/S1_baseline_to_implanted.diff
+A  exp4/evidence/S1_baseline_to_implanted_stat.txt
+A  exp4/evidence/S1_defect_triggers.py
+A  exp4/evidence/S1_defect_triggers_raw.txt
+A  exp4/evidence/S1_environment_check.md
+A  exp4/evidence/S1_environment_check_raw.txt
+A  exp4/evidence/S1_git_status_raw.txt
+A  exp4/evidence/S1_pylint_after_injection_raw.txt
+A  exp4/evidence/S1_s0_residue_cleanup_raw.txt
+A  exp4/evidence/S1_unittest_raw.txt
+A  exp4/evidence/S2_run_pylint.py
+A  exp4/evidence/S2_static/S2_boundary_check_raw.txt
+A  exp4/evidence/S2_static/S2_run_driver_raw.txt
+A  exp4/evidence/S2_static/S2_static_analysis.md
+A  exp4/evidence/S2_static/pylint_failunder0_raw.txt
+A  exp4/evidence/S2_static/pylint_failunder0_raw_stderr.txt
+A  exp4/evidence/S2_static/pylint_json_raw.json
+A  exp4/evidence/S2_static/pylint_json_raw_json_stderr.txt
+A  exp4/evidence/S2_static/pylint_reports_raw.txt
+A  exp4/evidence/S2_static/pylint_reports_raw_stderr.txt
+A  exp4/evidence/S2_static/pylint_run_meta.json
+A  exp4/evidence/S2_static/pylint_text_raw.txt
+A  exp4/evidence/S2_static/pylint_text_raw_stderr.txt
+A  exp4/evidence/S3_llm/S3_batch1_files.txt
+A  exp4/evidence/S3_llm/S3_batch2_files.txt
+A  exp4/evidence/S3_llm/S3_batch3_files.txt
+A  exp4/evidence/S3_llm/S3_batch4_files.txt
+A  exp4/evidence/S3_llm/S3_boundary_check_raw.txt
+A  exp4/evidence/S3_llm/S3_llm_analysis.md
+A  exp4/evidence/S3_llm/S3_llm_files_sha256.txt
+A  exp4/evidence/S3_llm/S3_manifest_build_raw.txt
+A  exp4/evidence/S3_llm/S3_manifest_verify.py
+A  exp4/evidence/S3_llm/S3_manifest_verify_raw.txt
+A  exp4/evidence/S3_llm/S3_model_raw_batch1.txt
+A  exp4/evidence/S3_llm/S3_model_raw_batch2.txt
+A  exp4/evidence/S3_llm/S3_model_raw_batch3.txt
+A  exp4/evidence/S3_llm/S3_model_raw_batch4.txt
+A  exp4/evidence/S3_llm/S3_prompt_batch1.md
+A  exp4/evidence/S3_llm/S3_prompt_batch2.md
+A  exp4/evidence/S3_llm/S3_prompt_batch3.md
+A  exp4/evidence/S3_llm/S3_prompt_batch4.md
+A  exp4/evidence/S3_llm/S3_prompt_build_raw.txt
+A  exp4/evidence/S3_llm/_list_batches.py
+A  exp4/evidence/S3_llm/build_manifest.py
+A  exp4/evidence/S3_llm/build_prompts.py
+A  exp4/evidence/S3_llm/input_manifest.json
+A  exp4/evidence/S4_Bandit/S4_Bandit_analysis.md
+A  exp4/evidence/S4_Bandit/S4_boundary_check_raw.txt
+A  exp4/evidence/S4_Bandit/S4_files_sha256.txt
+A  exp4/evidence/S4_Bandit/S4_json_summary_raw.txt
+A  exp4/evidence/S4_Bandit/S4_manifest_verify_raw.txt
+A  exp4/evidence/S4_Bandit/S4_run_driver_raw.txt
+A  exp4/evidence/S4_Bandit/bandit_json_clean.json
+A  exp4/evidence/S4_Bandit/bandit_json_raw.json
+A  exp4/evidence/S4_Bandit/bandit_json_raw.json.stderr.txt
+A  exp4/evidence/S4_Bandit/bandit_mirror_install_raw.txt
+A  exp4/evidence/S4_Bandit/bandit_offline_install_raw.txt
+A  exp4/evidence/S4_Bandit/bandit_pip_show_raw.txt
+A  exp4/evidence/S4_Bandit/bandit_run_meta.json
+A  exp4/evidence/S4_Bandit/bandit_text_raw.txt
+A  exp4/evidence/S4_Bandit/bandit_text_raw.txt.stderr.txt
+A  exp4/evidence/S4_Bandit/bandit_version_raw.txt
+A  exp4/evidence/S4_Bandit/offline_wheels_listing.txt
+A  exp4/evidence/S4_Bandit/pip_config_raw.txt
+A  exp4/evidence/S4_Bandit/run_bandit.py
+A  exp4/evidence/S4_Bandit/summarize_bandit.py
+A  exp4/evidence/S4_Bandit/venv_create_raw.txt
+A  exp4/evidence/S4_Mypy/mypy_offline_install_raw.txt
+A  exp4/evidence/S4_esbmc/esbmc_verify_raw.txt
+A  exp4/evidence/S5_evaluation/S5_boundary_check_raw.txt
+A  exp4/evidence/S5_evaluation/S5_evaluation.md
+A  exp4/evidence/S5_evaluation/S5_files_sha256.txt
+A  exp4/evidence/S5_evaluation/S5_validate_json.py
+A  exp4/evidence/S5_evaluation/S5_validate_json_raw.txt
+A  exp4/evidence/S5_evaluation/S5_verify_evidence.py
+A  exp4/evidence/S5_evaluation/S5_verify_evidence_raw.txt
+A  exp4/evidence/S6_unit/S6_boundary_check_raw.txt
+A  exp4/evidence/S6_unit/S6_coverage.json
+A  exp4/evidence/S6_unit/S6_coverage_format_raw.txt
+A  exp4/evidence/S6_unit/S6_coverage_json_raw.txt
+A  exp4/evidence/S6_unit/S6_coverage_report_raw.txt
+A  exp4/evidence/S6_unit/S6_coverage_run_raw.txt
+A  exp4/evidence/S6_unit/S6_coverage_version_raw.txt
+A  exp4/evidence/S6_unit/S6_driver_console.txt
+A  exp4/evidence/S6_unit/S6_files_sha256.txt
+A  exp4/evidence/S6_unit/S6_final_git_status_raw.txt
+A  exp4/evidence/S6_unit/S6_focused_unittest_raw.txt
+A  exp4/evidence/S6_unit/S6_manifest_verify_raw.txt
+A  exp4/evidence/S6_unit/S6_run_meta.json
+A  exp4/evidence/S6_unit/S6_unit_test_report.md
+A  exp4/evidence/S6_unit/S6_unittest_raw.txt
+A  exp4/evidence/S6_unit/run_s6.py
+A  exp4/evidence/S7_integration/S7_boundary_check.py
+A  exp4/evidence/S7_integration/S7_boundary_check_raw.txt
+A  exp4/evidence/S7_integration/S7_files_sha256.txt
+A  exp4/evidence/S7_integration/S7_full_unittest.stderr.txt
+A  exp4/evidence/S7_integration/S7_full_unittest.stdout.txt
+A  exp4/evidence/S7_integration/S7_full_unittest_raw.txt
+A  exp4/evidence/S7_integration/S7_integration.md
+A  exp4/evidence/S7_integration/S7_integration_unittest.stderr.txt
+A  exp4/evidence/S7_integration/S7_integration_unittest.stdout.txt
+A  exp4/evidence/S7_integration/S7_integration_unittest_raw.txt
+A  exp4/evidence/S7_integration/S7_negative_observation.py
+A  exp4/evidence/S7_integration/S7_negative_observation.stderr.txt
+A  exp4/evidence/S7_integration/S7_negative_observation.stdout.txt
+A  exp4/evidence/S7_integration/S7_negative_observation_raw.txt
+A  exp4/evidence/S7_integration/S7_run_meta.json
+A  exp4/evidence/S7_integration/run_s7.py
+A  exp4/evidence/S8_fuzz/S8_boundary_check.py
+A  exp4/evidence/S8_fuzz/S8_boundary_check_raw.txt
+A  exp4/evidence/S8_fuzz/S8_files_sha256.txt
+A  exp4/evidence/S8_fuzz/S8_fuzz_report.md
+A  exp4/evidence/S8_fuzz/afl_build2_meta.json
+A  exp4/evidence/S8_fuzz/afl_build2_raw.txt
+A  exp4/evidence/S8_fuzz/afl_build2_stderr.bin
+A  exp4/evidence/S8_fuzz/afl_build2_stdout.bin
+A  exp4/evidence/S8_fuzz/afl_build_meta.json
+A  exp4/evidence/S8_fuzz/afl_build_raw.txt
+A  exp4/evidence/S8_fuzz/afl_build_stderr.bin
+A  exp4/evidence/S8_fuzz/afl_build_stdout.bin
+A  exp4/evidence/S8_fuzz/afl_run1/fuzzer_stats
+A  exp4/evidence/S8_fuzz/afl_run1/hangs/hang_001.bin
+A  exp4/evidence/S8_fuzz/afl_run1/hangs/hang_002.bin
+A  exp4/evidence/S8_fuzz/afl_run1/hangs/hang_003.bin
+A  exp4/evidence/S8_fuzz/afl_run1/hangs/hang_004.bin
+A  exp4/evidence/S8_fuzz/afl_run1/plot_data
+A  exp4/evidence/S8_fuzz/afl_run2/crashes/README.txt
+A  exp4/evidence/S8_fuzz/afl_run2/crashes/crash_001.bin
+A  exp4/evidence/S8_fuzz/afl_run2/crashes/crash_002.bin
+A  exp4/evidence/S8_fuzz/afl_run2/fuzzer_stats.txt
+A  exp4/evidence/S8_fuzz/afl_run2/plot_data.txt
+A  exp4/evidence/S8_fuzz/aflplusplus-5.03c.tar.gz
+A  exp4/evidence/S8_fuzz/apt_install_afl_meta.json
+A  exp4/evidence/S8_fuzz/apt_install_afl_raw.txt
+A  exp4/evidence/S8_fuzz/apt_install_afl_stderr.bin
+A  exp4/evidence/S8_fuzz/apt_install_afl_stdout.bin
+A  exp4/evidence/S8_fuzz/apt_show_deps_meta.json
+A  exp4/evidence/S8_fuzz/apt_show_deps_raw.txt
+A  exp4/evidence/S8_fuzz/apt_show_deps_stderr.bin
+A  exp4/evidence/S8_fuzz/apt_show_deps_stdout.bin
+A  exp4/evidence/S8_fuzz/apt_show_plugin_meta.json
+A  exp4/evidence/S8_fuzz/apt_show_plugin_raw.txt
+A  exp4/evidence/S8_fuzz/apt_show_plugin_stderr.bin
+A  exp4/evidence/S8_fuzz/apt_show_plugin_stdout.bin
+A  exp4/evidence/S8_fuzz/check_wsl.py
+A  exp4/evidence/S8_fuzz/check_wsl_toolchain.py
+A  exp4/evidence/S8_fuzz/debs/gcc-13-plugin-dev_13.3.0-6ubuntu2%7e24.04.1_amd64.deb
+A  exp4/evidence/S8_fuzz/debs/libgmp-dev_6.3.0%2bdfsg-2ubuntu6.1_amd64.deb
+A  exp4/evidence/S8_fuzz/debs/libgmpxx4ldbl_6.3.0%2bdfsg-2ubuntu6.1_amd64.deb
+A  exp4/evidence/S8_fuzz/debs/libmpc-dev_1.3.1-1build1.1_amd64.deb
+A  exp4/evidence/S8_fuzz/debs/libmpfr-dev_4.2.1-1build1.1_amd64.deb
+A  exp4/evidence/S8_fuzz/dpkg_gcc_plugin_fix_meta.json
+A  exp4/evidence/S8_fuzz/dpkg_gcc_plugin_fix_raw.txt
+A  exp4/evidence/S8_fuzz/dpkg_gcc_plugin_fix_stderr.bin
+A  exp4/evidence/S8_fuzz/dpkg_gcc_plugin_fix_stdout.bin
+A  exp4/evidence/S8_fuzz/dpkg_gcc_plugin_meta.json
+A  exp4/evidence/S8_fuzz/dpkg_gcc_plugin_raw.txt
+A  exp4/evidence/S8_fuzz/dpkg_gcc_plugin_stderr.bin
+A  exp4/evidence/S8_fuzz/dpkg_gcc_plugin_stdout.bin
+A  exp4/evidence/S8_fuzz/s8_afl_run2_meta.json
+A  exp4/evidence/S8_fuzz/s8_afl_run2_raw.txt
+A  exp4/evidence/S8_fuzz/s8_afl_run2_stderr.bin
+A  exp4/evidence/S8_fuzz/s8_afl_run2_stdout.bin
+A  exp4/evidence/S8_fuzz/s8_afl_run_meta.json
+A  exp4/evidence/S8_fuzz/s8_afl_run_raw.txt
+A  exp4/evidence/S8_fuzz/s8_afl_run_stderr.bin
+A  exp4/evidence/S8_fuzz/s8_afl_run_stdout.bin
+A  exp4/evidence/S8_fuzz/s8_collect_crashes.sh
+A  exp4/evidence/S8_fuzz/s8_collect_crashes_meta.json
+A  exp4/evidence/S8_fuzz/s8_collect_crashes_raw.txt
+A  exp4/evidence/S8_fuzz/s8_collect_crashes_stderr.bin
+A  exp4/evidence/S8_fuzz/s8_collect_crashes_stdout.bin
+A  exp4/evidence/S8_fuzz/s8_compile_meta.json
+A  exp4/evidence/S8_fuzz/s8_compile_raw.txt
+A  exp4/evidence/S8_fuzz/s8_compile_stderr.bin
+A  exp4/evidence/S8_fuzz/s8_compile_stdout.bin
+A  exp4/evidence/S8_fuzz/s8_copy_run1_meta.json
+A  exp4/evidence/S8_fuzz/s8_copy_run1_raw.txt
+A  exp4/evidence/S8_fuzz/s8_copy_run1_stderr.bin
+A  exp4/evidence/S8_fuzz/s8_copy_run1_stdout.bin
+A  exp4/evidence/S8_fuzz/s8_inspect_hangs.sh
+A  exp4/evidence/S8_fuzz/s8_inspect_hangs_meta.json
+A  exp4/evidence/S8_fuzz/s8_inspect_hangs_raw.txt
+A  exp4/evidence/S8_fuzz/s8_inspect_hangs_stderr.bin
+A  exp4/evidence/S8_fuzz/s8_inspect_hangs_stdout.bin
+A  exp4/evidence/S8_fuzz/s8_reproduce.sh
+A  exp4/evidence/S8_fuzz/s8_reproduce_meta.json
+A  exp4/evidence/S8_fuzz/s8_reproduce_raw.txt
+A  exp4/evidence/S8_fuzz/s8_reproduce_stderr.bin
+A  exp4/evidence/S8_fuzz/s8_reproduce_stdout.bin
+A  exp4/evidence/S8_fuzz/s8_run_afl.sh
+A  exp4/evidence/S8_fuzz/s8_run_afl2.sh
+A  exp4/evidence/S8_fuzz/s8_smoke.sh
+A  exp4/evidence/S8_fuzz/s8_target_smoke_meta.json
+A  exp4/evidence/S8_fuzz/s8_target_smoke_raw.txt
+A  exp4/evidence/S8_fuzz/s8_target_smoke_stderr.bin
+A  exp4/evidence/S8_fuzz/s8_target_smoke_stdout.bin
+A  exp4/evidence/S8_fuzz/wsl_check_meta.json
+A  exp4/evidence/S8_fuzz/wsl_check_raw.txt
+A  exp4/evidence/S8_fuzz/wsl_check_stderr.bin
+A  exp4/evidence/S8_fuzz/wsl_check_stdout.bin
+A  exp4/evidence/S8_fuzz/wsl_curl_tuna_meta.json
+A  exp4/evidence/S8_fuzz/wsl_curl_tuna_raw.txt
+A  exp4/evidence/S8_fuzz/wsl_curl_tuna_stderr.bin
+A  exp4/evidence/S8_fuzz/wsl_curl_tuna_stdout.bin
+A  exp4/evidence/S8_fuzz/wsl_exec.py
+A  exp4/evidence/S8_fuzz/wsl_root_check_meta.json
+A  exp4/evidence/S8_fuzz/wsl_root_check_raw.txt
+A  exp4/evidence/S8_fuzz/wsl_root_check_stderr.bin
+A  exp4/evidence/S8_fuzz/wsl_root_check_stdout.bin
+A  exp4/evidence/S8_fuzz/wsl_toolchain_meta.json
+A  exp4/evidence/S8_fuzz/wsl_toolchain_raw.txt
+A  exp4/evidence/S8_fuzz/wsl_toolchain_stderr.bin
+A  exp4/evidence/S8_fuzz/wsl_toolchain_stdout.bin
+A  exp4/evidence/S8_fuzz/wsl_user_meta.json
+A  exp4/evidence/S8_fuzz/wsl_user_raw.txt
+A  exp4/evidence/S8_fuzz/wsl_user_stderr.bin
+A  exp4/evidence/S8_fuzz/wsl_user_stdout.bin
+A  exp4/evidence/S9_ci/S9_ubuntu_check_console.txt
+A  exp4/evidence/S9_ci/S9_ubuntu_tkinter_and_tests_meta.json
+A  exp4/evidence/S9_ci/S9_ubuntu_tkinter_and_tests_raw.txt
+A  exp4/evidence/S9_ci/S9_ubuntu_tkinter_and_tests_stderr.bin
+A  exp4/evidence/S9_ci/S9_ubuntu_tkinter_and_tests_stdout.bin
+A  exp4/evidence/S9_ci/check_ubuntu_env.py
+A  exp4/evidence/defect_registry.md
+A  exp4/evidence/pylint_home/project.app_1.stats
+A  exp4/project/.pylintrc
+A  exp4/project/README.md
+A  exp4/project/__init__.py
+A  exp4/project/app/__init__.py
+A  exp4/project/app/application/.gitkeep
+A  exp4/project/app/application/__init__.py
+A  exp4/project/app/application/account_service.py
+A  exp4/project/app/application/actor.py
+A  exp4/project/app/application/admin_service.py
+A  exp4/project/app/application/audit_service.py
+A  exp4/project/app/application/booking_service.py
+A  exp4/project/app/application/catalog_service.py
+A  exp4/project/app/application/clock.py
+A  exp4/project/app/application/commands.py
+A  exp4/project/app/application/errors.py
+A  exp4/project/app/application/fulfillment_service.py
+A  exp4/project/app/application/inventory_service.py
+A  exp4/project/app/application/reconcile_service.py
+A  exp4/project/app/application/report_service.py
+A  exp4/project/app/domain/.gitkeep
+A  exp4/project/app/domain/__init__.py
+A  exp4/project/app/domain/enums.py
+A  exp4/project/app/domain/errors.py
+A  exp4/project/app/domain/inventory.py
+A  exp4/project/app/domain/models.py
+A  exp4/project/app/domain/pricing.py
+A  exp4/project/app/domain/repositories.py
+A  exp4/project/app/domain/services.py
+A  exp4/project/app/domain/state_machine.py
+A  exp4/project/app/infrastructure/.gitkeep
+A  exp4/project/app/infrastructure/__init__.py
+A  exp4/project/app/infrastructure/db/__init__.py
+A  exp4/project/app/infrastructure/db/account_repository.py
+A  exp4/project/app/infrastructure/db/audit_repository.py
+A  exp4/project/app/infrastructure/db/booking_repository.py
+A  exp4/project/app/infrastructure/db/catalog_query_repository.py
+A  exp4/project/app/infrastructure/db/catalog_repository.py
+A  exp4/project/app/infrastructure/db/connection.py
+A  exp4/project/app/infrastructure/db/hotel_repository.py
+A  exp4/project/app/infrastructure/db/inventory_query.py
+A  exp4/project/app/infrastructure/db/inventory_repository.py
+A  exp4/project/app/infrastructure/db/mapping.py
+A  exp4/project/app/infrastructure/db/migrate_runner.py
+A  exp4/project/app/infrastructure/db/migrations/0001_init.sql
+A  exp4/project/app/infrastructure/db/report_repository.py
+A  exp4/project/app/infrastructure/db/seed.py
+A  exp4/project/app/infrastructure/ops.py
+A  exp4/project/app/infrastructure/report_export.py
+A  exp4/project/app/infrastructure/security.py
+A  exp4/project/app/ui/.gitkeep
+A  exp4/project/app/ui/__init__.py
+A  exp4/project/app/ui/app.py
+A  exp4/project/app/ui/format.py
+A  exp4/project/app/ui/screens/__init__.py
+A  exp4/project/app/ui/screens/admin.py
+A  exp4/project/app/ui/screens/audit.py
+A  exp4/project/app/ui/screens/base.py
+A  exp4/project/app/ui/screens/hotel_console.py
+A  exp4/project/app/ui/screens/inventory_admin.py
+A  exp4/project/app/ui/screens/login.py
+A  exp4/project/app/ui/screens/my_orders.py
+A  exp4/project/app/ui/screens/reconcile.py
+A  exp4/project/app/ui/screens/reports.py
+A  exp4/project/app/ui/screens/results.py
+A  exp4/project/app/ui/screens/search.py
+A  exp4/project/app/ui/session.py
+A  exp4/project/app/ui/theme.py
+A  exp4/project/config/.gitkeep
+A  exp4/project/config/settings.json
+A  exp4/project/data/.gitkeep
+A  exp4/project/requirements-dev.txt
+A  exp4/project/run.py
+A  exp4/project/tests/.gitkeep
+A  exp4/project/tests/__init__.py
+A  exp4/project/tests/support.py
+A  exp4/project/tests/test_account_register.py
+A  exp4/project/tests/test_audit.py
+A  exp4/project/tests/test_config_override.py
+A  exp4/project/tests/test_constraints.py
+A  exp4/project/tests/test_domain_models.py
+A  exp4/project/tests/test_flows.py
+A  exp4/project/tests/test_format_display.py
+A  exp4/project/tests/test_idempotency.py
+A  exp4/project/tests/test_integration_s7.py
+A  exp4/project/tests/test_inventory_admin.py
+A  exp4/project/tests/test_inventory_domain.py
+A  exp4/project/tests/test_inventory_query.py
+A  exp4/project/tests/test_noshow_clock.py
+A  exp4/project/tests/test_permission.py
+A  exp4/project/tests/test_pricing.py
+A  exp4/project/tests/test_reconcile_alert.py
+A  exp4/project/tests/test_report_matches_sql.py
+A  exp4/project/tests/test_reschedule_rollback.py
+A  exp4/project/tests/test_services.py
+A  exp4/project/tests/test_state_machine.py
+A  exp4/project/tests/test_timeout_scan.py
+A  exp4/project/tests/test_tx.py
+A  exp4/project/tools/.gitkeep
+A  exp4/project/tools/check_source_rules.py
+A  exp4/project/tools/check_uml_sync.py
+A  exp4/project/tools/concurrency_probe.py
+A  exp4/project/tools/count_loc.py
+A  exp4/project/tools/fetch_wheels.py
+A  exp4/project/tools/init_db.py
+A  exp4/project/tools/migrate.py
+A  exp4/project/tools/reconcile_report.py
+A  exp4/project/tools/scan_once.py
+A  exp4/project/tools/take_screenshots.py
+A  exp4/project/tools/ui_chain.py
+A  exp4/project/tools/ui_smoke.py
+A  exp4/report/分析评估.md
+A  exp4/test/fuzz/README.md
+A  exp4/test/fuzz/S8_fuzz_report.md
+A  exp4/test/fuzz/crashes/crash_001.bin
+A  exp4/test/fuzz/crashes/crash_002.bin
+A  exp4/test/fuzz/seeds/room_101.txt
+A  exp4/test/fuzz/seeds/room_999.txt
+A  exp4/test/fuzz/target/booking_parse
+A  exp4/test/fuzz/target/booking_parse.c
+A  exp4/test/integration/README.md
+A  exp4/test/integration/S7_integration_report.md
+A  exp4/test/integration/test_integration_s7.py
+A  exp4/test/unit/README.md
+A  exp4/test/unit/S6_coverage_format.txt
+A  exp4/test/unit/S6_coverage_report.txt
+A  exp4/test/unit/S6_unit_test_report.md
+A  exp4/test/unit/test_format_display.py
+A  exp4/实验四：软件分析、测试与修复.pdf
+A  exp4/项目阶段指导.md
+?? exp4/evidence/S9_ci/S9_precommit_git_check_raw.txt
+?? homework/
+--- scope status ---
+scope_output_count=0

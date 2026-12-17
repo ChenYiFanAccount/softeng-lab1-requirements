@@ -1,0 +1,38 @@
+﻿--- final boundary check (pre-second-commit) ---
+--- git status --short ---
+ M exp4/项目阶段指导.md
+?? exp4/evidence/S9_ci/S9_actions_job_log_403_raw.txt
+?? exp4/evidence/S9_ci/S9_actions_job_page.html
+?? exp4/evidence/S9_ci/S9_actions_job_steps.png
+?? exp4/evidence/S9_ci/S9_actions_jobs_raw.json
+?? exp4/evidence/S9_ci/S9_actions_run_overview.png
+?? exp4/evidence/S9_ci/S9_actions_run_raw.json
+?? exp4/evidence/S9_ci/S9_actions_steps_summary.txt
+?? exp4/evidence/S9_ci/S9_ci_report.md
+?? exp4/evidence/S9_ci/S9_commit_raw.txt
+?? exp4/evidence/S9_ci/S9_files_sha256.txt
+?? exp4/evidence/S9_ci/S9_precommit_git_check_raw.txt
+?? exp4/evidence/S9_ci/S9_push_raw.txt
+?? exp4/evidence/S9_ci/S9_ubuntu_localcopy_console.txt
+?? exp4/evidence/S9_ci/S9_ubuntu_localcopy_tests_cleanup.txt
+?? exp4/evidence/S9_ci/S9_ubuntu_localcopy_tests_meta.json
+?? exp4/evidence/S9_ci/S9_ubuntu_localcopy_tests_raw.txt
+?? exp4/evidence/S9_ci/S9_ubuntu_localcopy_tests_stderr.bin
+?? exp4/evidence/S9_ci/S9_ubuntu_localcopy_tests_stdout.bin
+?? exp4/evidence/S9_ci/check_ubuntu_localcopy.py
+?? exp4/evidence/S9_ci/ci.yml
+?? exp4/report/S9_ci_report.md
+?? exp4/report/ci.yml
+?? exp4/report/ci_actions_job_steps.png
+?? exp4/report/ci_actions_jobs.json
+?? exp4/report/ci_actions_run.json
+?? exp4/report/ci_actions_run_overview.png
+?? exp4/report/ci_actions_steps_summary.txt
+?? homework/
+--- scope status ---
+scope_output_count=0
+--- git diff --stat ---
+ ...6\351\230\266\346\256\265\346\214\207\345\257\274.md" | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+project_file_count=110
+project_residue_count=0

@@ -1,0 +1,18 @@
+{
+  "command": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu",
+    "-u",
+    "root",
+    "--",
+    "bash",
+    "-lc",
+    "set -e\nrm -rf /tmp/s9-project\ncp -r /mnt/d/NJU/softengineering/exp4/project /tmp/s9-project\ncd /tmp/s9-project\npython3 --version\npython3 -c 'import tkinter; print(\"tkinter_available=True\")' || echo tkinter_available=False\nPYTHONDONTWRITEBYTECODE=1 PYTHONUTF8=1 python3 -m unittest discover -s tests -t tests -v\n"
+  ],
+  "exit_code": 0,
+  "started_utc": "2026-12-17T05:42:20.075049+00:00",
+  "windows_python": "C:\\Users\\思虑\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "stdout_bytes": 86,
+  "stderr_bytes": 28875
+}

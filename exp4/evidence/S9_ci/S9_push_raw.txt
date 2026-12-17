@@ -1,0 +1,10 @@
+﻿--- pre-push status --short ---
+?? exp4/evidence/S9_ci/S9_commit_raw.txt
+?? exp4/evidence/S9_ci/S9_precommit_git_check_raw.txt
+?? homework/
+--- git push origin main ---
+To github.com:ChenYiFanAccount/softeng-lab1-requirements.git
+   279d516..43c11d8  main -> main
+exit_code=0
+--- post-push log ---
+43c11d8 [S9] 添加实验四持续集成工作流与交付证据
