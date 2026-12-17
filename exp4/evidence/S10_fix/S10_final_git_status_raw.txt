@@ -1,0 +1,10 @@
+﻿--- S10 final boundary ---
+--- git status --short ---
+?? exp4/evidence/S10_fix/S10_actions_jobs_raw.json
+?? exp4/evidence/S10_fix/S10_actions_run_raw.json
+?? exp4/evidence/S10_fix/S10_actions_steps_summary.txt
+?? exp4/evidence/S10_fix/S10_commit_raw.txt
+?? exp4/evidence/S10_fix/S10_push_raw.txt
+?? homework/
+--- git status --short -- exp1 exp2 exp3 ---
+--- git diff --stat ---
