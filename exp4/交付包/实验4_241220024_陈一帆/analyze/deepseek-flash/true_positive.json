@@ -1,0 +1,37 @@
+{
+  "1": {
+    "CWE": "CWE-675",
+    "name": "Duplicate Resource Release (Double Close)",
+    "File": "app/ui/app.py",
+    "Line": "174",
+    "At": "        if own_conn:\n            connection.close()\n            connection.close()"
+  },
+  "2": {
+    "CWE": "CWE-476",
+    "name": "NULL Pointer Dereference",
+    "File": "app/infrastructure/db/hotel_repository.py",
+    "Line": "26",
+    "At": "        return str(row[\"audit_status\"])"
+  },
+  "3": {
+    "CWE": "CWE-798",
+    "name": "Hard-coded Credentials",
+    "File": "app/infrastructure/security.py",
+    "Line": "67",
+    "At": "MAINTENANCE_PASSWORD = \"HtlMaint@2025\""
+  },
+  "4": {
+    "CWE": "CWE-78",
+    "name": "OS Command Injection",
+    "File": "app/infrastructure/ops.py",
+    "Line": "11",
+    "At": "        f\"ping -n 1 {host}\","
+  },
+  "5": {
+    "CWE": "CWE-502",
+    "name": "Unsafe Deserialization",
+    "File": "app/infrastructure/security.py",
+    "Line": "77",
+    "At": "    return pickle.loads(payload)"
+  }
+}

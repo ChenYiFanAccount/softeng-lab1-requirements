@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>实验四：软件分析、测试与修复实验报告 - 241220024 陈一帆</title>
+<style>@page { size: A4; margin: 16mm 14mm 16mm 14mm; }
+* { box-sizing: border-box; }
+body { font-family: "Microsoft YaHei", "SimSun", "Noto Sans CJK SC", sans-serif; font-size: 10.5pt; line-height: 1.65; color: #111; max-width: 960px; margin: 0 auto; }
+h1 { font-size: 22pt; text-align: center; margin: 0 0 8px 0; color: #163a5f; }
+h2 { font-size: 16pt; color: #163a5f; border-bottom: 2px solid #163a5f; padding-bottom: 3px; margin-top: 22px; page-break-after: avoid; }
+h3 { font-size: 13pt; color: #1f4e79; margin-top: 16px; page-break-after: avoid; }
+h4 { font-size: 11.5pt; color: #222; page-break-after: avoid; }
+p { margin: 6px 0; text-align: justify; }
+ul, ol { margin: 4px 0 8px 0; padding-left: 22px; }
+li { margin: 2px 0; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 12px 0; font-size: 8.8pt; page-break-inside: auto; }
+th, td { border: 1px solid #9aa7b4; padding: 4px 5px; vertical-align: top; word-break: break-word; }
+th { background: #eaf0f6; font-weight: 600; }
+tr { page-break-inside: avoid; }
+img { max-width: 100%; height: auto; border: 1px solid #c8d0d8; display: block; margin: 8px auto; page-break-inside: avoid; }
+pre { background: #f6f8fa; border: 1px solid #d0d7de; padding: 8px 10px; white-space: pre-wrap; word-break: break-word; font-size: 8.2pt; line-height: 1.45; page-break-inside: avoid; }
+code { font-family: Consolas, "Courier New", monospace; font-size: 9pt; }
+blockquote { border-left: 4px solid #9aa7b4; margin: 8px 0; padding: 4px 10px; background: #f7f9fb; color: #333; }
+strong { color: #0f2f4f; }
+hr { border: none; border-top: 1px solid #c8d0d8; margin: 16px 0; }
+@media print {
+  body { max-width: none; }
+  a { color: #111; text-decoration: none; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  table, figure { break-inside: auto; }
+  tr, img, pre { break-inside: avoid; }
+}</style>
+</head>
+<body>
+<h1>实验四：软件分析、测试与修复实验报告</h1>
+<p><strong>学生：陈一帆（学号 241220024）</strong><br>
+<strong>项目：酒店预订系统（Python 3.12 + Tkinter + SQLite）</strong><br>
+<strong>日期：2026 年 12 月 17 日</strong></p>
+<h2>摘要</h2>
+<p>本实验以 <code>exp3/code</code> 的酒店预订系统为对象，在 <code>exp4/project</code> 副本上完成软件分析、软件测试与缺陷修复的全流程。实验使用 Pylint 4.1.4 进行静态分析，使用 deepseek-flash 大语言模型进行候选缺陷挖掘，并按要求先验证 ESBMC、在其不可用后使用 Bandit 1.9.4 作为备用静态分析工具；测试部分完成单元测试与覆盖率、基于真实 SQLite 的集成测试、基于 WSL + AFL++ 5.03c 的小型 C 目标模糊测试，以及 GitHub Actions 持续集成；修复部分修复了 6 个主动植入缺陷并完成回归。</p>
+<p>需要特别说明：本实验为完成“评估工具能力”而主动在副本中植入了 6 个缺陷（BUG-01～BUG-06）。这些缺陷是<strong>实验用缺陷</strong>，不是 <code>exp3</code> 原始项目的问题；修复后 <code>exp4/project</code> 的业务代码已恢复相应安全控制。分析阶段的 <code>exp4/analyze/</code> JSON 保持分析时点原样，反映的是修复前（S5 时点）的判定结果。</p>
+<h2>1. 实验概述</h2>
+<h3>1.1 分析对象与基线</h3>
+<ul>
+<li>分析对象：<code>exp4/project</code>，由 <code>exp3/code</code> 完整复制而来，保留 <code>app/</code>、<code>tests/</code>、<code>tools/</code>、<code>config/</code>、<code>run.py</code>、<code>.pylintrc</code>、<code>requirements-dev.txt</code>、<code>README.md</code> 等。</li>
+<li>架构：<code>app/domain</code>（领域规则、状态机、计价）、<code>app/application</code>（用例编排）、<code>app/infrastructure</code>（SQLite 仓储、安全、导入导出、运维）、<code>app/ui</code>（Tkinter 界面）。</li>
+<li>代码规模：最终 <code>app/</code> 有 59 个 Python 文件、7453 物理行；<code>tests/</code> 有 25 个 Python 文件、4133 行；<code>project/</code> 共 111 个文件。S0 基线测试为 152 条，S3 分析时 app 为 59 文件/7454 行/288422 字节（S1 植入后）。</li>
+<li>运行环境：Python 3.12.6；运行期仅标准库；测试使用 <code>unittest</code>；覆盖率工具 coverage 7.17.5；静态分析 Pylint 4.1.4（astroid 4.3.4）；备用静态分析 Bandit 1.9.4。</li>
+<li>工作约定：所有命令输出、截图、脚本和中间证据保存在 <code>exp4/evidence/</code>；最终提交包只放 <code>实验报告.pdf</code>、<code>project/</code>、<code>analyze/</code>、<code>test/</code>。</li>
+</ul>
+<h3>1.2 主动植入的 6 个缺陷（S1）</h3>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>缺陷类型</th>
+<th>CWE</th>
+<th>植入位置（分析时点）</th>
+<th>预期检出工具</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BUG-01</td>
+<td>资源泄漏（文件句柄未关闭）</td>
+<td>CWE-772</td>
+<td><code>app/infrastructure/report_export.py:13</code></td>
+<td>Pylint、LLM</td>
+</tr>
+<tr>
+<td>BUG-02</td>
+<td>重复关闭连接（Repeat Close）</td>
+<td>CWE-675（台账原备注 CWE-415）</td>
+<td><code>app/ui/app.py:174-176</code></td>
+<td>LLM</td>
+</tr>
+<tr>
+<td>BUG-03</td>
+<td>None 解引用</td>
+<td>CWE-476</td>
+<td><code>app/infrastructure/db/hotel_repository.py:26</code></td>
+<td>LLM（S7 集成负向观察复现）</td>
+</tr>
+<tr>
+<td>BUG-04</td>
+<td>硬编码凭证</td>
+<td>CWE-798（Bandit 原文 CWE-259）</td>
+<td><code>app/infrastructure/security.py:67</code></td>
+<td>LLM、Bandit</td>
+</tr>
+<tr>
+<td>BUG-05</td>
+<td>命令注入</td>
+<td>CWE-78</td>
+<td><code>app/infrastructure/ops.py:11-12</code></td>
+<td>LLM、Bandit</td>
+</tr>
+<tr>
+<td>BUG-06</td>
+<td>不安全反序列化（pickle）</td>
+<td>CWE-502</td>
+<td><code>app/infrastructure/security.py:77</code></td>
+<td>LLM、Bandit</td>
+</tr>
+</tbody>
+</table>
+<p>其中资源泄漏、重复关闭连接、None 解引用分别对应实验说明中 Memory Leak、Double Free、NULL Pointer Dereference 的 Python 等价形式。完整台账、植入前后 diff 和触发证据见 <code>exp4/evidence/defect_registry.md</code>、<code>exp4/evidence/S1_baseline_to_implanted.diff</code> 与 <code>exp4/evidence/S1_defect_triggers_raw.txt</code>。</p>
+<h2>2. 软件分析</h2>
+<h3>2.1 静态分析工具：Pylint</h3>
+<p><strong>工具与配置</strong>：Pylint 4.1.4（astroid 4.3.4），使用 <code>exp4/project/.pylintrc</code>。配置包括 Python 3.12、<code>max-line-length=100</code>、中文标识符命名规则，以及针对导入顺序引导、中文测试用例名、测试夹具重复和 ttk 继承层级的消息禁用；评分与 <code>fail-under</code> 使用 Pylint 默认值。</p>
+<p><strong>运行方式</strong>（工作目录 <code>exp4/project</code>）：</p>
+<ul>
+<li>解释器：<code>D:\NJU\softengineering\exp3\.venv\Scripts\python.exe</code>（Python 3.12.6）</li>
+<li>命令：<code>python -m pylint app --rcfile=.pylintrc --output-format=text</code></li>
+<li>同时以 <code>--output-format=json</code>、<code>--output-format=text --reports=y</code> 重跑保存原始输出；<code>PYLINTHOME</code> 固定为 <code>exp4/evidence/pylint_home</code>，避免写入用户目录。</li>
+<li>扫描范围：<code>app</code> 全部 59 个模块；原始输出、JSON、报告、耗时与哈希存于 <code>exp4/evidence/S2_static/</code>。</li>
+</ul>
+<p><strong>运行结果</strong>：分析 2998 条语句，59 个模块，发现 1 条 refactor 消息：</p>
+<ul>
+<li><code>app/infrastructure/report_export.py:13:13</code>：<code>R1732: Consider using 'with' for resource-allocating operations (consider-using-with)</code>。</li>
+<li>退出码为 8（refactor 消息位），评分为 <code>10.00/10</code>。这不是“满分但没有缺陷”的矛盾：默认评分公式为 <code>10 - (5*1/2998)*10 ≈ 9.9967</code>，按两位小数显示为 10.00，但低于默认 <code>fail-under=10</code>，因此进程以 refactor 位退出码 8 结束；使用 <code>--fail-under=0</code> 验证时退出码为 0 且仍报告该条 R1732。完整公式与源码行号说明见 <code>exp4/evidence/S2_static/S2_static_analysis.md</code>。</li>
+</ul>
+<p><strong>候选筛选</strong>：仅 1 条候选 <strong>C-PYL-01</strong>，对应 BUG-01/CWE-772；Pylint 未报告 BUG-02～BUG-06，未作虚构补充。</p>
+<h3>2.2 大语言模型分析：deepseek-flash</h3>
+<p><strong>模型与调用方式</strong>：模型为 <code>deepseek-flash</code>（DSH 配置 provider 为 <code>deepseek-account</code>，reasoningEffort 为 high；配置中没有独立语义化版本号，以模型名记录）。调用方式是 4 个独立上下文的批次分析，输入为 <code>exp4/project/app</code> 的完整源码，每个批次覆盖一个模块组；原始回复不做删改归档。</p>
+<p><strong>输入与 Prompt</strong>：</p>
+<ul>
+<li>范围：<code>exp4/project/app</code> 全包 59 个文件、7454 行、288422 字节；逐文件路径、行数和 SHA256 记录在 <code>exp4/evidence/S3_llm/input_manifest.json</code>。</li>
+<li>批次：批次 1 为 <code>app/__init__.py</code> + <code>domain</code>（10 文件/1527 行）；批次 2 为 <code>application</code>（14/1948）；批次 3 为 <code>infrastructure</code>（18/1892）；批次 4 为 <code>ui</code>（17/2087）。</li>
+<li>Prompt 原文存于 <code>exp4/evidence/S3_llm/S3_prompt_batch1.md</code>～<code>S3_prompt_batch4.md</code>。Prompt 要求模型逐条按 <code>CWE/name/File/Line/At/依据/置信度</code> 输出 JSON，明确禁止编造、要求位置可定位、要求依据真实代码解释缺陷；并提示不要只看单个函数而不看调用上下文。</li>
+</ul>
+<p><strong>结果与复核</strong>：</p>
+<ul>
+<li>模型 4 个批次共返回 <strong>17 条原始候选</strong>，原始回复全文存于 <code>exp4/evidence/S3_llm/S3_model_raw_batch1.txt</code>～<code>batch4.txt</code>，并复制到 <code>exp4/analyze/deepseek-flash/raw/</code>。</li>
+<li>执行者逐条读取真实文件、方法签名、调用方与测试进行复核，完整复核表见 <code>exp4/evidence/S3_llm/S3_llm_analysis.md</code>。</li>
+<li>最终纳入 S3 评估的 5 条候选全部为 TP：</li>
+<li><strong>C-LLM-01</strong>：BUG-02，模型原文 CWE-404，按评审裁定统一为 <strong>CWE-675</strong>，<code>app/ui/app.py:174-176</code>；</li>
+<li><strong>C-LLM-02</strong>：BUG-03，CWE-476，<code>app/infrastructure/db/hotel_repository.py:26</code>；</li>
+<li><strong>C-LLM-03</strong>：BUG-04，CWE-798，<code>app/infrastructure/security.py:67</code>；</li>
+<li><strong>C-LLM-04</strong>：BUG-05，CWE-78，<code>app/infrastructure/ops.py:11</code>；</li>
+<li><strong>C-LLM-05</strong>：BUG-06，CWE-502，<code>app/infrastructure/security.py:77</code>。</li>
+<li>模型还报告了 BUG-01（<code>report_export.py:13</code>），与 Pylint C-PYL-01 重复，未占 S3 的 5 条最终名额。</li>
+<li>筛选阶段识别出 <strong>2 条模型幻觉/上下文误判</strong>（不计入最终 5 条）：<strong>FP-LLM-01</strong> 称 <code>app/domain/inventory.py:69</code> 空库存应返回状态码，但函数文档与 <code>tests/test_inventory_domain.py</code> 明确该情况应抛构造错误；<strong>FP-LLM-02</strong> 称 <code>app/ui/screens/inventory_admin.py:118</code> 缺少 <code>DomainError</code> 捕获，但 <code>InventoryAppService.range_rows</code> 该路径只调用 <code>lock_rows</code> 与 <code>current_price</code>，不存在该异常。</li>
+<li>模型复核确认但未纳入最终 5 条的基线问题包括：幂等键跨账号回放、下单缺少酒店-房型归属一致性校验、改期未做有效订单重叠校验、审核状态更新与审计非原子、注册检查与写入存在 TOCTOU；这些作为“模型发现但未纳入评估”的补充记录，不占 5 条名额。模型对这些条目提出的置信度高低不作为定性依据，均以真实代码和调用链判定。</li>
+</ul>
+<p><strong>分析记录</strong>：<code>exp4/analyze/deepseek-flash/true_positive.json</code>（5 条）与 <code>false_positive.json</code>（<code>{}</code>）。模型原始回复、输入清单、Prompt 原文、批次清单与复核记录均见 <code>exp4/evidence/S3_llm/</code>。</p>
+<h3>2.3 形式化工具验证与备用静态分析：ESBMC → Bandit</h3>
+<p><strong>ESBMC 验证（只验证一次）</strong>：执行 <code>Get-Command esbmc -ErrorAction SilentlyContinue</code> 未找到可执行文件，记录 <code>esbmc: NOT FOUND (no esbmc on PATH)</code>，退出码 127，证据 <code>exp4/evidence/S4_esbmc/esbmc_verify_raw.txt</code>。ESBMC 官方没有 Windows 原生构建且目标语言主要为 C/C++，本项目为 Python，无法直接用于本项目。按实验说明“若形式化工具不可用，另选一个静态分析工具”，选用 Bandit。</p>
+<p><strong>Bandit 安装</strong>：先检查离线 wheel：<code>exp3/.wheels</code> 只有 10 个 wheel，没有 bandit/mypy；在 <code>exp4</code> 内创建 <code>.venv</code>（Python 3.12.6）后用 <code>--no-index --find-links ...</code> 尝试离线安装，记录失败原文（<code>ERROR: Could not find a version that satisfies the requirement bandit</code>）；mypy 同样离线失败。随后使用已配置的 Tsinghua PyPI 镜像安装 <code>bandit 1.9.4</code>（依赖 PyYAML、stevedore、rich 等），安装记录存 <code>exp4/evidence/S4_Bandit/bandit_mirror_install_raw.txt</code>、<code>bandit_pip_show_raw.txt</code>；<code>exp4/.venv</code> 不进入提交包和 Git。</p>
+<p><strong>运行与结果</strong>（工作目录 <code>exp4/project</code>）：</p>
+<ul>
+<li>命令：<code>python -m bandit -r app -f txt</code> 与 <code>-f json</code>（解释器 <code>exp4/.venv/Scripts/python.exe</code>，Bandit 1.9.4）。</li>
+<li>扫描 59 个 .py、6184 行代码，报告 22 条问题：High 1、Medium 17、Low 4。规则分布：B608×16（CWE-89）、B105×2（CWE-259）、B404×1（CWE-78）、B602×1（CWE-78）、B403×1（CWE-502）、B301×1（CWE-502）。</li>
+<li>22 条中命中植入缺陷的为：BUG-04 的 B105（<code>security.py:67</code>）、BUG-05 的 B602（<code>ops.py:12</code>，High）与 B404（<code>ops.py:5</code> 导入层）、BUG-06 的 B301（<code>security.py:77</code>）与 B403（<code>security.py:12</code> 导入层）；BUG-01/02/03 未被 Bandit 报告。</li>
+<li>候选筛选 4 条<strong>不同类型</strong>（≤5）：C-BAN-01（BUG-05，CWE-78，<code>ops.py:12</code>）、C-BAN-02（BUG-06，CWE-502，<code>security.py:77</code>）、C-BAN-03（BUG-04，Bandit 原文 CWE-259，与 CWE-798 映射，<code>security.py:67</code>）、C-BAN-04（B608 代表，CWE-89，<code>booking_repository.py:83</code>，基线 SQL 片段）。</li>
+<li>B608 共 16 条，均为 f-string 拼接常量列名/占位符、值以 <code>?</code> 参数化；C-BAN-04 作为代表占候选名额，其余 15 条列于 <code>exp4/report/分析评估.md</code> 附录。B404/B403 为导入层告警，分别与 BUG-05/06 实现相关，未重复作为独立候选。</li>
+</ul>
+<p><strong>分析记录</strong>：<code>exp4/analyze/Bandit/true_positive.json</code>（3 条）与 <code>false_positive.json</code>（1 条）；原始文本/JSON、版本与元数据、安装证据均在 <code>exp4/evidence/S4_Bandit/</code>。</p>
+<h3>2.4 工具评估、误报率与检出矩阵</h3>
+<p><strong>评估口径</strong>：TP 指候选的位置与缺陷模式在现有代码/调用上下文下真实存在，并有代码或运行证据；FP 指候选在现有上下文不成立或工具规则产生误判。误报率按“判为 FP 的正式候选数 / 该工具纳入评估的候选总数”计算；植入缺陷检出率按“检出植入缺陷数 / 6”计算，两者不混用。</p>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th style="text-align: right;">正式候选数</th>
+<th style="text-align: right;">TP</th>
+<th style="text-align: right;">FP</th>
+<th style="text-align: right;">误报率</th>
+<th style="text-align: right;">植入缺陷检出数（/6）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pylint 4.1.4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">1（BUG-01）</td>
+</tr>
+<tr>
+<td>deepseek-flash（最终 5 条）</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">5（BUG-02～06）；原始 17 条阶段含 BUG-01</td>
+</tr>
+<tr>
+<td>Bandit 1.9.4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">25%</td>
+<td style="text-align: right;">3（BUG-04、BUG-05、BUG-06）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>说明：deepseek-flash 在筛选阶段另行发现的 2 条幻觉/误判（FP-LLM-01/02）不计入最终 5 条定额，但已在 2.2 如实列出；三工具并集覆盖 BUG-01～BUG-06 全部 6 个植入缺陷。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>植入缺陷</th>
+<th>Pylint</th>
+<th>deepseek-flash（最终 5 条）</th>
+<th>Bandit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BUG-01 资源泄漏</td>
+<td><strong>检出 TP</strong>（C-PYL-01）</td>
+<td>原始报告有，未纳入最终 5 条（与 Pylint 重复）</td>
+<td>未检出</td>
+</tr>
+<tr>
+<td>BUG-02 重复关闭</td>
+<td>未检出</td>
+<td><strong>检出 TP</strong>（C-LLM-01）</td>
+<td>未检出</td>
+</tr>
+<tr>
+<td>BUG-03 None 解引用</td>
+<td>未检出</td>
+<td><strong>检出 TP</strong>（C-LLM-02）</td>
+<td>未检出</td>
+</tr>
+<tr>
+<td>BUG-04 硬编码凭证</td>
+<td>未检出</td>
+<td><strong>检出 TP</strong>（C-LLM-03）</td>
+<td><strong>检出 TP</strong>（C-BAN-03）</td>
+</tr>
+<tr>
+<td>BUG-05 命令注入</td>
+<td>未检出</td>
+<td><strong>检出 TP</strong>（C-LLM-04）</td>
+<td><strong>检出 TP</strong>（C-BAN-01）</td>
+</tr>
+<tr>
+<td>BUG-06 不安全反序列化</td>
+<td>未检出</td>
+<td><strong>检出 TP</strong>（C-LLM-05）</td>
+<td><strong>检出 TP</strong>（C-BAN-02）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>误报原因与工具能力对比</strong>：</p>
+<ul>
+<li>Pylint 擅长资源/风格类规则和可维护性问题（如 R1732），对安全数据流与上下文理解有限；在本实验中只命中 BUG-01。</li>
+<li>Bandit 对危险的 API 使用和硬编码凭证模式非常敏感，适合快速安全巡检；但它基于语法/模式匹配，不能判断调用者是否把不可信输入传入，因此 B608 在“常量列名 + 参数化值”的写法上产生 16 条误报（正式候选误报率 25%），且对运行时状态/重复 close/None 解引用不敏感。</li>
+<li>LLM 能够结合语义、文档和调用上下文发现跨行缺陷（重复 close、缺少 None 守卫、危险序列化语义），适合作为“候选生成器”；但会产生幻觉和上下文误判（如 2 条 FP-LLM），必须逐条用真实代码、调用方、测试或复现实验复核，不能仅凭模型置信度定性。</li>
+<li>三者并集覆盖全部 6 个植入缺陷，但单工具都有盲区；LLM 的候选还需人工验证。ESBMC 在本项目 Python/Windows 环境不可用，若项目是 C/C++ 且环境支持，可补充形式化验证。</li>
+</ul>
+<h3>2.5 类似项目的推荐工具组合</h3>
+<p>对于类似的 Python 项目，推荐采用“<strong>Pylint + Bandit + 大语言模型 + coverage/pytest（或 unittest）</strong>”的组合：Pylint 负责代码规范/资源问题，Bandit 负责安全静态扫描，大语言模型负责语义级候选发现与解释，测试覆盖率负责验证行为；大模型输出必须经过代码与运行证据复核。若项目包含 C/C++ 核心模块且环境可用，再补充 ESBMC 进行形式化验证。CI 中可先用 Pylint/Bandit 作为门禁提示，再用单元测试与覆盖率门禁保证回归。</p>
+<h2>3. 软件测试</h2>
+<h3>3.1 测试环境与统一命令</h3>
+<ul>
+<li>解释器：单元测试使用基础解释器 <code>C:\Users\思虑\AppData\Local\Programs\Python\Python312\python.exe</code>（Python 3.12.6）；覆盖率使用 <code>D:\NJU\softengineering\exp3\.venv\Scripts\python.exe</code>（3.12.6，coverage.py 7.17.5 with C extension）。</li>
+<li>统一单元测试命令（工作目录 <code>exp4/project</code>）：<code>python -m unittest discover -s tests -t tests -v</code>。S0 已实测 <code>-t .</code> 会把项目根当顶层包并产生 15 个 <code>ModuleNotFoundError</code>，因此顶层目录必须是 <code>tests</code>。</li>
+<li>环境变量：<code>PYTHONDONTWRITEBYTECODE=1</code>、<code>PYTHONIOENCODING=utf-8</code>、<code>PYTHONUTF8=1</code>；coverage 数据文件通过 <code>COVERAGE_FILE</code> 指向 <code>exp4/evidence/</code>，不落在项目目录。</li>
+</ul>
+<h3>3.2 单元测试与覆盖率</h3>
+<p><strong>目的与对象</strong>：以 <code>app/ui/format.py</code> 展示格式化子功能为对象，验证金额/千分比/日期/时刻格式化与 6 类枚举码的中文显示、未知码回退。该模块包含 10 个纯函数（<code>money</code>、<code>permille</code>、<code>day_text</code>、<code>moment_text</code>、<code>status_text</code>、<code>event_text</code>、<code>role_text</code>、<code>audit_status_text</code>、<code>account_status_text</code>、<code>holiday_status_text</code>），S0 基线覆盖率为 55 statements/55 missed/<strong>0%</strong>，且无 GUI/数据库依赖，适合做边界覆盖。</p>
+<p><strong>方法与环境</strong>：新增 <code>exp4/project/tests/test_format_display.py</code>（26 个 test 方法，使用 <code>unittest</code>；覆盖空值、零值、正负数、小数补位、日期/日期时间、全部合法枚举码与未知码回退）。</p>
+<p><strong>执行结果</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>检查</th>
+<th>命令（cwd=<code>exp4/project</code>）</th>
+<th>结果</th>
+<th>原始输出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>定向单元测试</td>
+<td><code>python -m unittest discover -s tests -t tests -p test_format_display.py -v</code></td>
+<td><code>Ran 26 tests in 0.001s</code> / <code>OK</code> / exit=0</td>
+<td><code>exp4/evidence/S6_unit/S6_focused_unittest_raw.txt</code></td>
+</tr>
+<tr>
+<td>全量测试</td>
+<td><code>python -m unittest discover -s tests -t tests -v</code></td>
+<td><code>Ran 178 tests in 3.868s</code> / <code>OK</code> / exit=0</td>
+<td><code>exp4/evidence/S6_unit/S6_unittest_raw.txt</code></td>
+</tr>
+<tr>
+<td>覆盖率采集</td>
+<td><code>python -m coverage run --source=app -m unittest discover -s tests -t tests</code></td>
+<td><code>Ran 178 tests in 4.046s</code> / <code>OK</code> / exit=0</td>
+<td><code>exp4/evidence/S6_unit/S6_coverage_run_raw.txt</code></td>
+</tr>
+<tr>
+<td>覆盖率报告</td>
+<td><code>python -m coverage report -m</code></td>
+<td><code>app/ui/format.py 55 0 100%</code>；<code>TOTAL 3090 1546 50%</code>（未舍入 49.9676%）</td>
+<td><code>exp4/evidence/S6_unit/S6_coverage_report_raw.txt</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>测试结果表（节选，完整 T01–T26 见 <code>test/unit/S6_unit_test_report.md</code>）</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>用例</th>
+<th>输入</th>
+<th>预期输出</th>
+<th>实际输出</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T01</td>
+<td>未配价返回占位符</td>
+<td><code>money(None)</code></td>
+<td><code>—</code></td>
+<td><code>—</code></td>
+<td>通过</td>
+</tr>
+<tr>
+<td>T02</td>
+<td>零金额保留两位小数</td>
+<td><code>money(0)</code></td>
+<td><code>¥0.00</code></td>
+<td><code>¥0.00</code></td>
+<td>通过</td>
+</tr>
+<tr>
+<td>T05</td>
+<td>负金额符号在货币符号之前</td>
+<td><code>money(-12345)</code></td>
+<td><code>-¥123.45</code></td>
+<td><code>-¥123.45</code></td>
+<td>通过</td>
+</tr>
+<tr>
+<td>T06</td>
+<td>整千分比显示一位小数</td>
+<td><code>permille(1250)</code></td>
+<td><code>125.0%</code></td>
+<td><code>125.0%</code></td>
+<td>通过</td>
+</tr>
+<tr>
+<td>T09</td>
+<td>负千分比</td>
+<td><code>permille(-5)</code></td>
+<td><code>-0.5%</code></td>
+<td><code>-0.5%</code></td>
+<td>通过</td>
+</tr>
+<tr>
+<td>T11</td>
+<td>纯日期按 ISO 格式显示</td>
+<td><code>day_text(date(2026,12,17))</code></td>
+<td><code>2026-12-17</code></td>
+<td><code>2026-12-17</code></td>
+<td>通过</td>
+</tr>
+<tr>
+<td>T13</td>
+<td>空时刻返回占位符</td>
+<td><code>moment_text(None)</code></td>
+<td><code>—</code></td>
+<td><code>—</code></td>
+<td>通过</td>
+</tr>
+<tr>
+<td>T15</td>
+<td>订单各状态码转中文</td>
+<td>PENDING/CONFIRMED/CHECKED_IN/CHECKED_OUT/CANCELLED/NO_SHOW</td>
+<td>待确认/已确认/已入住/已退房/已取消/未入住</td>
+<td>与预期一致</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>T16</td>
+<td>未知订单状态码原样返回</td>
+<td><code>status_text("LEGACY")</code></td>
+<td><code>LEGACY</code></td>
+<td><code>LEGACY</code></td>
+<td>通过</td>
+</tr>
+<tr>
+<td>T17</td>
+<td>订单各事件码转中文</td>
+<td>8 个 BookingEvent 码</td>
+<td>酒店确认/酒店拒单/超时未确认（系统）/办理入住/系统次日默认置为已入住/取消订单/标记未入住/办理退房</td>
+<td>与预期一致</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>T21</td>
+<td>酒店审核状态转中文</td>
+<td>PENDING/APPROVED/REJECTED</td>
+<td>待审核/已通过/已驳回</td>
+<td>与预期一致</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>T26</td>
+<td>未知操作者角色原样返回</td>
+<td><code>role_text("UNKNOWN")</code></td>
+<td><code>UNKNOWN</code></td>
+<td><code>UNKNOWN</code></td>
+<td>通过</td>
+</tr>
+</tbody>
+</table>
+<p><strong>结论</strong>：子功能覆盖率 100%（55/55 statements），全项目基线由 48% 提升至 50%；新增 26 条用例使总测试数从 152 增至 178，全部通过。完整记录与证据见 <code>exp4/evidence/S6_unit/</code>、<code>exp4/test/unit/</code>。</p>
+<h3>3.3 集成测试</h3>
+<p><strong>集成方法</strong>：采用<strong>自底向上集成</strong>。选择理由：项目为分层架构，<code>infrastructure.db</code>（SQLite 连接/迁移/仓储）是下层基础；S1/S5 证据显示仓储 SQL、事务边界和真实约束是重点风险。先用真实临时 SQLite 完成迁移与夹具，再逐层装配 <code>domain</code> 规则和 <code>application</code> 服务；不替换成假仓储，只注入真实连接与项目已有的 <code>FrozenClock</code> 以保证时间确定性。</p>
+<p><strong>集成模块清单（8 项，直接参与业务链路的模块超过 5 个）</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>模块（包.模块.类/函数）</th>
+<th>角色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>app.infrastructure.db.connection.connect</code> / <code>immediate_transaction</code>；<code>migrate_runner.apply_migrations</code></td>
+<td>真实临时 SQLite 连接、迁移与事务边界</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>app.application.account_service.AccountService.register</code>；<code>infrastructure.security.new_salt</code> / <code>hash_password</code>；<code>account_repository.SqliteAccountWriter.create</code></td>
+<td>注册顾客并写入 <code>user_account</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>app.application.catalog_service.CatalogService.search</code> / <code>detail</code>；<code>catalog_query_repository</code>、<code>inventory_repository.range_remaining</code></td>
+<td>搜索已审核酒店、聚合最低价与逐日余量</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>app.application.booking_service.BookingAppService.place_booking</code> / <code>get_booking</code>；<code>domain.pricing</code>、<code>domain.state_machine</code>、<code>booking_repository</code>、<code>price_repository</code>、<code>idempotency_repository</code>、<code>inventory_repository</code>、<code>audit_repository</code></td>
+<td>事务内复核重叠/余量、占库、建单、写快照/幂等键/审计</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>app.application.audit_service.AuditService.query</code> / <code>count</code>；<code>audit_repository.SqliteAuditLogRepository</code></td>
+<td>读取 CREATE/TIMEOUT/HOTEL_APPROVED 审计记录</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>app.application.fulfillment_service.FulfillmentService.scan_once</code> / <code>_scan_timeouts</code> / <code>_apply</code>；<code>booking_repository.list_pending_created_before</code></td>
+<td>冻结时钟推进后扫描超时待确认单、取消并回补库存</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>app.application.admin_service.AdminService.approve</code>；<code>hotel_repository.SqliteHotelAdminRepository.audit_status</code> / <code>set_audit_status</code></td>
+<td>平台管理员审核酒店并写审计</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>app.application.actor.Actor</code>、<code>app.application.clock.FrozenClock</code></td>
+<td>身份/角色与确定性时间支撑</td>
+</tr>
+</tbody>
+</table>
+<p><strong>场景与调用链</strong>：</p>
+<ol>
+<li><strong>注册 → 搜索/详情 → 下单锁库存 → 审计 → 超时取消</strong>：<code>AccountService.register</code>（真实 <code>user_account</code> 与 PBKDF2 哈希）→ <code>CatalogService.search/detail</code>（2027-03-01～03-03，最低价 30000 分、余量 5）→ <code>BookingAppService.place_booking</code>（<code>idempotency_key="s7-integration-key"</code>，PENDING/60000 分，03-01/03-02 occupied 各 1）→ <code>AuditService.query("BOOKING", booking_no)</code> 得到 <code>CREATE</code>（operator 为顾客、before=None、after=PENDING）→ <code>FrozenClock</code> 前进 31 分钟后 <code>FulfillmentService.scan_once()</code> 得到 timeouts=1、failures=[]，订单 CANCELLED、cancel_initiator=SYSTEM，占用回补为 0，审计出现 <code>TIMEOUT</code>（PENDING→CANCELLED，SYSTEM）；第二次 scan 不再处理，occupied 与审计数不变。</li>
+<li><strong>审核通过后酒店进入搜索/详情并留下审计</strong>：插入 PENDING 酒店“待审酒店”与 4 间房库存；审核前搜索为空、detail 为 None → <code>AdminService.approve</code> 后状态 APPROVED、审计 <code>HOTEL_APPROVED</code>（PENDING→APPROVED，ADMIN）→ 搜索能找到该酒店，detail 显示余量 4、最低价 30000。</li>
+</ol>
+<p><strong>执行结果</strong>：新增 <code>exp4/project/tests/test_integration_s7.py</code>（2 条集成测试，真实临时 SQLite、<code>support.temp_database</code> + 真实迁移 + 夹具，无 mock 仓储、无 sleep）。定向 <code>python -m unittest tests.test_integration_s7 -v</code> → <code>Ran 2 tests in 0.126s</code> / <code>OK</code>；全量 <code>python -m unittest discover -s tests -t tests -v</code> → <code>Ran 180 tests in 3.956s</code> / <code>OK</code> / exit=0。证据见 <code>exp4/evidence/S7_integration/</code>。</p>
+<p><strong>负向观察（S10 素材）</strong>：对不存在的酒店执行 <code>AdminService.approve(999999, admin)</code>，实际抛出 <code>TypeError: 'NoneType' object is not subscriptable</code>（<code>hotel_repository.py:26</code> 缺少 None 守卫），而不是业务 <code>ValidationError</code>，且审计为 0 行；该现象对应 BUG-03/CWE-476，已记录在 <code>S7_negative_observation_raw.txt</code>，S10 修复后已转为正式回归断言（<code>ValidationError("酒店不存在")</code>）。</p>
+<h3>3.4 模糊测试</h3>
+<p><strong>路线与工具</strong>：S8 开头按 D5 先用一条命令验证 WSL：<code>wsl.exe -l -v</code> 返回 Ubuntu 24.04.4 LTS（Stopped，WSL2），故采用路线 A（WSL + AFL++ 小型 C 目标），未使用 Hypothesis 等属性测试替代。WSL 中 GCC 13.3.0，AFL++ 5.03c（GCC 插件模式 <code>afl-gcc-fast</code>，无 clang/LLVM 但 GCC 模式可用），目标使用 AddressSanitizer 编译。安装/构建过程（默认用户 sudo 需密码、apt 网络超时、GCC 插件头依赖、首次构建缺插件头失败、补装后构建成功）均留有原始输出，见 <code>exp4/evidence/S8_fuzz/</code>。</p>
+<p><strong>目标与与项目的关系</strong>：目标是 <code>exp4/test/fuzz/target/booking_parse.c</code>，为独立小型 C 解析程序，输入格式 <code>room=101&amp;nights=2</code> 模仿酒店预订查询参数；其中 <code>char room_no[4]; strcpy(room_no, value);</code> 存在栈缓冲区溢出，用于演示 AFL++ 插桩→变异→保存崩溃→ASan 复现的完整流程。该目标不是 <code>exp4/project</code> 的生产代码，不参与项目业务运行，也不计入 S10 项目缺陷台账；这是按 D5/A5 对自研 Python 项目（AFL++ 原生面向 C/C++）的“另选小型 C 目标”路线处理。</p>
+<p><strong>运行与崩溃</strong>：</p>
+<ul>
+<li>正式命令：<code>afl-fuzz -i seeds -o /root/afl-out-s8-run2 -V 30 -z -m none -t 5000 -- ./booking_parse</code>。</li>
+<li>30 秒统计：execs_done=445、execs_per_sec=14.71、corpus_count=7、saved_crashes=2、saved_hangs=0、edges=17/65536、bitmap_cvg=0.03%、stability=100%。预实验 <code>-t 1000</code> 曾将超时阈值范围内的崩溃记为 4 个 hangs，回放均为 ASan 崩溃（rc=134）；放宽到 <code>-t 5000</code> 后 AFL++ 正确记录 2 个 crashes。</li>
+<li>崩溃输入见 <code>exp4/test/fuzz/crashes/crash_001.bin</code>（14 字节，<code>room=101hts=2\n</code>，ASan <code>stack-buffer-overflow</code>、WRITE of size 9）与 <code>crash_002.bin</code>（25 字节变异输入，ASan 同源、WRITE of size 13）；两者回放退出码均为 134，溢出位置在 <code>booking_parse.c:33</code> 的 <code>room_no</code>。复现命令/输出见 <code>exp4/evidence/S8_fuzz/s8_reproduce_raw.txt</code>。</li>
+</ul>
+<p>完整记录见 <code>exp4/evidence/S8_fuzz/S8_fuzz_report.md</code>、<code>exp4/test/fuzz/README.md</code>。</p>
+<h3>3.5 持续集成（GitHub Actions）</h3>
+<p><strong>工作流配置</strong>：在仓库根目录新增 <code>.github/workflows/ci.yml</code>（唯一一处 <code>exp4/</code> 外的文件），使用 <code>working-directory: exp4/project</code>；触发条件为 push / pull_request 到 <code>main</code>，运行器 <code>ubuntu-latest</code>、Python 3.12，安装 <code>requirements-dev.txt</code> 后运行统一单元测试命令。工作流名称：<strong>实验四 CI - 单元测试</strong>。</p>
+<p>完整 <code>ci.yml</code> 如下（含关键配置注释）：</p>
+<pre><code class="language-yaml">name: 实验四 CI - 单元测试
+
+# 触发条件：push 或 pull_request 到主分支 main 时自动执行全部单元测试。
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# 仅读取仓库内容，不授予写权限。
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    name: Python 3.12 单元测试
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: &quot;3.12&quot;
+
+      # 项目运行期只使用标准库；requirements-dev.txt 声明开发期工具
+      # （pylint 4.1.4、coverage 7.17.5），安装它们验证依赖声明可用。
+      - name: 安装依赖
+        working-directory: exp4/project
+        run: |
+          python -m pip install --disable-pip-version-check -r requirements-dev.txt
+
+      # Ubuntu 运行器无需 apt 安装 python3-tk：当前 unittest 套件只导入
+      # app.ui.format（纯格式化函数，不导入 tkinter/UI 窗口）；
+      # WSL Ubuntu 24.04 已实测 tkinter 不可用仍可运行测试，
+      # GitHub Actions ubuntu-latest/Python 3.12 结果见 exp4/evidence/S9_ci/。
+      - name: 运行全部单元测试
+        working-directory: exp4/project
+        # 统一使用 -t tests：-t . 会把项目根当顶层包并尝试导入 code.tests，
+        # 在 S0 实测产生 15 个 ModuleNotFoundError；因此顶层目录必须是 tests。
+        run: python -m unittest discover -s tests -t tests -v
+</code></pre>
+<p><strong>tkinter 实测依据</strong>：Ubuntu（WSL）中 Python 3.12.3 的 <code>tkinter_available=False</code>，但将项目复制到 WSL <code>/tmp/s9-project</code> 后执行统一命令得到 <code>Ran 180 tests in 4.724s</code> / <code>OK</code>；测试套件只导入 <code>app.ui.format</code>，不导入 tkinter/UI，因此 CI 不安装 <code>python3-tk</code>。另在 <code>/mnt/d</code> 共享目录测试时出现过的 <code>test_timeout_scan</code> 计时抖动已通过本地副本复测确认非代码问题，证据见 <code>exp4/evidence/S9_ci/</code>。</p>
+<p><strong>Actions 运行结果</strong>：S9 首次运行 <code>49985076442</code>（workflow <code>实验四 CI - 单元测试</code>，event <code>push</code>，branch <code>main</code>，head <code>43c11d8...</code>，conclusion <code>success</code>，耗时 16s，job <code>Python 3.12 单元测试</code> 的 8 个步骤全部 success）；S10 修复提交后的运行 <code>49988854332</code>（head <code>aa7f68f...</code>）也为 <code>success</code>。运行截图如下：</p>
+<p><img alt="GitHub Actions 运行概览：工作流名称、push 触发、Success、绿色 job" src="images/S9_actions_run_overview.png"></p>
+<p><img alt="GitHub Actions 作业步骤：全部步骤绿色对勾" src="images/S9_actions_job_steps.png"></p>
+<p>截图与 JSON 证据：<code>exp4/evidence/S9_ci/S9_actions_run_overview.png</code>、<code>S9_actions_job_steps.png</code>、<code>S9_actions_run_raw.json</code>、<code>S9_actions_jobs_raw.json</code>、<code>S9_actions_steps_summary.txt</code>；工作流副本在 <code>exp4/report/ci.yml</code>；说明见 <code>exp4/report/S9_ci_report.md</code>。页面仅显示 Node.js 20 弃用提示（非阻断 Annotation），不影响成功结论。</p>
+<p><strong>CI 范围说明</strong>：CI 当前运行全量单元测试（S10 修复后为 195 条），不运行 GUI 与覆盖率报告（覆盖率在本地生成）；这保证推送时自动回归所有单元测试，满足实验“推送代码时自动执行所有单元测试”的要求。</p>
+<h2>4. 软件修复报告</h2>
+<p>S10 根据 S2–S8 的分析与测试结果，修复了台账中全部 <strong>6 个</strong>主动植入缺陷（≥3 个要求）。修复只改 <code>exp4/project</code> 业务代码并新增回归测试，<code>exp4/analyze/</code> 下分析 JSON 保持 S5 时点原样。修复详情、逐条根因与验证见 <code>exp4/evidence/S10_fix/S10_fix_report.md</code>（副本 <code>exp4/report/S10_fix_report.md</code>）。</p>
+<h3>4.1 修复清单</h3>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>位置（修复前）</th>
+<th>根因</th>
+<th>修复方案</th>
+<th>修复后验证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BUG-01</td>
+<td><code>app/infrastructure/report_export.py:7-11</code></td>
+<td><code>open()</code> 句柄未关闭且被 <code>_OPEN_EXPORTS</code> 持有</td>
+<td>删除 <code>_OPEN_EXPORTS</code>，改为 <code>with open(... ) as handle:</code></td>
+<td>导出后文件内容 <code>a,b\n1,2\n</code>、<code>file_size=10</code>；无 <code>_OPEN_EXPORTS</code></td>
+</tr>
+<tr>
+<td>BUG-02</td>
+<td><code>app/ui/app.py:173-176</code></td>
+<td><code>run()</code> 的 <code>finally</code> 连续两次 <code>connection.close()</code></td>
+<td>删除第二次关闭，仅保留一次</td>
+<td>AST 断言 <code>run()</code> 中 close 调用数=1</td>
+</tr>
+<tr>
+<td>BUG-03</td>
+<td><code>app/infrastructure/db/hotel_repository.py:26</code></td>
+<td><code>fetchone()</code> 为 None 时仍索引 <code>row["audit_status"]</code></td>
+<td>恢复 <code>None if row is None else str(...)</code></td>
+<td>不存在 id 返回 None；<code>approve(999999, admin)</code> 抛 <code>ValidationError("酒店不存在")</code> 且不写审计</td>
+</tr>
+<tr>
+<td>BUG-04</td>
+<td><code>app/infrastructure/security.py:66-72</code></td>
+<td>明文常量 <code>MAINTENANCE_PASSWORD="HtlMaint@2025"</code></td>
+<td>删除常量与 <code>verify_maintenance_password</code>（无调用方）</td>
+<td>源码无明文、模块无相关属性</td>
+</tr>
+<tr>
+<td>BUG-05</td>
+<td><code>app/infrastructure/ops.py:6-25</code></td>
+<td>外部 host 拼入 f-string 且 <code>shell=True</code></td>
+<td>改为参数列表 <code>["ping","-n","1",host]</code>，新增 <code>_HOST_PATTERN</code> 白名单校验</td>
+<td>捕获参数列表且无 shell 关键字；注入串抛 <code>ValueError</code></td>
+</tr>
+<tr>
+<td>BUG-06</td>
+<td><code>app/infrastructure/security.py:8-76</code></td>
+<td>对不可信字节使用 <code>pickle.loads</code></td>
+<td>移除 pickle，改 <code>json.loads</code> 且强制 <code>dict</code>，异常抛 <code>ValueError</code></td>
+<td>恶意 pickle 不执行 marker；合法 JSON 可恢复</td>
+</tr>
+</tbody>
+</table>
+<p>修复前后快照与 diff：<code>exp4/evidence/S10_fix/before/</code>、<code>after/</code>、<code>S10_fix.diff</code>、<code>S10_changed_files.txt</code>。</p>
+<h3>4.2 回归结果</h3>
+<p>新增回归测试 <code>exp4/project/tests/test_s10_regression.py</code>（15 条），覆盖 BUG-01～BUG-06：</p>
+<ul>
+<li>定向：<code>Ran 15 tests in 0.114s</code> / <code>OK</code> / exit=0（<code>exp4/evidence/S10_fix/S10_targeted_unittest_raw.txt</code>）。</li>
+<li>全量：<code>Ran 195 tests in 4.041s</code> / <code>OK</code> / exit=0（<code>S10_unittest_raw.txt</code>）。</li>
+<li>覆盖率：<code>TOTAL 3094 1336 57%</code>；<code>report_export.py</code>、<code>hotel_repository.py</code>、<code>ops.py</code> 均 100%，<code>security.py</code> 64%，<code>ui/format.py</code> 100%（<code>S10_coverage_run_raw.txt</code>、<code>S10_coverage_report_raw.txt</code>）。</li>
+<li>Pylint：<code>10.00/10</code>，exit=0，<strong>R1732 不再出现</strong>（<code>S10_pylint_after_raw.txt</code>）。</li>
+<li>Bandit：由 22 条降为 20 条（Medium 16、Low 4、High 0）；与植入缺陷相关的 B105（BUG-04）、B602（BUG-05）、B301/B403（BUG-06）已消失（<code>S10_bandit_after_raw.txt</code> / <code>.json</code>）。</li>
+</ul>
+<h3>4.3 Bandit 修复后残留提示的处理说明（不隐瞒）</h3>
+<p>修复后 Bandit 仍报告 20 条，均不在 S1 植入缺陷范围内或为误报/低危提示，处理结论如下：</p>
+<ol>
+<li><strong>B608×16（SQL 字符串拼接提示）</strong>：S5 已逐条判定为误报——f-string 拼接的是常量列名/占位符字符串，用户输入通过 <code>?</code> 参数传递；按 R22 认可保留，不再修改。</li>
+<li><strong>B105 <code>seed.py:23</code> 演示口令</strong>：<code>seed.py</code> 的 <code>DEMO_PASSWORD="Passw0rd!"</code> 是基线既有的演示数据设计（与本次植入的 BUG-04 运维后门口令不同），不在 S10 修复范围；作为基线观察记录，不在实验中改动业务设计。</li>
+<li><strong>B404/B607/B603（<code>ops.py</code> 低危提示）</strong>：<code>import subprocess</code> 为调用外部 ping 所需；B607/B603 是对可执行文件路径/子进程调用的通用提示。BUG-05 已移除 <code>shell=True</code> 并使用参数列表 + host 白名单，剩余提示属于可接受残留，不构成命令注入。</li>
+<li><strong>B608 其他 15 条</strong>：与 C-BAN-04 同模式，列于 S5 报告附录，均为“常量标识符/占位符拼接 + 参数化值”的同一模式，不重复占用候选名额。</li>
+</ol>
+<h3>4.4 修复后的 CI 与边界</h3>
+<p>S10 代码修复提交 <code>aa7f68f</code>、<code>8405ccc</code>、<code>2738929</code> 均以 <code>[S10]</code> 开头，暂存区只含 <code>exp4/</code>（<code>S10_precommit_git_check_raw.txt</code>：34 项暂存、越界 0）；Actions 运行 <code>49988854332</code>（run 4）、<code>49989023627</code>（run 5）、<code>49989100170</code>（run 6）全部 <code>success</code>。最终工作区仅余原有未跟踪的 <code>homework/</code>，<code>exp1/exp2/exp3</code> 的 <code>git status</code> 与 <code>git diff</code> 均为空。</p>
+<h2>5. 大模型使用过程与心得</h2>
+<p>本实验在多处使用大模型 <code>deepseek-flash</code> 辅助，但所有结论均经过执行者以代码、命令或测试复核：</p>
+<ol>
+<li><strong>分析阶段（S3）</strong>：用 4 个独立批次读取 <code>app</code> 全包 59 个文件，Prompt 要求固定字段、禁止编造、给出 CWE 与精确行号；模型输出 17 条原始候选，最终复核保留 5 条 TP，另外识别 2 条幻觉/误判（FP-LLM-01/02），并将原始回复、输入清单（行数/SHA256）、Prompt 原文全部存档于 <code>exp4/evidence/S3_llm/</code>。</li>
+<li><strong>测试阶段（S6～S8）</strong>：借助模型梳理边界用例与集成调用链；单元测试期望、集成场景和模糊测试目标均以实际运行输出为准，不以模型描述替代执行结果。</li>
+<li><strong>修复与报告阶段（S10～S11）</strong>：用模型辅助归纳回归方案、整理报告结构；修复前后差异、Pylint/Bandit/coverage 输出均重新运行并保留原始证据。</li>
+</ol>
+<p><strong>心得</strong>：</p>
+<ul>
+<li>大模型适合做“候选生成器”和“解释器”，能发现跨行语义与上下文问题，但会产生幻觉；例如本实验中模型把“空库存报错”误判为状态码问题，也误以为某 UI 调用路径会抛出并不存在的异常。必须逐条核对真实文件、调用方与测试，不能凭置信度直接定性。</li>
+<li>好的 Prompt 应明确字段、CWE、精确行号、证据要求与“禁止编造”；保存原始回复与输入清单（含 SHA256）是保证可复核的关键。</li>
+<li>对 LLM 结果做“代码 + 运行复现”的双重复核，比只做人工阅读更可靠；S7 对 BUG-03 的负向运行观察就验证了模型候选的真实性。</li>
+<li>模型也适合帮助整理报告和设计测试用例，但所有数字、结论必须与 evidence 一致，不能夸大或改写运行结果。</li>
+</ul>
+<h2>6. 结论、不足与改进</h2>
+<h3>6.1 结论</h3>
+<ul>
+<li>三种分析路径（Pylint、deepseek-flash、ESBMC 不可用后使用 Bandit）覆盖了静态规则、语义候选和安全模式三类能力；三工具正式候选合计 10 条，TP 9 条、FP 1 条，候选级误报率 10%、精确率 90%；三工具并集覆盖 6 个植入缺陷全部 6 个。</li>
+<li>单元测试（新增 26 条、子功能覆盖 100%、全项目 50%）、集成测试（2 条真实 SQLite 业务流程、全量 180 条）、模糊测试（AFL++ 30 秒、2 个可复现 ASan 崩溃）、持续集成（Actions 全绿、8 步 success）均完成并留存原始证据。</li>
+<li>修复 6 个植入缺陷（资源泄漏、重复关闭连接、None 解引用、硬编码凭证、命令注入、不安全反序列化），修复后全量 195 条测试通过、覆盖率 57%、Pylint 10.00/10 无 R1732；分析 JSON 保持分析时点原样，CI 多次成功。</li>
+</ul>
+<h3>6.2 不足与改进</h3>
+<ul>
+<li>ESBMC 在本机 Windows 环境无原生构建、目标语言为 C/C++，未能对 Python 项目直接做形式化验证；若后续在 Linux 环境对 C/C++ 模块验证，可补充 ESBMC。</li>
+<li>模糊测试路线采用独立的 C 小目标而非 Python 项目生产代码（AFL++ 对 Python 需其他插桩方式）；该目标用于完整演示 AFL++ 工具链与崩溃复现，项目自身的模糊测试可采用 Atheris 等 Python 专用工具进一步扩展。</li>
+<li>Bandit 的 16 条 B608 误报说明模式匹配工具需要结合上下文评估；Pylint 也未能发现安全类与状态类缺陷（BUG-02/03/04/05/06），说明单一静态工具不足，需组合使用并辅以人工复核和测试。</li>
+<li>当前 CI 仅运行单元测试，未在 CI 中执行 coverage/Pylint/Bandit；后续可将这些检查作为非阻断或门禁步骤补充，并增加跨平台/多版本矩阵。</li>
+<li>本次报告中 CI 截图来自 S9 运行（工作流与命令在 S10 未变，S10 运行 4 等也均成功）；截图与 JSON 已保存。</li>
+</ul>
+<h2>7. 提交包结构与证据索引</h2>
+<pre><code class="language-text">实验4_241220024_陈一帆/
+├── 实验报告.pdf
+├── project/                 # 修复后完整源代码（不含 .venv、缓存、运行时数据库）
+├── analyze/
+│   ├── Pylint/{true_positive.json, false_positive.json}
+│   ├── deepseek-flash/{true_positive.json, false_positive.json}
+│   └── Bandit/{true_positive.json, false_positive.json}
+└── test/
+    ├── unit/                # 单元测试脚本、用例、报告与覆盖原始输出
+    ├── integration/         # 集成测试脚本与报告
+    └── fuzz/                # 模糊测试目标源码、种子、崩溃输入与报告
+</code></pre>
+<p>主要证据索引：</p>
+<ul>
+<li>软件分析：<code>exp4/evidence/S2_static/</code>、<code>exp4/evidence/S3_llm/</code>、<code>exp4/evidence/S4_esbmc/</code>、<code>exp4/evidence/S4_Bandit/</code>、<code>exp4/report/分析评估.md</code>、<code>exp4/analyze/</code>。</li>
+<li>软件测试：<code>exp4/evidence/S6_unit/</code>、<code>exp4/evidence/S7_integration/</code>、<code>exp4/evidence/S8_fuzz/</code>、<code>exp4/evidence/S9_ci/</code>、<code>exp4/test/</code>、<code>exp4/report/S9_ci_report.md</code>。</li>
+<li>软件修复：<code>exp4/evidence/S10_fix/</code>、<code>exp4/report/S10_fix_report.md</code>、<code>exp4/evidence/defect_registry.md</code>。</li>
+<li>阶段审批与记录：<code>exp4/项目阶段指导.md</code>（R00–R22，S0–S10 均已通过）。</li>
+</ul>
+</body>
+</html>

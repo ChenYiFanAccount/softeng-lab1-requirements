@@ -1,0 +1,23 @@
+{
+  "1": {
+    "CWE": "CWE-78",
+    "name": "OS Command Injection",
+    "File": "app/infrastructure/ops.py",
+    "Line": "12",
+    "At": "        f\"ping -n 1 {host}\",\n        shell=True,"
+  },
+  "2": {
+    "CWE": "CWE-502",
+    "name": "Unsafe Deserialization",
+    "File": "app/infrastructure/security.py",
+    "Line": "77",
+    "At": "    return pickle.loads(payload)"
+  },
+  "3": {
+    "CWE": "CWE-259",
+    "name": "Hardcoded Credential",
+    "File": "app/infrastructure/security.py",
+    "Line": "67",
+    "At": "MAINTENANCE_PASSWORD = \"HtlMaint@2025\""
+  }
+}

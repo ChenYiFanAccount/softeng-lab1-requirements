@@ -1,0 +1,12 @@
+﻿--- S11 report toolchain check ---
+date=2026-12-17
+pandoc_path=NOT_FOUND
+pandoc_status=not installed on PATH
+pandoc_note=按 D9 验证 pandoc；本机不可用，改用 markdown+Chrome 无头打印 PDF 工具链
+chrome_exists=True path=C:\Program Files\Google\Chrome\Application\chrome.exe
+markdown_version_and_venv_python:
+3.11.4
+3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]
+markdown_python_exit=0
+base_python_version=3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]
+chosen_toolchain=Markdown -> Python markdown 3.11.4 -> HTML -> Google Chrome headless --print-to-pdf (pandoc unavailable)

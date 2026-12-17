@@ -1,0 +1,9 @@
+{
+  "1": {
+    "CWE": "CWE-89",
+    "name": "Possible SQL Injection",
+    "File": "app/infrastructure/db/booking_repository.py",
+    "Line": "83",
+    "At": "            f\"SELECT {_BOOKING_COLUMNS} FROM booking WHERE booking_no = ?\","
+  }
+}
