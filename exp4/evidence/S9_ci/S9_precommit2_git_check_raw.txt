@@ -1,0 +1,67 @@
+﻿--- status before staging (second commit) ---
+ M exp4/项目阶段指导.md
+?? exp4/evidence/S9_ci/S9_actions_job_log_403_raw.txt
+?? exp4/evidence/S9_ci/S9_actions_job_page.html
+?? exp4/evidence/S9_ci/S9_actions_job_steps.png
+?? exp4/evidence/S9_ci/S9_actions_jobs_raw.json
+?? exp4/evidence/S9_ci/S9_actions_run_overview.png
+?? exp4/evidence/S9_ci/S9_actions_run_raw.json
+?? exp4/evidence/S9_ci/S9_actions_steps_summary.txt
+?? exp4/evidence/S9_ci/S9_ci_report.md
+?? exp4/evidence/S9_ci/S9_commit_raw.txt
+?? exp4/evidence/S9_ci/S9_files_sha256.txt
+?? exp4/evidence/S9_ci/S9_final_boundary_raw.txt
+?? exp4/evidence/S9_ci/S9_manifest_verify_raw.txt
+?? exp4/evidence/S9_ci/S9_precommit_git_check_raw.txt
+?? exp4/evidence/S9_ci/S9_push_raw.txt
+?? exp4/evidence/S9_ci/S9_ubuntu_localcopy_console.txt
+?? exp4/evidence/S9_ci/S9_ubuntu_localcopy_tests_cleanup.txt
+?? exp4/evidence/S9_ci/S9_ubuntu_localcopy_tests_meta.json
+?? exp4/evidence/S9_ci/S9_ubuntu_localcopy_tests_raw.txt
+?? exp4/evidence/S9_ci/S9_ubuntu_localcopy_tests_stderr.bin
+?? exp4/evidence/S9_ci/S9_ubuntu_localcopy_tests_stdout.bin
+?? exp4/evidence/S9_ci/check_ubuntu_localcopy.py
+?? exp4/evidence/S9_ci/ci.yml
+?? exp4/report/S9_ci_report.md
+?? exp4/report/ci.yml
+?? exp4/report/ci_actions_job_steps.png
+?? exp4/report/ci_actions_jobs.json
+?? exp4/report/ci_actions_run.json
+?? exp4/report/ci_actions_run_overview.png
+?? exp4/report/ci_actions_steps_summary.txt
+?? homework/
+--- git add -- exp4 .github/workflows/ci.yml ---
+--- staged check ---
+staged_count=30 bad_staged=0
+bad_staged_list: (empty)
+--- staged names ---
+exp4/evidence/S9_ci/S9_actions_job_log_403_raw.txt
+exp4/evidence/S9_ci/S9_actions_job_page.html
+exp4/evidence/S9_ci/S9_actions_job_steps.png
+exp4/evidence/S9_ci/S9_actions_jobs_raw.json
+exp4/evidence/S9_ci/S9_actions_run_overview.png
+exp4/evidence/S9_ci/S9_actions_run_raw.json
+exp4/evidence/S9_ci/S9_actions_steps_summary.txt
+exp4/evidence/S9_ci/S9_ci_report.md
+exp4/evidence/S9_ci/S9_commit_raw.txt
+exp4/evidence/S9_ci/S9_files_sha256.txt
+exp4/evidence/S9_ci/S9_final_boundary_raw.txt
+exp4/evidence/S9_ci/S9_manifest_verify_raw.txt
+exp4/evidence/S9_ci/S9_precommit_git_check_raw.txt
+exp4/evidence/S9_ci/S9_push_raw.txt
+exp4/evidence/S9_ci/S9_ubuntu_localcopy_console.txt
+exp4/evidence/S9_ci/S9_ubuntu_localcopy_tests_cleanup.txt
+exp4/evidence/S9_ci/S9_ubuntu_localcopy_tests_meta.json
+exp4/evidence/S9_ci/S9_ubuntu_localcopy_tests_raw.txt
+exp4/evidence/S9_ci/S9_ubuntu_localcopy_tests_stderr.bin
+exp4/evidence/S9_ci/S9_ubuntu_localcopy_tests_stdout.bin
+exp4/evidence/S9_ci/check_ubuntu_localcopy.py
+exp4/evidence/S9_ci/ci.yml
+exp4/report/S9_ci_report.md
+exp4/report/ci.yml
+exp4/report/ci_actions_job_steps.png
+exp4/report/ci_actions_jobs.json
+exp4/report/ci_actions_run.json
+exp4/report/ci_actions_run_overview.png
+exp4/report/ci_actions_steps_summary.txt
+exp4/项目阶段指导.md

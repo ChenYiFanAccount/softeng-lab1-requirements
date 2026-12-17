@@ -1,0 +1,31 @@
+﻿[main c7eeb83] [S9] 补充 CI 运行证据与阶段记录
+ 30 files changed, 4483 insertions(+), 1 deletion(-)
+ create mode 100644 exp4/evidence/S9_ci/S9_actions_job_log_403_raw.txt
+ create mode 100644 exp4/evidence/S9_ci/S9_actions_job_page.html
+ create mode 100644 exp4/evidence/S9_ci/S9_actions_job_steps.png
+ create mode 100644 exp4/evidence/S9_ci/S9_actions_jobs_raw.json
+ create mode 100644 exp4/evidence/S9_ci/S9_actions_run_overview.png
+ create mode 100644 exp4/evidence/S9_ci/S9_actions_run_raw.json
+ create mode 100644 exp4/evidence/S9_ci/S9_actions_steps_summary.txt
+ create mode 100644 exp4/evidence/S9_ci/S9_ci_report.md
+ create mode 100644 exp4/evidence/S9_ci/S9_commit_raw.txt
+ create mode 100644 exp4/evidence/S9_ci/S9_files_sha256.txt
+ create mode 100644 exp4/evidence/S9_ci/S9_final_boundary_raw.txt
+ create mode 100644 exp4/evidence/S9_ci/S9_manifest_verify_raw.txt
+ create mode 100644 exp4/evidence/S9_ci/S9_precommit_git_check_raw.txt
+ create mode 100644 exp4/evidence/S9_ci/S9_push_raw.txt
+ create mode 100644 exp4/evidence/S9_ci/S9_ubuntu_localcopy_console.txt
+ create mode 100644 exp4/evidence/S9_ci/S9_ubuntu_localcopy_tests_cleanup.txt
+ create mode 100644 exp4/evidence/S9_ci/S9_ubuntu_localcopy_tests_meta.json
+ create mode 100644 exp4/evidence/S9_ci/S9_ubuntu_localcopy_tests_raw.txt
+ create mode 100644 exp4/evidence/S9_ci/S9_ubuntu_localcopy_tests_stderr.bin
+ create mode 100644 exp4/evidence/S9_ci/S9_ubuntu_localcopy_tests_stdout.bin
+ create mode 100644 exp4/evidence/S9_ci/check_ubuntu_localcopy.py
+ create mode 100644 exp4/evidence/S9_ci/ci.yml
+ create mode 100644 exp4/report/S9_ci_report.md
+ create mode 100644 exp4/report/ci.yml
+ create mode 100644 exp4/report/ci_actions_job_steps.png
+ create mode 100644 exp4/report/ci_actions_jobs.json
+ create mode 100644 exp4/report/ci_actions_run.json
+ create mode 100644 exp4/report/ci_actions_run_overview.png
+ create mode 100644 exp4/report/ci_actions_steps_summary.txt
